@@ -462,8 +462,8 @@ function openService(key){
  document.getElementById("pageTitle").textContent=key==="custom"?"Custom Request":services[key].title;
  document.getElementById("pageSubtitle").textContent=key==="custom"?"Tell us what you need.":services[key].subtitle;
  updateServiceArt(key);
- pushView("options");
- showView("options");
+ if(key==="custom"){selectedOption="Custom Request";pushView("form");showView("form");}
+ else{pushView("options");showView("options");}
 }
 function updateServiceArt(key){
  const config={
@@ -620,7 +620,6 @@ function updateFiles(input){
  if(el)el.textContent=selectedFiles.length?"Selected: "+selectedFiles.map(f=>f.name).join(", "):"No files selected.";
 }
 function showSummary(){
- pushView("summary");
  const inputs=document.querySelectorAll("#serviceContent input:not([type=file]),#serviceContent textarea,#serviceContent select");
  for(const el of inputs){
   if(el.id)answers[el.id]=el.value;
@@ -644,6 +643,7 @@ function showSummary(){
  if(selectedFiles.length)summary+="\nSelected files (attach manually in Telegram):\n"+selectedFiles.map(f=>"- "+f.name).join("\n")+"\n";
  summary+=`\nPrice: ${currentService==="custom"?"To be discussed based on your requirements":total===null?"To be confirmed":"₹"+total}\nPlease confirm my order.`;
  currentOrder=summary;
+ pushView("summary");
  summaryMarkup=`
  <div class="panel"><h3>Review your order</h3><p class="panel-sub">Check the details and price before continuing.</p>
  <div class="summary" style="margin-top:18px">${esc(summary)}</div>
