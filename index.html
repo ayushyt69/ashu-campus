@@ -552,9 +552,9 @@ function showSummary(){
  <div class="actions"><button class="primary-btn" onclick="continueWhatsApp()">Confirm & Continue →</button><button class="outline-btn" onclick="renderForm()">Edit Details</button></div></div>`;
 }
 function continueWhatsApp(){
- const number=""; // Configure your WhatsApp number with country code, without +.
- if(!number){alert("WhatsApp number has not been configured yet.");return}
- window.open("https://wa.me/"+number+"?text="+encodeURIComponent(currentOrder),"_blank");
+ const username="ashu_yt69";
+ const chatLink="https://wa.me/"+username+"?text="+encodeURIComponent(currentOrder);
+ window.open(chatLink,"_blank","noopener");
 }
 </script>
 </body>
