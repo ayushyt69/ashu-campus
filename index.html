@@ -630,24 +630,52 @@ function showSummary(){
   if(!Number.isInteger(n)||n<1){alert("Please enter a valid number of slides.");return}
  }
  const cert=currentService==="certificate";
- let summary=`ASHU CAMPUS - ORDER REQUEST\n\nService: ${services[currentService]?.title||"Custom Request"}\nSelected: ${selectedOption}\n\n`;
- const labels={studentName:"Student's Full Name",rollNumber:"Roll Number",collegeName:"College Name",department:"Department / Branch",certificateType:"Certificate Type",extraNotes:"Additional Details"};
- Object.entries(answers).forEach(([k,v])=>{
-  if(v){let label=labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());summary+=`${label}: ${v}\n`}
- });
+ const serviceName=services[currentService]?.title||"Custom Request";
  let total=currentService==="custom"?null:cert?49:currentService==="cv"?129:services[currentService]?.price||0;
  if(currentService==="ppt"){
   const n=Number(answers.slides);total=n<=10?99:99+(n-10)*10;
-  summary+=`Slides: ${n}\n`;
  }
  if(["word","assignment","report"].includes(currentService)){
   const bands={"Up to 20 pages":0,"21–40 pages":20,"41–60 pages":40,"61–80 pages":60,"81–100 pages":80,"101–150 pages":110,"151–200 pages":140,"201–300 pages":180,"More than 300 pages":210};
   const base=currentService==="report"?99:49;
   total=base+(bands[answers.pages||"Up to 20 pages"]??0);
-  summary+=`Approximate page range: ${answers.pages||"Up to 20 pages"}\n`;
  }
- if(selectedFiles.length)summary+="\nSelected files (attach manually in Telegram):\n"+selectedFiles.map(f=>"- "+f.name).join("\n")+"\n";
- summary+=`\nPrice: ${currentService==="custom"?"To be discussed based on your requirements":total===null?"To be confirmed":"₹"+total}\nPlease confirm my order.`;
+ const labels={studentName:"Student's Full Name",rollNumber:"Roll Number",collegeName:"College Name",department:"Department / Branch",certificateType:"Certificate Type",extraNotes:"Additional Details",slides:"Number of Slides",pages:"Approximate Page Range"};
+ const extraKeys=["extraNotes","additionalDetails","additionalRequirements","otherDetails"];
+ const fieldLabel=k=>labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
+ const customerEntries=Object.entries(answers).filter(([k,v])=>v&&!extraKeys.includes(k));
+ const additionalEntries=Object.entries(answers).filter(([k,v])=>v&&extraKeys.includes(k));
+ const customerText=customerEntries.length?customerEntries.map(([k,v])=>`• ${fieldLabel(k)}: ${v}`).join("\\n"):"No additional form fields provided.";
+ const additionalText=additionalEntries.length?additionalEntries.map(([k,v])=>`${fieldLabel(k)}: ${v}`).join("\\n"):"None provided.";
+ const fileText=selectedFiles.length?selectedFiles.map(f=>"- "+f.name).join("\\n"):"No files selected";
+ const priceText=currentService==="custom"?"To be discussed based on your requirements":total===null?"To be confirmed":"₹"+total;
+ let summary=`🎓 𝗔𝗦𝗛𝗨 𝗖𝗔𝗠𝗣𝗨𝗦
+━━━━━━━━━━━━━━━━━━
+
+🆕 𝗡𝗘𝗪 𝗖𝗨𝗦𝗧𝗢𝗠𝗘𝗥 𝗢𝗥𝗗𝗘𝗥
+
+🏷️ 𝗢𝗥𝗗𝗘𝗥 𝗦𝗨𝗠𝗠𝗔𝗥𝗬
+• Service: ${serviceName}
+• Category: ${selectedOption}
+• Price: ${priceText}
+
+━━━━━━━━━━━━━━━━━━
+✍️ 𝗖𝗨𝗦𝗧𝗢𝗠𝗘𝗥 𝗜𝗡𝗣𝗨𝗧𝗦
+(Information provided by the customer)
+
+${customerText}
+
+📋 𝗔𝗗𝗗𝗜𝗧𝗜𝗢𝗡𝗔𝗟 𝗥𝗘𝗤𝗨𝗜𝗥𝗘𝗠𝗘𝗡𝗧𝗦
+${additionalText}
+
+📎 𝗙𝗜𝗟𝗘𝗦 𝗧𝗢 𝗕𝗘 𝗔𝗧𝗧𝗔𝗖𝗛𝗘𝗗
+${fileText}
+
+━━━━━━━━━━━━━━━━━━
+🚀 𝗦𝗨𝗕𝗠𝗜𝗧𝗧𝗘𝗗 𝗩𝗜𝗔
+Ashu Campus Website
+
+Please review my order requirements and let me know the next steps.`;
  currentOrder=summary;
  pushView("summary");
  summaryMarkup=`
