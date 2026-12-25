@@ -313,7 +313,7 @@ textarea{min-height:100px;resize:vertical}
     </svg>
    </div>
    <div class="service-info"><h3>Graphic Design</h3><p>Posters, banners, invitations and social media designs.</p>
-    <div class="service-bottom"><div class="price">Price varies <small>/ by complexity</small></div><button class="explore" onclick="openService('design')">Explore →</button></div>
+    <div class="service-bottom"><div class="price">₹99 <small>/ fixed</small></div><button class="explore" onclick="openService('design')">Explore →</button></div>
    </div>
   </article>
 
@@ -653,7 +653,7 @@ function showSummary(){
  summaryMarkup=`
  <div class="panel"><h3>Review your order</h3><p class="panel-sub">Check the details and price before continuing.</p>
  <div class="summary" style="margin-top:18px">${esc(summary)}</div>
- <div class="total"><div><b>Total price</b><div class="price-caption">${currentService==="custom"?"Final pricing will be discussed and confirmed based on your requirements before work begins.":currentService==="cv"?"Fixed price for CV / Resume Designing.":["word","assignment","report"].includes(currentService)?"Estimated price based on the selected page range.":currentService==="certificate"?"Fixed price for all certificate types.":"Based on the selected service and requirements."}</div></div><strong>${currentService==="custom"?"To be discussed":total===null?"To be confirmed":"₹"+total}</strong></div>
+ <div class="total"><div><b>Total price</b><div class="price-caption">${currentService==="custom"?"Final pricing will be discussed and confirmed based on your requirements before work begins.":currentService==="cv"?"Fixed price for CV / Resume Designing.":["word","assignment","report"].includes(currentService)?"Estimated price based on the selected page range.":currentService==="certificate"?"Fixed price for all certificate types.":currentService==="design"?"Fixed price for Graphic Design.":"Based on the selected service and requirements."}</div></div><strong>${currentService==="custom"?"To be discussed":total===null?"To be confirmed":"₹"+total}</strong></div>
  <div class="hint">Any selected files must be attached manually in the Telegram chat after opening it.</div>
  <div class="actions"><button class="primary-btn" onclick="continueTelegram()">Confirm & Continue →</button><button class="outline-btn" onclick="goBack()">Edit Details</button></div></div>`;
  document.getElementById("serviceContent").innerHTML=summaryMarkup;
