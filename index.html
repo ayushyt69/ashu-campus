@@ -23,6 +23,13 @@ nav a{font-size:13px;font-weight:650;color:#5e6980;text-decoration:none;cursor:p
 nav a:hover{color:var(--primary)}
 .primary-btn{background:var(--primary);color:white;border:0;border-radius:9px;padding:12px 19px;font-size:13px;font-weight:750;transition:.25s}
 .primary-btn:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 20px #5865e944}
+.availability-notice{display:none;align-items:center;gap:12px;margin:18px 7% 0;padding:14px 17px;background:#fff8ed;border:1px solid #f3dfbd;border-radius:12px;color:#72532a}
+.availability-notice strong{display:block;font-size:13px}
+.availability-notice p{margin:4px 0 0;font-size:12px;color:#8b7658;line-height:1.5}
+.availability-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#e5a13b;box-shadow:0 0 0 4px #e5a13b22}
+.orders-paused{background:#fff8ed;border:1px solid #f3dfbd;color:#76582d;border-radius:10px;padding:14px;font-size:12px;line-height:1.7;margin-top:18px}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+@media(max-width:520px){.availability-notice{margin:14px 5%;align-items:flex-start}}
 .hero{position:relative;overflow:hidden;padding:75px 7% 80px;background:linear-gradient(120deg,#edf0ff 0%,#f7f8ff 52%,#e9f5ff 100%);min-height:480px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px}
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
 .hero:before{width:380px;height:380px;background:#cbd2ff55;top:-190px;left:35%}
@@ -174,6 +181,7 @@ textarea{min-height:100px;resize:vertical}
  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:520px){
+ .availability-notice{margin-left:5%;margin-right:5%}
  header{height:65px;padding:0 5%}.brand{font-size:20px}nav{gap:12px}nav a{font-size:11px}
  .hero{padding:52px 6% 35px}.hero h1{font-size:42px;letter-spacing:-2px}
  .hero-art{transform:scale(.9);margin:-8px 0}
@@ -213,6 +221,7 @@ textarea{min-height:100px;resize:vertical}
 </header>
 
 <main id="home">
+<div class="availability-notice" id="availabilityNotice"><span class="availability-dot"></span><div><strong>Order Booking Temporarily Paused</strong><p>You're welcome to explore our services. New orders are currently unavailable.</p></div></div>
 <section class="hero">
  <div class="hero-content">
   <div class="eyebrow"><span class="dot"></span> YOUR CAMPUS WORKSPACE</div>
@@ -438,6 +447,7 @@ let selectedOption="";
 let answers={};
 let selectedFiles=[];
 let currentOrder="";
+const ordersOpen=false; // Set to true when order booking resumes.
 let currentView="home";
 let summaryMarkup="";
 history.replaceState({ashuCampus:true,view:"home"},"",location.pathname+location.search);
@@ -707,10 +717,11 @@ Please review my order requirements and let me know the next steps.`;
  <div class="summary" style="margin-top:18px">${esc(summary)}</div>
  <div class="total"><div><b>Total price</b><div class="price-caption">${currentService==="custom"?"Final pricing will be discussed and confirmed based on your requirements before work begins.":currentService==="cv"?"Fixed price for CV / Resume Designing.":["word","assignment","report"].includes(currentService)?"Estimated price based on the selected page range.":currentService==="certificate"?"Fixed price for all certificate types.":currentService==="design"?"Fixed price for Graphic Design.":"Based on the selected service and requirements."}</div></div><strong>${currentService==="custom"?"To be discussed":total===null?"To be confirmed":"₹"+total}</strong></div>
  <div class="hint">Any selected files must be attached manually in the Telegram chat after opening it.</div>
- <div class="actions"><button class="primary-btn" onclick="continueTelegram()">Confirm & Continue →</button><button class="outline-btn" onclick="goBack()">Edit Details</button></div></div>`;
+ <div class="actions">${ordersOpen?`<button class="primary-btn" onclick="continueTelegram()">Confirm & Continue →</button>`:`<button class="primary-btn" disabled>Orders Temporarily Paused</button>`}<button class="outline-btn" onclick="goBack()">Edit Details</button></div>${ordersOpen?"":`<div class="orders-paused"><strong>Order booking is temporarily paused.</strong><br>Your order details are not being sent to Telegram. Please revisit Ashu Campus when booking reopens.</div>`}</div>`;
  document.getElementById("serviceContent").innerHTML=summaryMarkup;
 }
 function continueTelegram(){
+ if(!ordersOpen){alert("Order booking is temporarily paused. Please revisit Ashu Campus later.");return;}
  const username="ayush_yt69";
  const chatLink="https://t.me/"+username+"?text="+encodeURIComponent(currentOrder);
  window.open(chatLink,"_blank","noopener");
