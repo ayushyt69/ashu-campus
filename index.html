@@ -90,6 +90,15 @@ nav a:hover{color:var(--primary)}
 .custom-banner h3{margin:0 0 7px;font-size:18px}
 .custom-banner p{font-size:12px;color:#687590;margin:0}
 .pricing-note{font-size:12px;color:#7b879e;text-align:center;margin-top:23px}
+.suggestion-section{padding-top:48px;padding-bottom:62px}
+.suggestion-card{max-width:900px;margin:0 auto;padding:30px 34px;border:1px solid #e1e6fb;border-radius:18px;background:linear-gradient(115deg,#f0f2ff,#f5f9ff);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.suggestion-copy{max-width:590px}
+.suggestion-copy h2{font-size:25px;letter-spacing:-.7px;margin:0 0 9px}
+.suggestion-copy p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.suggestion-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;text-decoration:none;background:var(--primary);color:#fff;border-radius:9px;padding:13px 18px;font-size:12px;font-weight:800;transition:.2s}
+.suggestion-btn:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 20px #5865e944}
+@media(max-width:520px){.suggestion-section{padding-top:35px;padding-bottom:45px}.suggestion-card{padding:24px 20px;align-items:flex-start;flex-direction:column;gap:17px}.suggestion-copy h2{font-size:22px}.suggestion-btn{width:100%}}
+
 .steps{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
 .step{padding:10px;min-width:0}
@@ -365,6 +374,16 @@ textarea{min-height:100px;resize:vertical}
   <div class="step"><div class="step-number">01</div><h3>Choose your service</h3><p>Select the service and type of work you need.</p></div>
   <div class="step"><div class="step-number">02</div><h3>Share your requirements</h3><p>Fill in the details and review the price before submitting.</p></div>
   <div class="step"><div class="step-number">03</div><h3>Continue on Telegram</h3><p>Send your request and any supporting files to get started.</p></div>
+ </div>
+</section>
+
+<section class="section suggestion-section" id="suggest-service">
+ <div class="suggestion-card">
+  <div class="suggestion-copy">
+   <h2>Have a Service Idea?</h2>
+   <p>Can't find the service you need? Suggest it to us. Your idea could become the next Ashu Campus service.</p>
+  </div>
+  <a class="suggestion-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfqc4eB_JLf-gcilHIyorQIYYQtCd5QkZ_6qejx605KwS_rMg/viewform" target="_blank" rel="noopener noreferrer">Suggest a Service <span aria-hidden="true">→</span></a>
  </div>
 </section>
 </main>
