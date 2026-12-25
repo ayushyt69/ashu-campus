@@ -98,16 +98,16 @@ nav a:hover{color:var(--primary)}
 .step p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
 footer{padding:25px 7%;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8791a6;font-size:11px}
 footer strong{color:#34415d}
-.page{display:none;min-height:70vh;padding:42px 7% 75px}
+.page{display:none;min-height:70vh;padding:42px 7% 75px;position:relative}
 .page.active{display:block;animation:rise .35s ease both}
 .back{background:none;border:0;color:var(--primary);font-weight:750;font-size:13px;margin-bottom:24px;padding:0}
 .page h2{font-size:30px;letter-spacing:-.8px;margin:0 0 8px}
 .page-subtitle{font-size:13px;color:var(--muted);margin:0}
-.option-list{max-width:720px;display:flex;flex-direction:column;gap:10px;margin-top:25px}
+.option-list{width:58%;max-width:760px;display:flex;flex-direction:column;gap:10px;margin-top:25px}
 .option{border:1px solid var(--line);background:#fff;border-radius:11px;padding:17px 18px;display:flex;justify-content:space-between;align-items:center;text-align:left;font-weight:700;font-size:13px;color:var(--ink);transition:.2s}
 .option:hover{border-color:#aeb8ff;background:#f8f9ff;transform:translateX(4px)}
 .option span{color:var(--primary);font-size:18px}
-.panel{max-width:720px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px;margin-top:22px;box-shadow:0 10px 30px #293b6808}
+.panel{width:58%;max-width:760px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px;margin-top:22px;box-shadow:0 10px 30px #293b6808}
 .panel h3{font-size:18px;margin:0 0 7px}
 .panel-sub{font-size:12px;color:var(--muted);margin:0}
 .field{margin:19px 0}
@@ -123,6 +123,28 @@ textarea{min-height:100px;resize:vertical}
 .total{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--line);margin-top:14px}
 .total strong{font-size:21px;color:var(--primary)}
 .price-caption{font-size:11px;color:var(--muted);line-height:1.6}
+
+.service-side-art{position:absolute;top:145px;right:7%;width:32%;max-width:420px;height:330px;border:1px solid #e5e9fb;border-radius:24px;background:linear-gradient(145deg,#eef1ff,#f7faff 58%,#e9f6ff);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.service-side-art:before,.service-side-art:after{content:"";position:absolute;border-radius:50%;background:#cbd4ff55}
+.service-side-art:before{width:210px;height:210px;top:-90px;right:-65px}
+.service-side-art:after{width:160px;height:160px;bottom:-80px;left:-45px}
+.art-paper{position:relative;z-index:1;width:205px;height:255px;padding:23px 20px;background:#fff;border:1px solid #e3e8f5;border-radius:13px;box-shadow:0 22px 45px #293b6820;transform:rotate(-4deg);animation:float 5s ease-in-out infinite}
+.art-paper-top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.art-avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#c9d1ff,#e1eaff)}
+.art-lines{flex:1}
+.art-lines i,.art-line{display:block;height:5px;border-radius:5px;background:#e5e9f5;margin:6px 0}
+.art-lines i:first-child{width:78%;height:7px;background:#6675e8}
+.art-lines i:last-child{width:55%}
+.art-label{font-size:8px;letter-spacing:1px;color:#6977df;font-weight:800;margin:15px 0 8px}
+.art-line{height:4px;width:100%}
+.art-line.short{width:68%}
+.art-skills{display:flex;gap:6px;margin-top:12px}
+.art-skills i{height:17px;width:42px;border-radius:5px;background:#eef0ff}
+.art-float{position:absolute;z-index:2;padding:11px 14px;background:#fff;border:1px solid #e8ebf5;border-radius:11px;box-shadow:0 12px 25px #293b6818;font-size:11px;font-weight:750;color:#4654bc}
+.art-float.one{left:7%;top:22%;animation:float 4.5s ease-in-out infinite}
+.art-float.two{right:6%;bottom:20%;animation:float 5s .8s ease-in-out infinite}
+@media(max-width:900px){.service-side-art{display:none}.option-list,.panel{width:100%;max-width:720px}}
+
 @media(max-width:800px){
  .hero{grid-template-columns:1fr;padding-top:60px}.hero-art{min-height:300px}
  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -337,6 +359,17 @@ textarea{min-height:100px;resize:vertical}
  <h2 id="pageTitle"></h2>
  <p class="page-subtitle" id="pageSubtitle"></p>
  <div id="serviceContent"></div>
+ <aside class="service-side-art" aria-hidden="true">
+  <div class="art-paper">
+   <div class="art-paper-top"><div class="art-avatar"></div><div class="art-lines"><i></i><i></i></div></div>
+   <div class="art-label">PROFILE</div><div class="art-line"></div><div class="art-line short"></div>
+   <div class="art-label">EDUCATION</div><div class="art-line"></div><div class="art-line short"></div>
+   <div class="art-label">SKILLS</div><div class="art-skills"><i></i><i></i><i></i></div>
+   <div class="art-label">EXPERIENCE</div><div class="art-line"></div><div class="art-line short"></div>
+  </div>
+  <div class="art-float one">✦ Clean layout</div>
+  <div class="art-float two">✓ Ready to share</div>
+ </aside>
 </section>
 
 <footer>
