@@ -327,7 +327,7 @@ textarea{min-height:100px;resize:vertical}
  <div class="steps-grid">
   <div class="step"><div class="step-number">01</div><h3>Choose your service</h3><p>Select the service and type of work you need.</p></div>
   <div class="step"><div class="step-number">02</div><h3>Share your requirements</h3><p>Fill in the details and review the price before submitting.</p></div>
-  <div class="step"><div class="step-number">03</div><h3>Confirm on WhatsApp</h3><p>Send your request and any supporting files to get started.</p></div>
+  <div class="step"><div class="step-number">03</div><h3>Continue on Telegram</h3><p>Send your request and any supporting files to get started.</p></div>
  </div>
 </section>
 </main>
@@ -495,7 +495,7 @@ function renderForm(){
   <div class="hint">Share accurate information only. If you do not have work experience yet, your academic projects, internships, technical skills and relevant activities can be highlighted instead.</div>`;
  }else{
   html+=`<div class="field"><label>Additional Details (Optional)</label><div class="hint">${hints[currentService]||hints.custom}</div><textarea id="extraNotes" placeholder="Enter names, roll numbers, college details, instructions or other information..." oninput="save('extraNotes',this.value)">${esc(answers.extraNotes||"")}</textarea></div>
-  <div class="field"><label>Upload Reference Files (Optional)</label><input type="file" id="referenceFiles" multiple accept=".png,.jpg,.jpeg,.svg,.pdf,.doc,.docx,.ppt,.pptx,.txt" onchange="updateFiles(this)"><div class="hint" id="fileNames">${selectedFiles.length?selectedFiles.map(f=>esc(f.name)).join(", "):"Upload logos, reference images, screenshots, existing files or other supporting documents."}</div><div class="hint">After submitting your order, please attach all selected files directly in the WhatsApp chat.</div></div>`;
+  <div class="field"><label>Upload Reference Files (Optional)</label><input type="file" id="referenceFiles" multiple accept=".png,.jpg,.jpeg,.svg,.pdf,.doc,.docx,.ppt,.pptx,.txt" onchange="updateFiles(this)"><div class="hint" id="fileNames">${selectedFiles.length?selectedFiles.map(f=>esc(f.name)).join(", "):"Upload logos, reference images, screenshots, existing files or other supporting documents."}</div><div class="hint">After submitting your order, please attach all selected files directly in the Telegram chat.</div></div>`;
  }
 
  if(currentService==="ppt")html+=`<div class="hint" id="pptPrice">PPT price: ₹99 for up to 10 slides. Each additional slide costs ₹10.</div>`;
@@ -541,19 +541,19 @@ function showSummary(){
   const n=Number(answers.slides);total=n<=10?99:99+(n-10)*10;
   summary+=`Slides: ${n}\n`;
  }
- if(selectedFiles.length)summary+="\nSelected files (attach manually in WhatsApp):\n"+selectedFiles.map(f=>"- "+f.name).join("\n")+"\n";
+ if(selectedFiles.length)summary+="\nSelected files (attach manually in Telegram):\n"+selectedFiles.map(f=>"- "+f.name).join("\n")+"\n";
  summary+=`\nPrice: ${currentService==="custom"?"To be discussed based on your requirements":total===null?"To be confirmed":"₹"+total}\nPlease confirm my order.`;
  currentOrder=summary;
  document.getElementById("serviceContent").innerHTML=`
  <div class="panel"><h3>Review your order</h3><p class="panel-sub">Check the details and price before continuing.</p>
  <div class="summary" style="margin-top:18px">${esc(summary)}</div>
  <div class="total"><div><b>Total price</b><div class="price-caption">${currentService==="custom"?"Final pricing will be discussed and confirmed based on your requirements before work begins.":currentService==="cv"?"Fixed price for CV / Resume Designing.":"Based on the selected service and requirements."}</div></div><strong>${currentService==="custom"?"To be discussed":total===null?"To be confirmed":"₹"+total}</strong></div>
- <div class="hint">Any selected files must be attached manually in the WhatsApp chat after opening it.</div>
- <div class="actions"><button class="primary-btn" onclick="continueWhatsApp()">Confirm & Continue →</button><button class="outline-btn" onclick="renderForm()">Edit Details</button></div></div>`;
+ <div class="hint">Any selected files must be attached manually in the Telegram chat after opening it.</div>
+ <div class="actions"><button class="primary-btn" onclick="continueTelegram()">Confirm & Continue →</button><button class="outline-btn" onclick="renderForm()">Edit Details</button></div></div>`;
 }
-function continueWhatsApp(){
- const username="ashu_yt69";
- const chatLink="https://wa.me/"+username+"?text="+encodeURIComponent(currentOrder);
+function continueTelegram(){
+ const username="Exposurenotes";
+ const chatLink="https://t.me/"+username+"?text="+encodeURIComponent(currentOrder);
  window.open(chatLink,"_blank","noopener");
 }
 </script>
