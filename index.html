@@ -56,6 +56,12 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 .option-list{width:58%;max-width:760px;display:flex;flex-direction:column;gap:10px;margin-top:25px}
 .option{border:1px solid var(--line);background:#fff;border-radius:11px;padding:17px 18px;display:flex;justify-content:space-between;align-items:center;text-align:left;font-weight:700;font-size:13px;color:var(--ink);transition:.2s}
 .option:hover{border-color:#bbb;background:#fafbf6;transform:translateX(4px)}.option span{color:#91b82e;font-size:18px}
+.handwritten-coming-soon{width:58%;max-width:760px;margin-top:30px}
+.handwritten-coming-soon h3{font-size:16px;margin:0 0 6px}
+.handwritten-coming-soon p{font-size:12px;color:var(--muted);margin:0 0 13px}
+.handwritten-coming-soon button{width:100%;border:1px solid #e5e5e5;background:#f8f9f5;border-radius:11px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;text-align:left;color:#777;font-size:13px;font-weight:750;cursor:not-allowed;opacity:1}
+.coming-soon-pill{font-size:10px;letter-spacing:.06em;font-weight:900;color:#687b37;background:#eaf2d5;border-radius:20px;padding:7px 10px}
+@media(max-width:900px){.handwritten-coming-soon{width:100%}}
 .panel{width:min(720px,100%);background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px;margin-top:15px;box-shadow:0 10px 30px #111108}
 .panel h3{font-size:18px;margin:0 0 7px}.panel-sub{font-size:12px;color:var(--muted);margin:0}
 .field{margin:18px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:8px}
@@ -770,7 +776,10 @@ function renderOptions(){
  }
  page.classList.remove("certificate-mode");
  const service=services[currentService];
-  area.innerHTML='<div class="option-list">'+(service?.options||[]).map((o,i)=>'<button class="option" onclick="selectOption('+i+')">'+esc(o)+'<span>→</span></button>').join("")+'</div>';
+ const optionMarkup='<div class="option-list">'+(service?.options||[]).map((o,i)=>'<button class="option" onclick="selectOption('+i+')">'+esc(o)+'<span>→</span></button>').join("")+'</div>';
+ const handwrittenMarkup=currentService==="assignment"?
+  '<section class="handwritten-coming-soon"><h3>Handwritten Assignments</h3><p>Handwritten assignment service will be available soon.</p><button type="button" disabled aria-disabled="true"><span>Handwritten Assignments</span><span class="coming-soon-pill">COMING SOON</span></button></section>':'';
+ area.innerHTML=optionMarkup+handwrittenMarkup;
 }
 const CERTIFICATE_PDF="assets/certificates/Ashu%20Campus%20Certificate%20Collection%20(CERT-001%20to%20CERT-010)_20261226_214035_0000.pdf";
 function loadPdfJs(){
