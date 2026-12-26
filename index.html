@@ -199,7 +199,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 .buddy-figure{width:112px;height:126px;object-fit:contain;filter:drop-shadow(0 9px 13px #0002);animation:buddyFloat 3.8s ease-in-out infinite;pointer-events:auto;cursor:pointer;transition:transform .2s}
 .buddy-figure:hover{transform:translateY(-5px) scale(1.035)}
 .buddy-teaser{pointer-events:auto;max-width:190px;margin-bottom:72px;padding:11px 13px;border:1px solid #e8edda;border-radius:14px 14px 3px 14px;background:#fff;box-shadow:0 8px 25px #00000012;color:#333;font-size:11px;line-height:1.45;cursor:pointer;animation:buddyPop .35s ease both}
-.buddy-teaser strong{display:block;margin-bottom:3px;font-size:10px;color:#789d27;letter-spacing:.5px}
+.buddy-teaser strong{display:block;margin:0 18px 5px 0;font-size:10px;color:#789d27;letter-spacing:.5px}.buddy-teaser span{display:block}.buddy-notice-close{position:absolute;top:5px;right:7px;border:0;background:transparent;color:#999;font-size:17px;line-height:1;cursor:pointer}.buddy-mar-cta{display:block;margin-top:9px;padding:7px 10px;border:0;border-radius:20px;background:var(--lime);color:#171717;font-size:10px;font-weight:900;cursor:pointer}
 .buddy-panel{position:fixed;right:22px;bottom:155px;z-index:81;width:min(330px,calc(100vw - 32px));padding:17px;border:1px solid #e7e7e7;border-radius:18px;background:#fff;box-shadow:0 18px 55px #0002;display:none}
 .buddy-panel.open{display:block;animation:buddyPop .22s ease both}
 .buddy-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -1017,7 +1017,7 @@ function continueTelegram(){
  <div class="buddy-foot">Your tiny campus-sidekick. No judgement. Mostly.</div>
 </div>
 <div class="campus-buddy" id="campusBuddy">
- <div class="buddy-teaser" id="buddyTeaser"><strong>HEY, YOU!</strong><span id="buddyTeaserText">Need a hand with your campus work?</span></div>
+ <div class="buddy-teaser" id="buddyTeaser" role="status" aria-live="polite" style="display:none"><button class="buddy-notice-close" id="buddyTeaserClose" aria-label="Dismiss notification">×</button><strong>MAR POINTS STILL PENDING? 👀</strong><span id="buddyTeaserText">Don't have your MAR points sorted yet? Get your certificate made here in just 5 minutes. 😭</span><button class="buddy-mar-cta" id="buddyMarCta">Explore Certificates →</button></div>
  <img class="buddy-figure" src="file_000000004ca492089fc49c39252c0600.png" alt="Campus Buddy robot mascot" id="buddyMascot" width="112" height="126">
 </div>
 <script>
@@ -1025,20 +1025,28 @@ function continueTelegram(){
  const panel=document.getElementById("campusBuddyPanel");
  const teaser=document.getElementById("buddyTeaser");
  const mascot=document.getElementById("buddyMascot");
- const lines=["Assignment pending? Again? 💀","PPT kal submit hai? Interesting. 👀","Need a design? I know where to look.","Stop scrolling. Start finishing that project. 😭","Need help finding a service? I'm right here."];
- let line=0;
- function toggleBuddy(force){const open=typeof force==="boolean"?force:!panel.classList.contains("open");panel.classList.toggle("open",open);teaser.style.display=open?"none":"block";}
- function rotateLine(){if(panel.classList.contains("open"))return;line=(line+1)%lines.length;document.getElementById("buddyTeaserText").textContent=lines[line];}
+ const closeNotice=document.getElementById("buddyTeaserClose");
+ const marCta=document.getElementById("buddyMarCta");
+ function toggleBuddy(force){const open=typeof force==="boolean"?force:!panel.classList.contains("open");panel.classList.toggle("open",open);if(open)teaser.style.display="none";}
  mascot.addEventListener("click",()=>toggleBuddy());
- teaser.addEventListener("click",()=>toggleBuddy(true));
  document.getElementById("buddyClose").addEventListener("click",()=>toggleBuddy(false));
+ closeNotice.addEventListener("click",event=>{event.stopPropagation();teaser.style.display="none";});
+ marCta.addEventListener("click",()=>{teaser.style.display="none";if(typeof openService==="function")openService("certificate");});
  panel.querySelectorAll("[data-buddy-action]").forEach(button=>button.addEventListener("click",()=>{
   const action=button.dataset.buddyAction;toggleBuddy(false);
   if(action==="services"){if(typeof goServices==="function")goServices();else window.scrollTo({top:0,behavior:"smooth"});}
   if(action==="custom"&&typeof openService==="function")openService("custom");
   if(action==="top")window.scrollTo({top:0,behavior:"smooth"});
  }));
- window.setInterval(rotateLine,6500);
+ window.setTimeout(()=>{
+  let alreadyShown=false;
+  try{alreadyShown=sessionStorage.getItem("ashuCampusMarNoticeShown")==="1";}catch(error){}
+  if(!alreadyShown&&(!("currentView" in window)||currentView==="home")){
+   try{sessionStorage.setItem("ashuCampusMarNoticeShown","1");}catch(error){}
+   teaser.style.display="block";
+   window.setTimeout(()=>{teaser.style.display="none";},9000);
+  }
+ },7000);
 })();
 </script>
 
