@@ -217,7 +217,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
     </div>
   </section>
   <div class="action-area"><button class="continue-btn" id="continueBtn">Continue with PPT <span class="arrow">→</span></button><div class="cta-caption" id="ctaCaption">PPT Making selected</div></div>
-  <div class="footnote">ORDER BOOKING TEMPORARILY PAUSED</div>
+  <div class="footnote" id="availabilityFootnote">ORDER BOOKING TEMPORARILY PAUSED</div>
   <a class="suggest" href="https://docs.google.com/forms/d/e/1FAIpQLSfqc4eB_JLf-gcilHIyorQIYYQtCd5QkZ_6qejx605KwS_rMg/viewform" target="_blank" rel="noopener noreferrer">Suggest a Service ↗</a>
 </section>
 </main>
@@ -337,6 +337,7 @@ let answers={};
 let selectedFiles=[];
 let currentOrder="";
 const ordersOpen=true; // Set to true when order booking resumes.
+if(ordersOpen){document.getElementById("availabilityNotice")?.remove();document.getElementById("availabilityFootnote")?.remove();}
 let currentView="home";
 let summaryMarkup="";
 renderHomeSelector();
