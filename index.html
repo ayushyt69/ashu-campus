@@ -216,35 +216,78 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.buddy-figure,.buddy-teaser,.buddy-panel{animation:none}}
 
 
-/* Ashu Campus permanent live-offer ribbon */
+/* Ashu Campus animated 5 + 1 offer ribbon */
 .ashu-live-offer-ribbon{
- width:100%;min-height:39px;padding:9px 14px;
- display:flex;justify-content:center;align-items:center;gap:9px;
- flex-wrap:wrap;cursor:pointer;text-align:center;
- background:#171917;color:#171717;
- border-bottom:1px solid #dce5c9;
- box-shadow:0 2px 13px rgba(145,180,65,.12);
- transition:background .2s,box-shadow .2s;
- position:relative;z-index:21;
+ width:calc(100% - 8px);margin:9px 4px 12px;min-height:116px;padding:9px 8px;
+ display:block;position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid #f3c900;border-radius:14px;cursor:pointer;text-align:center;
+ color:#171717;background:linear-gradient(115deg,#fff000 0%,#ffd000 48%,#ffb800 100%);
+ box-shadow:0 6px 25px rgba(255,194,0,.25);
 }
-.ashu-live-offer-ribbon:hover{
- background:#20231e;
- box-shadow:0 3px 19px rgba(145,180,65,.2);
+.ashu-live-offer-ribbon:focus-visible{outline:3px solid #171717;outline-offset:2px}
+.ashu-live-offer-ribbon:before{
+ content:"";position:absolute;z-index:-1;inset:-100% -45%;
+ background:linear-gradient(110deg,transparent 43%,rgba(255,255,255,.72) 49%,rgba(255,255,255,.12) 53%,transparent 59%);
+ transform:translateX(-65%);animation:ashuOfferShine 5s ease-in-out infinite;pointer-events:none
 }
-.ashu-live-offer-ribbon:focus-visible{
- outline:2px solid #9fc943;outline-offset:-3px;
+.ashu-offer-decor{position:absolute;z-index:0;pointer-events:none}
+.ashu-offer-orbit{width:76px;height:76px;border:2px dashed rgba(255,255,255,.9);border-radius:50%;animation:ashuOfferRotate 10s linear infinite}
+.ashu-offer-orbit.left{left:3%;top:17px}
+.ashu-offer-orbit.right{right:3%;bottom:12px;width:60px;height:60px;border-style:solid;animation-direction:reverse}
+.ashu-offer-star{font-size:25px;color:#fff;text-shadow:1px 2px 0 #bd8d00;animation:ashuOfferTwinkle 1.7s ease-in-out infinite alternate}
+.ashu-offer-star.left{left:13%;bottom:12px}
+.ashu-offer-star.right{right:13%;top:10px;animation-delay:.7s}
+.ashu-offer-spark{width:10px;height:10px;background:#fff;border:1px solid #d5a900;transform:rotate(45deg);animation:ashuOfferDrift 3s ease-in-out infinite}
+.ashu-offer-spark.left{left:27%;top:12px}
+.ashu-offer-spark.right{right:27%;bottom:12px;animation-delay:1.2s}
+.ashu-offer-stage{height:clamp(82px,14vw,116px);position:relative;z-index:1;overflow:hidden}
+.ashu-offer-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ashu-offer-free{gap:clamp(7px,3vw,28px);animation:ashuOfferFirst 6s infinite}
+.ashu-offer-free span{
+ display:inline-block;font-family:Impact,"Arial Black",sans-serif;font-weight:950;
+ font-size:clamp(48px,11vw,96px);line-height:1;letter-spacing:-2px;
+ text-shadow:3px 3px 0 rgba(255,255,255,.55);animation:ashuOfferPop .65s ease-in-out infinite alternate
 }
-.ashu-live-offer-dot{
- width:7px;height:7px;flex:0 0 7px;border-radius:50%;
- background:#c8ef59;box-shadow:0 0 7px #c8ef59,0 0 13px #c8ef5980;
- animation:ashuOfferPulse 1.6s ease-in-out infinite;
+.ashu-offer-free span:nth-child(2){animation-delay:.15s}
+.ashu-offer-free span:nth-child(3){animation-delay:.3s}
+.ashu-offer-second{opacity:0;animation:ashuOfferSecond 6s infinite}
+.ashu-offer-second strong{
+ font-family:"Arial Black",Arial,sans-serif;font-size:clamp(32px,7vw,62px);
+ font-weight:950;line-height:.94;letter-spacing:-1.8px;text-transform:uppercase;
+ text-shadow:2px 2px 0 rgba(255,255,255,.5)
 }
-.ashu-live-offer-label{
- color:#c8ef59;font-size:10px;font-weight:900;letter-spacing:1.25px;
+.ashu-offer-second em{font-style:normal;font-size:1.13em;display:inline-block}
+.ashu-offer-third{
+ gap:10px;opacity:0;font-family:Arial,Helvetica,sans-serif;
+ font-size:clamp(16px,3.5vw,24px);font-weight:950;letter-spacing:1.2px;
+ animation:ashuOfferThird 6s infinite
 }
-.ashu-live-offer-copy{color:#fff;font-size:11px;font-weight:700}
-.ashu-live-offer-arrow{color:#c8ef59;font-size:14px;font-weight:900}
-@keyframes ashuOfferPulse{50%{opacity:.4;box-shadow:0 0 3px #c8ef59}}
+.ashu-offer-third b{font-size:1.35em;animation:ashuOfferArrow .7s ease-in-out infinite alternate}
+@keyframes ashuOfferShine{0%,15%{transform:translateX(-65%)}65%,100%{transform:translateX(65%)}}
+@keyframes ashuOfferRotate{to{transform:rotate(360deg)}}
+@keyframes ashuOfferTwinkle{from{opacity:.55;transform:scale(.7) rotate(-10deg)}to{opacity:1;transform:scale(1.2) rotate(25deg)}}
+@keyframes ashuOfferDrift{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -12px;rotate:90deg}}
+@keyframes ashuOfferPop{from{transform:translateY(3px) scale(.97)}to{transform:translateY(-4px) scale(1.04)}}
+@keyframes ashuOfferFirst{0%,5%{opacity:0;transform:translateY(30px)}10%,29%{opacity:1;transform:translateY(0)}35%,100%{opacity:0;transform:translateY(-30px)}}
+@keyframes ashuOfferSecond{0%,32%{opacity:0;transform:translateY(30px) scale(.95)}39%,61%{opacity:1;transform:translateY(0) scale(1)}67%,100%{opacity:0;transform:translateY(-25px)}}
+@keyframes ashuOfferThird{0%,65%{opacity:0;transform:translateY(22px)}72%,94%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes ashuOfferArrow{to{transform:translateX(6px)}}
+@media(max-width:480px){
+ .ashu-live-offer-ribbon{min-height:94px;padding:5px 3px}
+ .ashu-offer-stage{height:86px}
+ .ashu-offer-free{gap:6px}
+ .ashu-offer-free span{font-size:clamp(39px,11.5vw,53px);letter-spacing:-1.5px}
+ .ashu-offer-second strong{font-size:clamp(27px,7.4vw,36px)}
+ .ashu-offer-third{font-size:clamp(13px,3.7vw,17px);letter-spacing:.5px;gap:6px}
+ .ashu-offer-orbit.left{width:48px;height:48px;left:1%;top:22px}
+ .ashu-offer-orbit.right{width:42px;height:42px;right:1%;bottom:15px}
+ .ashu-offer-star.left{left:7%}.ashu-offer-star.right{right:7%}
+ .ashu-offer-spark.left{left:23%}.ashu-offer-spark.right{right:23%}
+}
+@media(prefers-reduced-motion:reduce){
+ .ashu-live-offer-ribbon:before,.ashu-offer-decor,.ashu-offer-slide,.ashu-offer-slide span,.ashu-offer-third b{animation:none!important}
+ .ashu-offer-free{opacity:1}.ashu-offer-second,.ashu-offer-third{display:none}
+}
 .ashu-offer-modal{
  position:fixed;inset:0;z-index:1000;padding:18px;
  display:none;align-items:center;justify-content:center;
@@ -287,14 +330,21 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 </head>
 <body>
 
-<!-- Permanent clickable 5 + 1 loyalty offer ribbon -->
+<!-- Animated clickable 5 + 1 loyalty offer ribbon -->
 <div class="ashu-live-offer-ribbon" id="ashuLiveOfferRibbon"
      role="button" tabindex="0" aria-haspopup="dialog" aria-controls="ashuOfferModal"
-     aria-label="Live offer: complete five paid orders and get your sixth work free. Click for details">
- <span class="ashu-live-offer-dot" aria-hidden="true"></span>
- <span class="ashu-live-offer-label">LIVE OFFER</span>
- <span class="ashu-live-offer-copy">5 WORKS + 1 FREE — Your 6th work is on us!</span>
- <span class="ashu-live-offer-arrow" aria-hidden="true">↗</span>
+     aria-label="Complete five paid orders and get your sixth work free. Click for offer conditions">
+ <span class="ashu-offer-decor ashu-offer-orbit left" aria-hidden="true"></span>
+ <span class="ashu-offer-decor ashu-offer-orbit right" aria-hidden="true"></span>
+ <span class="ashu-offer-decor ashu-offer-star left" aria-hidden="true">✦</span>
+ <span class="ashu-offer-decor ashu-offer-star right" aria-hidden="true">✦</span>
+ <span class="ashu-offer-decor ashu-offer-spark left" aria-hidden="true"></span>
+ <span class="ashu-offer-decor ashu-offer-spark right" aria-hidden="true"></span>
+ <div class="ashu-offer-stage">
+  <div class="ashu-offer-slide ashu-offer-free"><span>FREE!</span><span>FREE!</span><span>FREE!</span></div>
+  <div class="ashu-offer-slide ashu-offer-second"><strong>GET YOUR WORK<br><em>100% FREE!</em></strong></div>
+  <div class="ashu-offer-slide ashu-offer-third"><span>TAP HERE TO KNOW MORE</span><b>↗</b></div>
+ </div>
 </div>
 
 <div class="ashu-offer-modal" id="ashuOfferModal" aria-hidden="true">
