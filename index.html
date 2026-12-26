@@ -722,7 +722,7 @@ function goHome(){
  pushView("home");
  showView("home");
 }
-function goServices(){openService(homeSelection);}
+function goServices(){if(homeSelection){openService(homeSelection);return;}document.querySelector(".services-wrap")?.scrollIntoView({behavior:"smooth",block:"center"});}
 function servicePriceLabel(key){
  const labels={ppt:"₹99 / 10 Slides",word:"₹49 / 20 Pages",assignment:"₹99 / 20 Pages",report:"₹99 / 20 Pages",design:"₹99",certificate:"₹49",cv:"₹129",custom:"Contact for pricing"};
  return labels[key]||"Contact for pricing";
