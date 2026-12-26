@@ -850,7 +850,7 @@ function showSummary(){
   total=base+(bands[answers.pages||"Up to 20 pages"]??0);
  }
  }
- const labels={studentName:"Student's Full Name",rollNumber:"Roll Number",collegeName:"College Name",department:"Department / Branch",certificateType:"Certificate Type",extraNotes:"Additional Details",slides:"Number of Slides",pages:"Approximate Page Range"};
+ const labels={studentName:"Student's Full Name",rollNumber:"Roll Number",collegeName:"College Name",department:"Department / Branch",certificateType:"Certificate Type",extraNotes:"Additional Details",slides:"Number of Slides",pages:currentService==="assignment"?"Number of Pages":"Approximate Page Range"};
  const extraKeys=["extraNotes","additionalDetails","additionalRequirements","otherDetails"];
  const fieldLabel=k=>labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
  const customerEntries=Object.entries(answers).filter(([k,v])=>v&&!extraKeys.includes(k));
