@@ -307,19 +307,18 @@ const hints={
 let homeSelection="ppt";
 function renderHomeSelector(){
  const names={ppt:"PPT",word:"Word Documents",assignment:"Assignments",report:"Reports",design:"Graphic Design",certificate:"Certificates",cv:"Resume",custom:"Custom Request"};
+ const descriptions={ppt:"Presentation design",word:"Clean and structured files",assignment:"Academic work made easier",report:"Research and documentation",design:"Creative visual content",certificate:"Custom certificate layouts",cv:"Professional first impressions",custom:"Your idea, your requirements"};
  const buttons=document.querySelectorAll(".service-card");
  buttons.forEach(button=>{
   button.addEventListener("click",()=>{
    homeSelection=button.dataset.id;
    buttons.forEach(b=>b.classList.toggle("active",b===button));
-   const data=services[homeSelection];
    const name=document.getElementById("serviceName");
    const desc=document.getElementById("serviceDescription");
    name.style.opacity=0;name.style.transform="translateY(7px)";desc.style.opacity=0;
    setTimeout(()=>{
-    name.textContent=homeSelection==="custom"?"Custom Request":data.title;
-    desc.textContent=homeSelection==="custom"?"Your idea, your requirements":data.subtitle.replace(/^Choose your .*?\.$/,"");
-    document.getElementById("selectedPrice").textContent=servicePriceLabel(homeSelection);
+    name.textContent=names[homeSelection];
+    desc.textContent=descriptions[homeSelection];
     name.style.opacity=1;name.style.transform="translateY(0)";desc.style.opacity=1;
    },160);
    const cta=document.getElementById("continueBtn");
@@ -330,7 +329,6 @@ function renderHomeSelector(){
  });
  const cta=document.getElementById("continueBtn");
  if(cta)cta.addEventListener("click",()=>openService(homeSelection));
- document.getElementById("selectedPrice").textContent=servicePriceLabel(homeSelection);
  if(window.ashuDrawSelect)window.ashuDrawSelect(homeSelection);
 }
 let currentService="";
