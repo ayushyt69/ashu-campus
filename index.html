@@ -383,6 +383,26 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 }
 
 .work-policy{margin:20px 0 16px;padding:17px 18px;border:1px solid #eadfc8;border-left:4px solid #c99b4b;border-radius:12px;background:linear-gradient(135deg,#fffdf8,#fff);box-shadow:0 5px 16px rgba(80,60,20,.045)}.work-policy-head{display:flex;align-items:center;gap:9px;margin-bottom:10px;color:#78551d;font-size:11px;font-weight:900;letter-spacing:.55px}.work-policy-head span{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#f7edda;font-size:13px}.work-policy p{margin:0 0 9px;color:#555;font-size:11px;line-height:1.7}.work-policy p:last-of-type{margin-bottom:13px}.work-policy-note{padding-top:10px;border-top:1px solid #eee5d6;color:#777!important;font-size:10px!important}.policy-ack{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:11px 12px;border:1px solid #e9e9e9;border-radius:9px;background:#fff;color:#444;font-size:11px;line-height:1.5;cursor:pointer}.policy-ack input{width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:#9fc943}.policy-ack span{display:block}
+/* Certificate gallery: existing PDF rendered with a website-only overlay */
+.certificate-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin-top:24px}
+.certificate-choice{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:175px;padding:22px;text-align:left;border:1px solid #e8e8e8;border-radius:16px;background:#fff;box-shadow:0 4px 14px #00000008;transition:.25s}
+.certificate-choice:hover{transform:translateY(-4px);border-color:#c8df91;box-shadow:0 12px 25px #00000010}
+.certificate-choice-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#f2f7e7;color:#6f942b;font-size:22px}
+.certificate-choice strong{font-size:15px;color:#222}.certificate-choice small{max-width:280px;color:#888;font-size:11px;line-height:1.6}.certificate-choice-arrow{position:absolute;right:20px;bottom:18px;color:#8bad3d;font-size:20px}
+.certificate-gallery-heading{margin:5px 0 18px}.certificate-gallery-heading h3{margin:0 0 7px;font-size:20px}.certificate-gallery-heading p{margin:0;color:#888;font-size:12px;line-height:1.6}
+.certificate-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;max-width:1000px}
+.certificate-preview-card{min-width:0;padding:10px;border:1px solid #e9e9e9;border-radius:13px;background:#fff;box-shadow:0 4px 13px #00000008}
+.certificate-preview-frame{position:relative;overflow:hidden;border-radius:7px;background:#f7f7f7;line-height:0}.certificate-preview-frame canvas{display:block;width:100%;height:auto}
+.certificate-preview-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;pointer-events:none;background:rgba(255,255,255,.035)}
+.certificate-preview-overlay:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-28deg,transparent 0 65px,rgba(255,255,255,.14) 66px 68px,transparent 69px 130px)}
+.certificate-preview-overlay span{position:relative;transform:rotate(-25deg);padding:8px 13px;border:1px solid rgba(70,70,70,.28);background:rgba(255,255,255,.54);color:rgba(40,40,40,.58);font-size:clamp(11px,1.5vw,17px);font-weight:950;letter-spacing:2px;white-space:nowrap}
+.certificate-preview-overlay small{position:absolute;right:8px;bottom:8px;padding:5px 7px;border-radius:4px;background:rgba(255,255,255,.78);color:#555;font-size:8px;font-weight:900;letter-spacing:1px}
+.certificate-preview-label{display:flex;justify-content:space-between;gap:8px;padding:11px 2px 9px;font-size:10px}.certificate-preview-label strong{color:#333;letter-spacing:.5px}.certificate-preview-label span{color:#999}
+.certificate-select-btn{width:100%;padding:11px;border:0;border-radius:8px;background:#c8ef59;color:#222;font-size:10px;font-weight:900;transition:.2s}.certificate-select-btn:hover{background:#b9e443;transform:translateY(-1px)}
+.certificate-loading{grid-column:1/-1;padding:25px;border:1px dashed #ddd;border-radius:12px;color:#777;font-size:12px;text-align:center}.certificate-error{color:#a45c50;background:#fff9f7}
+@media(max-width:760px){.certificate-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.certificate-choice-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.certificate-gallery{gap:9px}.certificate-preview-card{padding:7px}.certificate-preview-label{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.certificate-choice,.certificate-select-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -568,7 +588,7 @@ const services={
  assignment:{title:"Assignments",subtitle:"Choose the type of assignment you need.",price:99,options:["Create Assignment","Other Assignments"]},
  report:{title:"Project Reports",subtitle:"Choose the project documentation you need.",price:99,options:["Project Report","Synopsis","Mini Project Report","Other Project Work"]},
  design:{title:"Graphic Design",subtitle:"Choose the design you need.",price:99,options:["Event Poster","Banner","Invitation","Social Media Design","Other Design"]},
- certificate:{title:"Certificates",subtitle:"Choose the certificate design you need.",price:49,options:["Programming & Coding","Artificial Intelligence & Technology","Communication Skills","Leadership & Teamwork","Seminar Participation","Webinar Participation","Workshop Participation","Event Participation","Technical Fest","Volunteering & Social Activities","Academic & Skill Development","Other"]},
+ certificate:{title:"Certificates",subtitle:"Choose a template from the gallery or submit your requirements manually.",price:49,options:[]},
  cv:{title:"CV / Resume Designing",subtitle:"Choose the resume format that matches your current career stage.",options:["Fresher Resume","Internship Resume","Experienced Professional Resume","Academic CV"]}
 };
 
@@ -694,9 +714,44 @@ function openService(key){
 function renderOptions(){
  const area=document.getElementById("serviceContent");
  if(currentService==="custom"){selectedOption="Custom Request";renderForm();return}
+ if(currentService==="certificate"){
+  area.innerHTML='<div class="certificate-choice-grid"><button class="certificate-choice" onclick="renderCertificateGallery()"><span class="certificate-choice-icon">▧</span><strong>Choose from Gallery</strong><small>Browse 10 certificate designs and select a template.</small><span class="certificate-choice-arrow">→</span></button><button class="certificate-choice" onclick="startManualCertificate()"><span class="certificate-choice-icon">✎</span><strong>Enter Details Manually</strong><small>Share your requirements. Ashu Campus will select a suitable design.</small><span class="certificate-choice-arrow">→</span></button></div>';
+  return;
+ }
  const service=services[currentService];
- area.innerHTML=`<div class="option-list">${service.options.map((o,i)=>`<button class="option" onclick="selectOption(${i})">${esc(o)}<span>→</span></button>`).join("")}</div>`;
+ area.innerHTML='<div class="option-list">'+service.options.map((o,i)=>'<button class="option" onclick="selectOption('+i+')">'+esc(o)+'<span>→</span></button>').join("")+'</div>';
 }
+const CERTIFICATE_PDF="assets/certificates/Ashu%20Campus%20Certificate%20Collection%20(CERT-001%20to%20CERT-010)_20261226_214035_0000.pdf";
+function loadPdfJs(){
+ if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+ if(window.certificatePdfJsPromise)return window.certificatePdfJsPromise;
+ window.certificatePdfJsPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");script.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+  script.onload=()=>{if(!window.pdfjsLib){reject(new Error("PDF viewer did not initialise."));return;}window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";resolve(window.pdfjsLib);};
+  script.onerror=()=>reject(new Error("Could not load the PDF preview library."));document.head.appendChild(script);
+ });
+ return window.certificatePdfJsPromise;
+}
+async function renderCertificateGallery(){
+ const area=document.getElementById("serviceContent");
+ area.innerHTML='<button class="back" onclick="renderOptions()">← BACK TO CERTIFICATE OPTIONS</button><div class="certificate-gallery-heading"><h3>Certificate Gallery</h3><p>Select a design to continue. Each preview carries an Ashu Campus watermark overlay.</p></div><div class="certificate-gallery" id="certificateGallery"><div class="certificate-loading">Loading certificate previews…</div></div>';
+ try{
+  const pdfjs=await loadPdfJs();const pdf=await pdfjs.getDocument(CERTIFICATE_PDF).promise;const gallery=document.getElementById("certificateGallery");if(!gallery)return;gallery.innerHTML="";
+  const count=Math.min(pdf.numPages,10);
+  for(let i=1;i<=count;i++){
+   const page=await pdf.getPage(i);const base=page.getViewport({scale:1});const scale=Math.min(1.35,280/base.width);const viewport=page.getViewport({scale});
+   const card=document.createElement("article");card.className="certificate-preview-card";const frame=document.createElement("div");frame.className="certificate-preview-frame";
+   const canvas=document.createElement("canvas");canvas.width=Math.ceil(viewport.width*2);canvas.height=Math.ceil(viewport.height*2);canvas.style.width="100%";canvas.style.height="auto";frame.appendChild(canvas);
+   const overlay=document.createElement("div");overlay.className="certificate-preview-overlay";overlay.innerHTML='<span>ASHU CAMPUS</span><small>PREVIEW</small>';frame.appendChild(overlay);
+   const label=document.createElement("div");label.className="certificate-preview-label";label.innerHTML='<strong>CERT-'+String(i).padStart(3,"0")+'</strong><span>Template '+String(i).padStart(2,"0")+'</span>';
+   const choose=document.createElement("button");choose.className="certificate-select-btn";choose.textContent="Select Template →";choose.onclick=()=>selectCertificateTemplate(i);
+   card.append(frame,label,choose);gallery.appendChild(card);await page.render({canvasContext:canvas.getContext("2d"),viewport:page.getViewport({scale:scale*2})}).promise;
+  }
+  if(count===0)gallery.innerHTML='<div class="certificate-loading">No certificate pages were found in the PDF.</div>';
+ }catch(error){const gallery=document.getElementById("certificateGallery");if(gallery)gallery.innerHTML='<div class="certificate-loading certificate-error">Could not load PDF previews. Go back and use manual submission instead.</div>';console.error(error);}
+}
+function startManualCertificate(){answers={templateId:"Manual selection"};selectedOption="Enter Details Manually";pushView("form");renderForm();window.scrollTo({top:0,behavior:"smooth"});}
+function selectCertificateTemplate(number){answers={templateId:"CERT-"+String(number).padStart(3,"0")};selectedOption="Gallery Template "+answers.templateId;pushView("form");renderForm();window.scrollTo({top:0,behavior:"smooth"});}
 function selectOption(i){
  selectedOption=services[currentService].options[i];answers={};selectedFiles=[];summaryMarkup="";pushView("form");renderForm();window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -770,11 +825,13 @@ function renderForm(){
  }[currentService];
 
  if(cert)fields=[
-  ["studentName","Student's Full Name","text","Enter full name"],
-  ["rollNumber","Roll Number","text","Enter roll number"],
-  ["collegeName","College Name","text","Enter college name"],
-  ["department","Department / Branch","text","Enter department or branch","required"],
-  ["certificateType","Certificate Type","select",services.certificate.options,"required"]
+  ["studentName","Recipient / Student Name","text","Enter the name exactly as it should appear","required"],
+  ["certificateTitle","Certificate Title","text","e.g. Certificate of Participation","required"],
+  ["achievement","Achievement / Description","textarea","What is this certificate being awarded for?","required"],
+  ["date","Certificate Date","date",""],
+  ["organisation","Organisation / College Name","text","Enter the organisation name"],
+  ["department","Department / Branch","text","Enter department or branch"],
+  ["extraNotes","Additional Instructions (Optional)","textarea","Any specific wording, signatory details or design instructions?"]
  ];
 
  let html=`<button class="back" onclick="goBack()">← ${custom?"BACK TO HOME":"BACK TO OPTIONS"}</button>
@@ -851,7 +908,7 @@ function showSummary(){
   total=base+(bands[answers.pages||"Up to 20 pages"]??0);
  }
  }
- const labels={studentName:"Student's Full Name",rollNumber:"Roll Number",collegeName:"College Name",department:"Department / Branch",certificateType:"Certificate Type",extraNotes:"Additional Details",slides:"Number of Slides",pages:currentService==="assignment"?"Number of Pages":"Approximate Page Range"};
+ const labels={templateId:"Selected Certificate Template",studentName:"Recipient / Student Name",certificateTitle:"Certificate Title",achievement:"Achievement / Description",date:"Certificate Date",organisation:"Organisation",department:"Department / Branch",rollNumber:"Roll Number",collegeName:"College Name",certificateType:"Certificate Type",extraNotes:"Additional Instructions",slides:"Number of Slides",pages:currentService==="assignment"?"Number of Pages":"Approximate Page Range"};
  const extraKeys=["extraNotes","additionalDetails","additionalRequirements","otherDetails"];
  const fieldLabel=k=>labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
  const customerEntries=Object.entries(answers).filter(([k,v])=>v&&!extraKeys.includes(k));
