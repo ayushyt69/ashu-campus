@@ -403,6 +403,31 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 @media(max-width:760px){.certificate-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.certificate-choice-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.certificate-gallery{gap:9px}.certificate-preview-card{padding:7px}.certificate-preview-label{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.certificate-choice,.certificate-select-btn{transition:none}}
+/* Dedicated certificate screens */
+.certificate-mode .detail-heading,.certificate-mode .service-side-art{display:none}
+.certificate-mode{padding-top:30px}
+.certificate-mode #serviceContent{width:100%}
+.certificate-start{max-width:900px;margin:18px auto 55px}
+.certificate-start-kicker,.certificate-subpage-kicker{font-size:10px;letter-spacing:3px;color:#89966d;font-weight:900}
+.certificate-start h3{font-size:clamp(36px,6vw,58px);letter-spacing:-2.5px;margin:12px 0 8px}
+.certificate-start>p{font-size:13px;color:#777;line-height:1.7;margin:0 0 28px}
+.certificate-choice-grid{max-width:900px;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.certificate-choice{min-height:205px;padding:26px}
+.certificate-subpage{max-width:1100px;margin:0 auto 50px}
+.certificate-subpage-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:12px}
+.certificate-subpage-top .back{margin:0}
+.certificate-gallery-heading{margin:10px 0 25px}
+.certificate-gallery-heading h3{font-size:clamp(30px,5vw,43px);letter-spacing:-1.8px;margin:0 0 9px}
+.certificate-gallery-heading p{font-size:13px}
+.certificate-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:none}
+.certificate-select-btn{font-size:11px;padding:13px}
+.certificate-form-panel{width:min(720px,100%);margin:10px auto 45px;padding:28px}
+.certificate-form-heading h3{font-size:24px;margin:0 0 7px}
+.certificate-form-heading{margin-bottom:22px}
+.certificate-selected-label{padding:11px 13px;border:1px solid #e0e8d0;border-radius:9px;background:#f9fbf5;color:#60783a;font-size:12px;font-weight:750;margin-bottom:8px}
+.certificate-mode .panel{box-shadow:0 10px 30px #11110808}
+@media(max-width:760px){.certificate-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.certificate-choice-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.certificate-subpage-top{align-items:flex-start}.certificate-subpage-kicker{font-size:8px}.certificate-gallery{gap:10px}.certificate-preview-card{padding:8px}.certificate-form-panel{padding:18px}}
 </style>
 </head>
 <body>
@@ -713,12 +738,14 @@ function openService(key){
 }
 function renderOptions(){
  const area=document.getElementById("serviceContent");
+ const page=document.getElementById("servicePage");
+ page.classList.toggle("certificate-mode",currentService==="certificate");
  if(currentService==="custom"){selectedOption="Custom Request";renderForm();return}
  if(currentService==="certificate"){
-  area.innerHTML='<div class="certificate-choice-grid"><button class="certificate-choice" onclick="renderCertificateGallery()"><span class="certificate-choice-icon">▧</span><strong>Choose from Gallery</strong><small>Browse available certificate designs and select a template.</small><span class="certificate-choice-arrow">→</span></button><button class="certificate-choice" onclick="startManualCertificate()"><span class="certificate-choice-icon">✎</span><strong>Enter Details Manually</strong><small>Share your requirements. Ashu Campus will select a suitable design.</small><span class="certificate-choice-arrow">→</span></button></div>';
+  area.innerHTML='<div class="certificate-start"><div class="certificate-start-kicker">CERTIFICATE DESIGN SERVICE</div><h3>Certificates</h3><p>Choose a design or share your requirements. We will take care of the rest.</p><div class="certificate-choice-grid"><button class="certificate-choice" onclick="renderCertificateGallery()"><span class="certificate-choice-icon">▧</span><strong>Choose from Gallery</strong><small>Explore certificate designs and select the one you like.</small><span class="certificate-choice-arrow">→</span></button><button class="certificate-choice" onclick="startManualCertificate()"><span class="certificate-choice-icon">✎</span><strong>Enter Details Manually</strong><small>Tell us what you need. We will select a suitable design.</small><span class="certificate-choice-arrow">→</span></button></div></div>';
   return;
  }
- const service=services[currentService];
+ page.classList.remove("certificate-mode");
  area.innerHTML='<div class="option-list">'+service.options.map((o,i)=>'<button class="option" onclick="selectOption('+i+')">'+esc(o)+'<span>→</span></button>').join("")+'</div>';
 }
 const CERTIFICATE_PDF="assets/certificates/Ashu%20Campus%20Certificate%20Collection%20(CERT-001%20to%20CERT-010)_20261226_214035_0000.pdf";
@@ -733,8 +760,10 @@ function loadPdfJs(){
  return window.certificatePdfJsPromise;
 }
 async function renderCertificateGallery(){
+ pushView("gallery");showView("gallery");
+ const page=document.getElementById("servicePage");page.classList.add("certificate-mode");
  const area=document.getElementById("serviceContent");
- area.innerHTML='<button class="back" onclick="renderOptions()">← BACK TO CERTIFICATE OPTIONS</button><div class="certificate-gallery-heading"><h3>Certificate Gallery</h3><p>Select a design to continue. Each preview carries an Ashu Campus watermark overlay.</p></div><div class="certificate-gallery" id="certificateGallery"><div class="certificate-loading">Loading certificate previews…</div></div>';
+ area.innerHTML='<div class="certificate-subpage"><div class="certificate-subpage-top"><button class="back" onclick="goBack()">← BACK TO CERTIFICATES</button><span class="certificate-subpage-kicker">DESIGN COLLECTION</span></div><div class="certificate-gallery-heading"><h3>Choose your design</h3><p>Browse the collection and select a certificate template.</p></div><div class="certificate-gallery" id="certificateGallery"><div class="certificate-loading">Loading certificate previews…</div></div></div>';
  try{
   const pdfjs=await loadPdfJs();const pdf=await pdfjs.getDocument(CERTIFICATE_PDF).promise;const gallery=document.getElementById("certificateGallery");if(!gallery)return;gallery.innerHTML="";
   const count=Math.min(pdf.numPages,10);
@@ -744,7 +773,7 @@ async function renderCertificateGallery(){
    const canvas=document.createElement("canvas");canvas.width=Math.ceil(viewport.width*2);canvas.height=Math.ceil(viewport.height*2);canvas.style.width="100%";canvas.style.height="auto";frame.appendChild(canvas);
    const overlay=document.createElement("div");overlay.className="certificate-preview-overlay";overlay.innerHTML='<span>ASHU CAMPUS</span><small>PREVIEW</small>';frame.appendChild(overlay);
    const label=document.createElement("div");label.className="certificate-preview-label";label.innerHTML='<strong>CERT-'+String(i).padStart(3,"0")+'</strong><span>Template '+String(i).padStart(2,"0")+'</span>';
-   const choose=document.createElement("button");choose.className="certificate-select-btn";choose.textContent="Select Template →";choose.onclick=()=>selectCertificateTemplate(i);
+   const choose=document.createElement("button");choose.className="certificate-select-btn";choose.textContent="Use This Template →";choose.onclick=()=>selectCertificateTemplate(i);
    card.append(frame,label,choose);gallery.appendChild(card);await page.render({canvasContext:canvas.getContext("2d"),viewport:page.getViewport({scale:scale*2})}).promise;
   }
   if(count===0)gallery.innerHTML='<div class="certificate-loading">No certificate pages were found in the PDF.</div>';
@@ -834,7 +863,9 @@ function renderForm(){
   ["extraNotes","Additional Instructions (Optional)","textarea","Any specific wording, signatory details or design instructions?"]
  ];
 
- let html=`<button class="back" onclick="goBack()">← ${custom?"BACK TO HOME":"BACK TO OPTIONS"}</button>
+ const page=document.getElementById("servicePage");
+ page.classList.toggle("certificate-mode",cert);
+ let html=cert?`<div class="certificate-subpage"><div class="certificate-subpage-top"><button class="back" onclick="goBack()">← BACK TO ${answers.templateId==="Manual selection"?"CERTIFICATES":"GALLERY"}</button><span class="certificate-subpage-kicker">CERTIFICATE REQUEST</span></div><div class="panel certificate-form-panel"><div class="certificate-form-heading"><h3>Certificate Details</h3><p class="panel-sub">Enter the information carefully before submitting.</p></div><div class="certificate-selected-label">${esc(answers.templateId==="Manual selection"?"Design selection: Ashu Campus will choose a suitable design.":"Selected template: "+answers.templateId)}</div>`:`<button class="back" onclick="goBack()">← ${custom?"BACK TO HOME":"BACK TO OPTIONS"}</button>
  <div class="panel"><h3>${esc(selectedOption)}</h3><p class="panel-sub">Fill in the details below.</p>`;
 
  fields.forEach(([id,label,type,placeholder,required])=>{
@@ -860,6 +891,7 @@ function renderForm(){
 
  if(currentService==="ppt")html+=`<div class="hint" id="pptPrice">PPT package: ₹99 / 10 slides.</div>`;
  html+=`<div class="actions"><button class="primary-btn" onclick="showSummary()">Review Order →</button></div></div>`;
+ if(cert)html+="</div>";
  area.innerHTML=html;
 
  if(cert){
