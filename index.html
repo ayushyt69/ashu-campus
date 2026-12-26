@@ -94,6 +94,10 @@ footer{padding:20px 7%;border-top:1px solid var(--line);display:flex;justify-con
 @media(max-width:650px){header{height:65px;padding:0 5%}#home{min-height:calc(100vh - 65px)}nav{gap:12px}nav a{font-size:9px}.home{min-height:calc(100vh - 118px);padding:28px 14px}.stage{width:155px;height:155px}.orb{width:95px;height:95px}.service-list{max-width:360px;gap:7px}.service-list button{padding:10px 12px;font-size:10px}.page{padding:22px 5% 45px}.page h2{font-size:40px}.panel{padding:17px}.detail-heading{margin-bottom:20px}.availability-notice{margin:12px 5% 0}.decor.one{left:5%;top:18%}.decor.two{right:5%;bottom:15%}footer{padding:18px 5%;font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+/* Remove browser focus and tap highlight */
+*{-webkit-tap-highlight-color:transparent}
+button:focus,button:focus-visible,a:focus,a:focus-visible{outline:none}
+
 /* Subtle button emphasis — original palette and layout retained */
 .primary-btn{padding:16px 26px;border:1px solid #d9e9a8;box-shadow:0 4px 12px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .25s ease,box-shadow .25s ease}
 .primary-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.14)}
