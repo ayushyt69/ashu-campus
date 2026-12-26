@@ -672,7 +672,7 @@ function pushView(view){
 function showView(view){
  currentView=view;
  const pageBack=document.getElementById("pageBack");
- if(pageBack)pageBack.hidden=(view==="form"||view==="summary");
+ if(pageBack)pageBack.hidden=(view==="form"||view==="summary"||view==="gallery");
  const home=document.getElementById("home");
  const page=document.getElementById("servicePage");
  if(view==="home"){home.style.display="block";page.classList.remove("active");}
