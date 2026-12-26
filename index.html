@@ -4,15 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ashu Campus | Student Workspace</title>
-<script>
-(function(){
- try{
-  const saved=localStorage.getItem("ashu-campus-theme");
-  const theme=saved||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-  document.documentElement.setAttribute("data-theme",theme);
- }catch(e){}
-})();
-</script>
 <style>
 :root{--ink:#171717;--muted:#777;--line:#e9e9e9;--lime:#c8ef59;--soft:#f7f8f3}
 *{box-sizing:border-box}
@@ -439,64 +430,6 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 @media(max-width:760px){.certificate-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.certificate-choice-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.certificate-subpage-top{align-items:flex-start}.certificate-subpage-kicker{font-size:8px}.certificate-gallery{gap:10px}.certificate-preview-card{padding:8px}.certificate-form-panel{padding:18px}}
 
-/* Light / dark theme support */
-:root{color-scheme:light}
-:root[data-theme="dark"]{
- color-scheme:dark;
- --ink:#f1f3ed;--muted:#a5aaa0;--line:#343a32;--soft:#20251f;
-}
-:root[data-theme="dark"] body{background:#141713;color:var(--ink)}
-:root[data-theme="dark"] header{background:rgba(20,23,19,.94);border-color:var(--line)}
-:root[data-theme="dark"] nav a{color:#a5aaa0}
-:root[data-theme="dark"] nav a:hover{color:#fff}
-:root[data-theme="dark"] .secondary-btn,
-:root[data-theme="dark"] .outline-btn,
-:root[data-theme="dark"] .option,
-:root[data-theme="dark"] .panel,
-:root[data-theme="dark"] .service-card,
-:root[data-theme="dark"] .service-art-card,
-:root[data-theme="dark"] .art-float{background:#20251f;color:var(--ink);border-color:#394136}
-:root[data-theme="dark"] .service-card{background:linear-gradient(145deg,#20251f 55%,#1a1f19)}
-:root[data-theme="dark"] .service-card.active{background:linear-gradient(145deg,#293322,#20291b);border-color:#9fc744}
-:root[data-theme="dark"] .service-icon{background:#2b3029;border-color:#41473e}
-:root[data-theme="dark"] .service-price,
-:root[data-theme="dark"] .total strong,
-:root[data-theme="dark"] footer strong{color:var(--ink)}
-:root[data-theme="dark"] .availability-notice,
-:root[data-theme="dark"] .orders-paused,
-:root[data-theme="dark"] .summary,
-:root[data-theme="dark"] .hint{background:#22291f;border-color:#394333;color:#c3cbb9}
-:root[data-theme="dark"] .availability-notice p,
-:root[data-theme="dark"] .hint,
-:root[data-theme="dark"] .orders-paused{color:#b3bba9}
-:root[data-theme="dark"] input,
-:root[data-theme="dark"] select,
-:root[data-theme="dark"] textarea{background:#1c211b;color:var(--ink);border-color:#42493f;color-scheme:dark}
-:root[data-theme="dark"] input::placeholder,
-:root[data-theme="dark"] textarea::placeholder{color:#858d80}
-:root[data-theme="dark"] .option:hover{background:#2a3027;border-color:#59634f}
-:root[data-theme="dark"] .service-side-art{background:linear-gradient(145deg,#292e27,#1d221c);border-color:#394136}
-:root[data-theme="dark"] .service-art-lines i{background:#41483e}
-:root[data-theme="dark"] footer{border-color:var(--line);color:#92998d}
-:root[data-theme="dark"] .ring{border-color:#454b40}
-:root[data-theme="dark"] .home .stage:before{border-color:#454b40}
-:root[data-theme="dark"] .home .stage:after{border-color:#30362d}
-:root[data-theme="dark"] .service-list button{background:#20251f;color:#c4c9bf;border-color:#3a4037}
-:root[data-theme="dark"] .service-list button:hover,
-:root[data-theme="dark"] .service-list button.active{background:#c8ef59;color:#171717;border-color:#c8ef59}
-:root[data-theme="dark"] .back,
-:root[data-theme="dark"] .suggest-link{color:#b0b6aa}
-:root[data-theme="dark"] .back:hover,
-:root[data-theme="dark"] .suggest-link:hover{color:#fff}
-:root[data-theme="dark"] .service-art-lines i{background:#41483e}
-:root[data-theme="dark"] .total{border-color:var(--line)}
-:root[data-theme="dark"] .ashu-offer-expiry-text,
-:root[data-theme="dark"] .ashu-offer-thanks{color:var(--ink)}
-.theme-toggle{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:18px;line-height:1;transition:background .2s,border-color .2s,transform .2s}
-.theme-toggle:hover{background:var(--soft);transform:rotate(-10deg)}
-.theme-toggle:focus-visible{outline:2px solid #9fc744;outline-offset:3px}
-@media(max-width:650px){.theme-toggle{width:34px;height:34px;flex-basis:34px;font-size:16px}header{gap:8px}nav{gap:10px}}
-
 </style>
 </head>
 <body>
@@ -573,8 +506,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
   <a onclick="goServices()">Services</a>
   <a onclick="openService('custom')">Custom Request</a>
  </nav>
- <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button>
-</header>
+ </header>
 
 <main id="home">
 <div class="availability-notice" id="availabilityNotice"><span class="availability-dot"></span><div><strong>Order Booking Temporarily Paused</strong><p>You're welcome to explore our services. New orders are currently unavailable.</p></div></div>
@@ -644,25 +576,6 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 </footer>
 
 
-<script>
-(function(){
- const button=document.getElementById("themeToggle");
- if(!button)return;
- function applyTheme(theme){
-  document.documentElement.setAttribute("data-theme",theme);
-  const dark=theme==="dark";
-  button.textContent=dark?"☀":"☾";
-  button.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
-  button.title=dark?"Switch to light mode":"Switch to dark mode";
- }
- applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light");
- button.addEventListener("click",function(){
-  const next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
-  applyTheme(next);
-  try{localStorage.setItem("ashu-campus-theme",next)}catch(e){}
- });
-})();
-</script>
 
 <script>
 (function(){
