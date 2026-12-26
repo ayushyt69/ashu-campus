@@ -472,9 +472,9 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
   <section class="services-wrap">
     <div class="services-heading"><strong>CHOOSE YOUR SERVICE</strong><span>Tap to select ↘</span></div>
     <div class="service-grid">
-      <button class="service-card active" data-id="ppt" style="--accent:#c9ed65"><span class="card-top"><i class="service-icon"><i class="icon-ppt"></i></i><span class="card-number">01</span><span class="selected-label">SELECTED</span></span><span class="service-title">PPT Making</span><span class="service-subtitle">Presentations that stand out</span><span class="service-price">₹99 / 10 Slides</span></button>
+      <button class="service-card active" data-id="ppt" style="--accent:#c9ed65"><span class="card-top"><i class="service-icon"><i class="icon-ppt"></i></i><span class="card-number">01</span><span class="selected-label">SELECTED</span></span><span class="service-title">PPT Creation</span><span class="service-subtitle">Presentations that stand out</span><span class="service-price">₹99 / 10 Slides</span></button>
       <button class="service-card" data-id="word" style="--accent:#9cc5f2"><span class="card-top"><i class="service-icon"><i class="icon-word"></i></i><span class="card-number">02</span><span class="selected-label">SELECTED</span></span><span class="service-title">Word Documents</span><span class="service-subtitle">Clean and structured files</span><span class="service-price">₹49 / 20 Pages</span></button>
-      <button class="service-card" data-id="assignment" style="--accent:#f1c38d"><span class="card-top"><i class="service-icon"><i class="icon-assignment"></i></i><span class="card-number">03</span><span class="selected-label">SELECTED</span></span><span class="service-title">Assignments</span><span class="service-subtitle">Academic work made easier</span><span class="service-price">₹49 / 20 Pages</span></button>
+      <button class="service-card" data-id="assignment" style="--accent:#f1c38d"><span class="card-top"><i class="service-icon"><i class="icon-assignment"></i></i><span class="card-number">03</span><span class="selected-label">SELECTED</span></span><span class="service-title">Assignments</span><span class="service-subtitle">Academic work made easier</span><span class="service-price">₹99 / 20 Pages</span></button>
       <button class="service-card" data-id="report" style="--accent:#b7a5ed"><span class="card-top"><i class="service-icon"><i class="icon-report"><i></i><i></i><i></i></i></i><span class="card-number">04</span><span class="selected-label">SELECTED</span></span><span class="service-title">Project Reports</span><span class="service-subtitle">Research and documentation</span><span class="service-price">₹99 / 20 Pages</span></button>
       <button class="service-card" data-id="design" style="--accent:#f1a8c5"><span class="card-top"><i class="service-icon"><i class="icon-design"></i></i><span class="card-number">05</span><span class="selected-label">SELECTED</span></span><span class="service-title">Graphic Design</span><span class="service-subtitle">Creative visual content</span><span class="service-price">₹99</span></button>
       <button class="service-card" data-id="certificate" style="--accent:#e8d18a"><span class="card-top"><i class="service-icon"><i class="icon-certificate"></i></i><span class="card-number">06</span><span class="selected-label">SELECTED</span></span><span class="service-title">Certificates</span><span class="service-subtitle">Custom certificate layouts</span><span class="service-price">₹49</span></button>
@@ -562,9 +562,9 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 </script>
 <script>
 const services={
- ppt:{title:"PPT Making",subtitle:"Choose your presentation type.",price:99,options:["College Presentation","Seminar Presentation","Technical Presentation","Project Presentation","Other PPT"]},
+ ppt:{title:"PPT Creation",subtitle:"Choose your presentation type.",price:99,options:["College Presentation","Seminar Presentation","Technical Presentation","Project Presentation","Other Presentations"]},
  word:{title:"Word Documents",subtitle:"Choose the document service you need.",price:49,options:["Document Formatting","Typing & Preparation","Lab Report","Other Document"]},
- assignment:{title:"Assignments",subtitle:"Choose the type of assignment you need.",price:49,options:["Create Assignment","Other Assignments"]},
+ assignment:{title:"Assignments",subtitle:"Choose the type of assignment you need.",price:99,options:["Create Assignment","Other Assignments"]},
  report:{title:"Project Reports",subtitle:"Choose the project documentation you need.",price:99,options:["Project Report","Synopsis","Mini Project Report","Other Project Work"]},
  design:{title:"Graphic Design",subtitle:"Choose the design you need.",price:99,options:["Event Poster","Banner","Invitation","Social Media Design","Other Design"]},
  certificate:{title:"Certificates",subtitle:"Choose the certificate design you need.",price:49,options:["Programming & Coding","Artificial Intelligence & Technology","Communication Skills","Leadership & Teamwork","Seminar Participation","Webinar Participation","Workshop Participation","Event Participation","Technical Fest","Volunteering & Social Activities","Academic & Skill Development","Other"]},
@@ -655,7 +655,7 @@ function goHome(){
 }
 function goServices(){openService(homeSelection);}
 function servicePriceLabel(key){
- const labels={ppt:"₹99 / 10 Slides",word:"₹49 / 20 Pages",assignment:"₹49 / 20 Pages",report:"₹99 / 20 Pages",design:"₹99",certificate:"₹49",cv:"₹129",custom:"Contact for pricing"};
+ const labels={ppt:"₹99 / 10 Slides",word:"₹49 / 20 Pages",assignment:"₹99 / 20 Pages",report:"₹99 / 20 Pages",design:"₹99",certificate:"₹49",cv:"₹129",custom:"Contact for pricing"};
  return labels[key]||"Contact for pricing";
 }
 function openService(key){
@@ -727,7 +727,7 @@ function renderForm(){
   assignment:[
    ["subject","Subject / Course name","text","Enter subject","required"],
    ["topic","Assignment topic","text","Enter assignment topic","required"],
-   ["pages","Approximate number of pages","select",["Up to 20 pages","21–40 pages","41–60 pages","61–80 pages","81–100 pages","101–150 pages","151–200 pages","201–300 pages","More than 300 pages"]],
+   ["pages","Number of pages","number","Enter total pages","required"],
    ["content","Do you have questions or instructions?","select",["Yes, I will provide them","No, I need help with the topic"]],
    ["format","Preferred format","select",["Word (DOCX)","PDF","Both"]],
    ["deadline","Submission deadline","date",""]
@@ -830,6 +830,10 @@ function showSummary(){
   const n=Number(answers.slides);
   if(!Number.isInteger(n)||n<1){alert("Please enter a valid number of slides.");return}
  }
+ if(currentService==="assignment"){
+  const n=Number(answers.pages);
+  if(!Number.isInteger(n)||n<1){alert("Please enter a valid number of pages.");return}
+ }
  const cert=currentService==="certificate";
  const serviceName=services[currentService]?.title||"Custom Request";
  let total=currentService==="custom"?null:cert?49:currentService==="cv"?129:services[currentService]?.price||0;
@@ -838,8 +842,13 @@ function showSummary(){
  }
  if(["word","assignment","report"].includes(currentService)){
   const bands={"Up to 20 pages":0,"21–40 pages":20,"41–60 pages":40,"61–80 pages":60,"81–100 pages":80,"101–150 pages":110,"151–200 pages":140,"201–300 pages":180,"More than 300 pages":210};
+  if(currentService==="assignment"){
+  const pages=Number(answers.pages);
+  total=99+Math.max(0,pages-20)*5;
+ }else{
   const base=currentService==="report"?99:49;
   total=base+(bands[answers.pages||"Up to 20 pages"]??0);
+ }
  }
  const labels={studentName:"Student's Full Name",rollNumber:"Roll Number",collegeName:"College Name",department:"Department / Branch",certificateType:"Certificate Type",extraNotes:"Additional Details",slides:"Number of Slides",pages:"Approximate Page Range"};
  const extraKeys=["extraNotes","additionalDetails","additionalRequirements","otherDetails"];
@@ -882,7 +891,7 @@ Please review my order requirements and let me know the next steps.`;
  summaryMarkup=`
  <div class="panel"><h3>Review your order</h3><p class="panel-sub">Check the details and price before continuing.</p>
  <div class="summary" style="margin-top:18px">${esc(summary)}</div>
- <div class="total"><div><b>Total price</b><div class="price-caption">${currentService==="custom"?"Final pricing will be discussed and confirmed based on your requirements before work begins.":currentService==="cv"?"Fixed price for CV / Resume Designing.":["word","assignment","report"].includes(currentService)?"Estimated price based on the selected page range.":currentService==="certificate"?"Fixed price for all certificate types.":currentService==="design"?"Fixed price for Graphic Design.":"Based on the selected service and requirements."}</div></div><strong>${currentService==="custom"?"To be discussed":total===null?"To be confirmed":"₹"+total}</strong></div>
+ <div class="total"><div><b>Total price</b><div class="price-caption">${currentService==="custom"?"Final pricing will be discussed and confirmed based on your requirements before work begins.":currentService==="assignment"?"₹99 covers up to 20 pages; each additional page costs ₹5.":currentService==="cv"?"Fixed price for CV / Resume Designing.":["word","assignment","report"].includes(currentService)?"Estimated price based on the selected page range.":currentService==="certificate"?"Fixed price for all certificate types.":currentService==="design"?"Fixed price for Graphic Design.":"Based on the selected service and requirements."}</div></div><strong>${currentService==="custom"?"To be discussed":total===null?"To be confirmed":"₹"+total}</strong></div>
  <div class="hint">Any selected files must be attached manually in the Telegram chat after opening it.</div>
  <div class="actions">${ordersOpen?`<button class="primary-btn" onclick="continueTelegram()">Confirm & Continue →</button>`:`<button class="primary-btn" disabled>Orders Temporarily Paused</button>`}<button class="outline-btn" onclick="goBack()">Edit Details</button></div>${ordersOpen?"":`<div class="orders-paused"><strong>Order booking is temporarily paused.</strong><br>Your order details are not being sent to Telegram. Please revisit Ashu Campus when booking reopens.</div>`}</div>`;
  document.getElementById("serviceContent").innerHTML=summaryMarkup;
