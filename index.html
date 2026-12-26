@@ -676,12 +676,14 @@ function showView(view){
  if(pageBack)pageBack.hidden=(view==="form"||view==="summary"||view==="gallery");
  const home=document.getElementById("home");
  const page=document.getElementById("servicePage");
- if(view==="home"){home.style.display="block";page.classList.remove("active");}
+ if(view==="home"){home.style.display="block";page.classList.remove("active","certificate-mode");}
  else{
   home.style.display="none";page.classList.add("active");
   if(view==="options")renderOptions();
   else if(view==="form")renderForm();
   else if(view==="summary")document.getElementById("serviceContent").innerHTML=summaryMarkup;
+  else if(view==="gallery"&&currentService==="certificate")renderCertificateGallery(false);
+  else if(view==="gallery")showView("options");
  }
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -747,7 +749,8 @@ function renderOptions(){
   return;
  }
  page.classList.remove("certificate-mode");
- area.innerHTML='<div class="option-list">'+service.options.map((o,i)=>'<button class="option" onclick="selectOption('+i+')">'+esc(o)+'<span>→</span></button>').join("")+'</div>';
+ const service=services[currentService];
+  area.innerHTML='<div class="option-list">'+(service?.options||[]).map((o,i)=>'<button class="option" onclick="selectOption('+i+')">'+esc(o)+'<span>→</span></button>').join("")+'</div>';
 }
 const CERTIFICATE_PDF="assets/certificates/Ashu%20Campus%20Certificate%20Collection%20(CERT-001%20to%20CERT-010)_20261226_214035_0000.pdf";
 function loadPdfJs(){
@@ -760,8 +763,9 @@ function loadPdfJs(){
  });
  return window.certificatePdfJsPromise;
 }
-async function renderCertificateGallery(){
- pushView("gallery");showView("gallery");
+async function renderCertificateGallery(addHistory=true){
+ if(currentService!=="certificate")return;
+ if(addHistory)pushView("gallery");
  const page=document.getElementById("servicePage");page.classList.add("certificate-mode");
  const area=document.getElementById("serviceContent");
  area.innerHTML='<div class="certificate-subpage"><div class="certificate-subpage-top"><button class="back" onclick="goBack()">← BACK TO CERTIFICATES</button><span class="certificate-subpage-kicker">DESIGN COLLECTION</span></div><div class="certificate-gallery-heading"><h3>Choose your design</h3><p>Browse the collection and select a certificate template.</p></div><div class="certificate-gallery" id="certificateGallery"><div class="certificate-loading">Loading certificate previews…</div></div></div>';
