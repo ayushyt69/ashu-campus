@@ -715,7 +715,7 @@ function renderOptions(){
  const area=document.getElementById("serviceContent");
  if(currentService==="custom"){selectedOption="Custom Request";renderForm();return}
  if(currentService==="certificate"){
-  area.innerHTML='<div class="certificate-choice-grid"><button class="certificate-choice" onclick="renderCertificateGallery()"><span class="certificate-choice-icon">▧</span><strong>Choose from Gallery</strong><small>Browse 10 certificate designs and select a template.</small><span class="certificate-choice-arrow">→</span></button><button class="certificate-choice" onclick="startManualCertificate()"><span class="certificate-choice-icon">✎</span><strong>Enter Details Manually</strong><small>Share your requirements. Ashu Campus will select a suitable design.</small><span class="certificate-choice-arrow">→</span></button></div>';
+  area.innerHTML='<div class="certificate-choice-grid"><button class="certificate-choice" onclick="renderCertificateGallery()"><span class="certificate-choice-icon">▧</span><strong>Choose from Gallery</strong><small>Browse available certificate designs and select a template.</small><span class="certificate-choice-arrow">→</span></button><button class="certificate-choice" onclick="startManualCertificate()"><span class="certificate-choice-icon">✎</span><strong>Enter Details Manually</strong><small>Share your requirements. Ashu Campus will select a suitable design.</small><span class="certificate-choice-arrow">→</span></button></div>';
   return;
  }
  const service=services[currentService];
