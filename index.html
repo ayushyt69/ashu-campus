@@ -382,6 +382,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
  .ashu-offer-reward:after,.ashu-offer-expiry-icon{animation:none!important;transition:none!important}
 }
 
+.work-policy{margin:20px 0 16px;padding:17px 18px;border:1px solid #eadfc8;border-left:4px solid #c99b4b;border-radius:12px;background:linear-gradient(135deg,#fffdf8,#fff);box-shadow:0 5px 16px rgba(80,60,20,.045)}.work-policy-head{display:flex;align-items:center;gap:9px;margin-bottom:10px;color:#78551d;font-size:11px;font-weight:900;letter-spacing:.55px}.work-policy-head span{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#f7edda;font-size:13px}.work-policy p{margin:0 0 9px;color:#555;font-size:11px;line-height:1.7}.work-policy p:last-of-type{margin-bottom:13px}.work-policy-note{padding-top:10px;border-top:1px solid #eee5d6;color:#777!important;font-size:10px!important}.policy-ack{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:11px 12px;border:1px solid #e9e9e9;border-radius:9px;background:#fff;color:#444;font-size:11px;line-height:1.5;cursor:pointer}.policy-ack input{width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:#9fc943}.policy-ack span{display:block}
 </style>
 </head>
 <body>
@@ -893,7 +894,14 @@ Please review my order requirements and let me know the next steps.`;
  <div class="summary" style="margin-top:18px">${esc(summary)}</div>
  <div class="total"><div><b>Total price</b><div class="price-caption">${currentService==="custom"?"Final pricing will be discussed and confirmed based on your requirements before work begins.":currentService==="assignment"?"₹99 covers up to 20 pages; each additional page costs ₹5.":currentService==="cv"?"Fixed price for CV / Resume Designing.":["word","assignment","report"].includes(currentService)?"Estimated price based on the selected page range.":currentService==="certificate"?"Fixed price for all certificate types.":currentService==="design"?"Fixed price for Graphic Design.":"Based on the selected service and requirements."}</div></div><strong>${currentService==="custom"?"To be discussed":total===null?"To be confirmed":"₹"+total}</strong></div>
  <div class="hint">Any selected files must be attached manually in the Telegram chat after opening it.</div>
- <div class="actions">${ordersOpen?`<button class="primary-btn" onclick="continueTelegram()">Confirm & Continue →</button>`:`<button class="primary-btn" disabled>Orders Temporarily Paused</button>`}<button class="outline-btn" onclick="goBack()">Edit Details</button></div>${ordersOpen?"":`<div class="orders-paused"><strong>Order booking is temporarily paused.</strong><br>Your order details are not being sent to Telegram. Please revisit Ashu Campus when booking reopens.</div>`}</div>`;
+ <section class="work-policy" aria-labelledby="workPolicyTitle">
+  <div class="work-policy-head" id="workPolicyTitle"><span aria-hidden="true">!</span> IMPORTANT — REVIEW BEFORE SUBMISSION</div>
+  <p>Please check your work carefully after delivery. Verify the content, spelling, formatting and your institution's requirements before submitting it.</p>
+  <p>Once you accept the delivered work, Ashu Campus is not responsible for issues arising from institutional evaluation, rejection, marks or changed requirements.</p>
+  <p class="work-policy-note">Corrections for mistakes or deviations from the agreed requirements should still be reported to Ashu Campus.</p>
+  <label class="policy-ack"><input type="checkbox" onchange="document.getElementById('confirmOrderBtn').disabled=${!ordersOpen}||!this.checked"><span>I have read and understood this policy.</span></label>
+ </section>
+ <div class="actions">${ordersOpen?`<button class="primary-btn" id="confirmOrderBtn" disabled onclick="continueTelegram()">Confirm & Continue →</button>`:`<button class="primary-btn" disabled>Orders Temporarily Paused</button>`}<button class="outline-btn" onclick="goBack()">Edit Details</button></div>${ordersOpen?"":`<div class="orders-paused"><strong>Order booking is temporarily paused.</strong><br>Your order details are not being sent to Telegram. Please revisit Ashu Campus when booking reopens.</div>`}</div>`;
  document.getElementById("serviceContent").innerHTML=summaryMarkup;
 }
 function continueTelegram(){
