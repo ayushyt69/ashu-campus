@@ -215,9 +215,112 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 @media(max-width:560px){.campus-buddy{right:9px;bottom:10px;gap:5px}.buddy-figure{width:86px;height:100px}.buddy-teaser{max-width:150px;margin-bottom:57px;font-size:10px;padding:9px 10px}.buddy-panel{right:10px;bottom:116px}}
 @media(prefers-reduced-motion:reduce){.buddy-figure,.buddy-teaser,.buddy-panel{animation:none}}
 
+
+/* Ashu Campus permanent live-offer ribbon */
+.ashu-live-offer-ribbon{
+ width:100%;min-height:39px;padding:9px 14px;
+ display:flex;justify-content:center;align-items:center;gap:9px;
+ flex-wrap:wrap;cursor:pointer;text-align:center;
+ background:#171917;color:#171717;
+ border-bottom:1px solid #dce5c9;
+ box-shadow:0 2px 13px rgba(145,180,65,.12);
+ transition:background .2s,box-shadow .2s;
+ position:relative;z-index:21;
+}
+.ashu-live-offer-ribbon:hover{
+ background:#20231e;
+ box-shadow:0 3px 19px rgba(145,180,65,.2);
+}
+.ashu-live-offer-ribbon:focus-visible{
+ outline:2px solid #9fc943;outline-offset:-3px;
+}
+.ashu-live-offer-dot{
+ width:7px;height:7px;flex:0 0 7px;border-radius:50%;
+ background:#c8ef59;box-shadow:0 0 7px #c8ef59,0 0 13px #c8ef5980;
+ animation:ashuOfferPulse 1.6s ease-in-out infinite;
+}
+.ashu-live-offer-label{
+ color:#c8ef59;font-size:10px;font-weight:900;letter-spacing:1.25px;
+}
+.ashu-live-offer-copy{color:#fff;font-size:11px;font-weight:700}
+.ashu-live-offer-arrow{color:#c8ef59;font-size:14px;font-weight:900}
+@keyframes ashuOfferPulse{50%{opacity:.4;box-shadow:0 0 3px #c8ef59}}
+.ashu-offer-modal{
+ position:fixed;inset:0;z-index:1000;padding:18px;
+ display:none;align-items:center;justify-content:center;
+ background:rgba(15,17,14,.58);backdrop-filter:blur(5px);
+}
+.ashu-offer-modal.is-open{display:flex}
+.ashu-offer-dialog{
+ width:min(100%,410px);max-height:calc(100vh - 36px);overflow:auto;
+ padding:27px;background:#fff;color:#171717;border:1px solid #e5e8df;
+ border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.24);
+ position:relative;animation:ashuOfferEnter .22s ease-out;
+}
+@keyframes ashuOfferEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ashu-offer-dialog:focus{outline:none}
+.ashu-offer-kicker{font-size:10px;letter-spacing:1.6px;font-weight:900;color:#829d36}
+.ashu-offer-title{font-size:clamp(38px,10vw,48px);line-height:.98;letter-spacing:-2.5px;margin:20px 0 13px;font-weight:950}
+.ashu-offer-title span{color:#91b82e}
+.ashu-offer-intro{font-size:13px;line-height:1.7;color:#666}
+.ashu-offer-reward{
+ margin:21px 0;padding:17px;text-align:center;
+ background:#f7f8f3;border:1px solid #e8edda;border-radius:11px;
+}
+.ashu-offer-reward small{font-size:10px;letter-spacing:1.2px;color:#777;font-weight:800}
+.ashu-offer-reward strong{display:block;margin:7px 0;font-size:20px}
+.ashu-offer-reward em{font-size:10px;font-style:normal;color:#829d36;font-weight:900;letter-spacing:1px}
+.ashu-offer-conditions{border-top:1px solid #ededed;padding-top:17px}
+.ashu-offer-conditions h3{font-size:12px;margin:0 0 11px}
+.ashu-offer-conditions p{font-size:12px;line-height:1.55;color:#666;margin:9px 0}
+.ashu-offer-conditions b{color:#91b82e;margin-right:7px}
+.ashu-offer-foot{margin-top:17px;text-align:center;color:#999;font-size:10px;line-height:1.5}
+@media(max-width:480px){
+ .ashu-live-offer-ribbon{gap:7px;padding:9px 8px}
+ .ashu-live-offer-label{font-size:9px}
+ .ashu-live-offer-copy{font-size:10px}
+ .ashu-offer-dialog{padding:23px}
+}
+@media(prefers-reduced-motion:reduce){.ashu-live-offer-dot,.ashu-offer-dialog{animation:none}}
+
 </style>
 </head>
 <body>
+
+<!-- Permanent clickable 5 + 1 loyalty offer ribbon -->
+<div class="ashu-live-offer-ribbon" id="ashuLiveOfferRibbon"
+     role="button" tabindex="0" aria-haspopup="dialog" aria-controls="ashuOfferModal"
+     aria-label="Live offer: complete five paid orders and get your sixth work free. Click for details">
+ <span class="ashu-live-offer-dot" aria-hidden="true"></span>
+ <span class="ashu-live-offer-label">LIVE OFFER</span>
+ <span class="ashu-live-offer-copy">5 WORKS + 1 FREE — Your 6th work is on us!</span>
+ <span class="ashu-live-offer-arrow" aria-hidden="true">↗</span>
+</div>
+
+<div class="ashu-offer-modal" id="ashuOfferModal" aria-hidden="true">
+ <section class="ashu-offer-dialog" role="dialog" aria-modal="true"
+          aria-labelledby="ashuOfferTitle" aria-describedby="ashuOfferIntro" tabindex="-1">
+  <div class="ashu-offer-kicker">ASHU CAMPUS · LOYALTY REWARD</div>
+  <h2 class="ashu-offer-title" id="ashuOfferTitle">5 WORKS.<br><span>1 FREE.</span></h2>
+  <p class="ashu-offer-intro" id="ashuOfferIntro">
+   Complete five paid orders with Ashu Campus and get your sixth work absolutely free.
+  </p>
+  <div class="ashu-offer-reward">
+   <small>YOUR SIXTH WORK</small>
+   <strong>100% FREE</strong>
+   <em>VALUE UP TO ₹99</em>
+  </div>
+  <div class="ashu-offer-conditions">
+   <h3>OFFER CONDITIONS</h3>
+   <p><b>✓</b>All orders must be placed using the same account.</p>
+   <p><b>✓</b>All six orders must be completed within four months.</p>
+   <p><b>✓</b>Only successfully completed and paid orders count.</p>
+   <p><b>✓</b>The free work must have a value of ₹99 or less.</p>
+  </div>
+  <div class="ashu-offer-foot">No fixed expiry date · Available until further notice.</div>
+ </section>
+</div>
+
 
 <header>
  <div class="brand">Ashu <span>Campus.</span></div>
@@ -696,6 +799,37 @@ function continueTelegram(){
   if(action==="top")window.scrollTo({top:0,behavior:"smooth"});
  }));
  window.setInterval(rotateLine,6500);
+})();
+</script>
+
+
+<script>
+(function(){
+ const ribbon=document.getElementById("ashuLiveOfferRibbon");
+ const modal=document.getElementById("ashuOfferModal");
+ const dialog=modal.querySelector(".ashu-offer-dialog");
+ function openOffer(){
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  dialog.focus();
+ }
+ function closeOffer(){
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+  ribbon.focus();
+ }
+ ribbon.addEventListener("click",openOffer);
+ ribbon.addEventListener("keydown",function(event){
+  if(event.key==="Enter"||event.key===" "){event.preventDefault();openOffer();}
+ });
+ modal.addEventListener("click",function(event){
+  if(event.target===modal)closeOffer();
+ });
+ document.addEventListener("keydown",function(event){
+  if(event.key==="Escape"&&modal.classList.contains("is-open"))closeOffer();
+ });
 })();
 </script>
 
