@@ -167,7 +167,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 .icon-certificate{width:26px;height:29px;border:2px solid #c4a34f;border-radius:3px;position:relative}
 .icon-certificate:before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#c9ed65;border:2px solid #c4a34f;left:5px;bottom:-9px}
 .icon-certificate:after{content:"";position:absolute;width:12px;height:2px;background:#c4a34f;top:8px;left:5px}
-.icon-cv{width:27px;height:29px;border:2px solid #555;border-radius:3px;position:relative}
+.icon-poster{width:25px;height:29px;border:2px solid #bd78ad;border-radius:3px;position:relative;background:linear-gradient(180deg,#faedf7 0 28%,#fff 28%)}\n.icon-poster:before{content:"";position:absolute;left:4px;top:9px;width:13px;height:3px;background:#bd78ad;box-shadow:0 6px #e3d4e0,0 12px #e3d4e0}\n.icon-poster:after{content:"";position:absolute;right:3px;bottom:3px;width:7px;height:7px;border-radius:50%;background:#c9ed65}\n.icon-cv{width:27px;height:29px;border:2px solid #555;border-radius:3px;position:relative}
 .icon-cv:before{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#a18ae0;top:4px;left:7px}
 .icon-cv:after{content:"";position:absolute;left:4px;bottom:4px;width:15px;height:6px;border-radius:7px 7px 2px 2px;background:#dcd5f4}
 .icon-custom{width:30px;height:30px;position:relative}
@@ -642,7 +642,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
       <button class="service-card" data-id="certificate" style="--accent:#e8d18a"><span class="card-top"><i class="service-icon"><i class="icon-certificate"></i></i><span class="card-number">06</span><span class="selected-label">SELECTED</span></span><span class="service-title">Certificates</span><span class="service-subtitle">Custom certificate layouts</span><span class="service-price">₹49</span></button>
       <button class="service-card" data-id="cv" style="--accent:#b8a9ed"><span class="card-top"><i class="service-icon"><i class="icon-cv"></i></i><span class="card-number">07</span><span class="selected-label">SELECTED</span></span><span class="service-title">CV / Resume</span><span class="service-subtitle">Professional first impressions</span><span class="service-price">₹129</span></button>
       <button class="service-card" data-id="custom" style="--accent:#a9d9c4"><span class="card-top"><i class="service-icon"><i class="icon-custom"></i></i><span class="card-number">08</span><span class="selected-label">SELECTED</span></span><span class="service-title">Custom Request</span><span class="service-subtitle">Something different in mind?</span><span class="service-price">Contact for pricing</span></button>
-      <button class="service-card" data-id="poster" style="--accent:#e6a7d7"><span class="card-top"><i class="service-icon">▧</i><span class="card-number">09</span><span class="selected-label">SELECTED</span></span><span class="service-title">Poster Presentation</span><span class="service-subtitle">Academic posters, made clear</span><span class="service-price">Price to be confirmed</span></button>
+      <button class="service-card" data-id="poster" style="--accent:#e6a7d7"><span class="card-top"><i class="service-icon"><i class="icon-poster"></i></i><span class="card-number">09</span><span class="selected-label">SELECTED</span></span><span class="service-title">Poster Presentation</span><span class="service-subtitle">Academic posters, made clear</span><span class="service-price">₹159</span></button>
     </div>
   </section>
   <div class="action-area"><button class="continue-btn" id="continueBtn" disabled>Choose a service to continue <span class="arrow">→</span></button><div class="cta-caption" id="ctaCaption">Explore our services</div></div>
@@ -705,9 +705,9 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
   design:["Graphic Design","Creative visual content","Continue with Graphic Design"],
   certificate:["Certificates","Custom certificate layouts","Continue with Certificates"],
   cv:["CV / Resume Designing","Professional first impressions","Continue with Resume"],
-  custom:["Custom Request","Your idea, your requirements","Submit Custom Request"]
+  poster:["Poster Presentation","Academic poster design","Continue with Poster Presentation"],\n  custom:["Custom Request","Your idea, your requirements","Submit Custom Request"]
  };
- const showcaseOrder=["ppt","word","assignment","report","design","certificate","cv","custom"];
+ const showcaseOrder=["ppt","word","assignment","report","design","certificate","cv","poster","custom"];
  let selectedArt="ppt",showcaseIndex=0,showcaseMode=true,nextShowcaseAt=performance.now()+3500,start=performance.now(),transition=start;
  function rr(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
  function ln(x,y,a,b,c="#ddd",w=3){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap="round";ctx.stroke()}
@@ -720,7 +720,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
  function certificate(t){ctx.save();ctx.translate(320,198);rr(-125,-78,250,156,6,"#fff","#d6c99f");rr(-115,-68,230,136,3,null,"#d6c99f");ctx.font="900 16px Georgia";ctx.textAlign="center";ctx.fillStyle="#b18c36";ctx.fillText("CERTIFICATE",0,-36);ln(-65,-20,65,-20,"#d6c99f",2);ln(-68,0,68,0,"#ddd",3);ln(-45,16,45,16,"#ddd",3);dot(0,45,16,"#f5e9c2");ctx.font="bold 18px Georgia";ctx.fillStyle="#b18c36";ctx.fillText("★",0,51);ctx.beginPath();ctx.moveTo(-8,59);ctx.lineTo(-17,83);ctx.lineTo(0,74);ctx.lineTo(17,83);ctx.lineTo(8,59);ctx.closePath();ctx.fillStyle="#c8a44d";ctx.fill();ctx.restore()}
  function cv(t){ctx.save();ctx.translate(320,210);rr(-105,-130,210,260,9,"#fff","#ddd");rr(-105,-130,210,73,9,"#f1f1f1");dot(-65,-94,20,"#d5d5d5");dot(-65,-101,8,"#fff");rr(-34,-110,105,8,3,"#222");rr(-34,-92,70,5,3,"#c9ed65");for(let i=0;i<3;i++){const y=-37+i*54;rr(-85,y,68,5,3,"#222");ln(-85,y+15,85,y+15,"#ddd",3);ln(-85,y+29,65,y+29,"#ddd",3)}rr(-85,112,170,5,3,"#eee");rr(-85,112,170*(.5+.5*Math.sin(t)),5,3,"#c9ed65");ctx.restore()}
  function custom(t){ctx.save();ctx.translate(320,210);[[Math.cos(t*.8)*85,Math.sin(t*.8)*85,"#c9ed65",19],[Math.cos(-t*.7+2)*90,Math.sin(-t*.7+2)*90,"#a18ae0",17],[Math.cos(t*.6+4)*100,Math.sin(t*.6+4)*100,"#e8a16f",18],[Math.cos(-t*.9+5)*70,Math.sin(-t*.9+5)*70,"#ddd",15]].forEach(p=>dot(p[0],p[1],p[3],p[2]));const s=1+Math.sin(t*2)*.06;ctx.scale(s,s);rr(-38,-38,76,76,17,"#202020");ctx.font="bold 42px Arial";ctx.fillStyle="#c9ed65";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("+",0,1);ctx.restore()}
- const drawings={ppt,word,assignment,report,design,certificate,cv,custom};
+ function poster(t){ctx.save();ctx.translate(320,210);ctx.rotate(-.025);rr(-112,-135,224,270,10,"#fff","#d9d9d9");rr(-112,-135,224,47,10,"#faedf7");rr(-92,-116,75,7,3,"#bd78ad");rr(-92,-101,125,4,2,"#d8c5d4");rr(-92,-70,118,62,6,"#f7e8f3");dot(-54,-40,18,"#bd78ad");dot(-54,-40,8,"#fff");rr(42,-69,48,7,3,"#bd78ad");rr(42,-53,38,5,3,"#e5d7e2");rr(42,-40,52,5,3,"#e5d7e2");rr(-92,10,184,7,3,"#333");for(let i=0;i<4;i++){rr(-92,29+i*20,105+(i%2)*35,4,2,"#dedede")}rr(32,24,60,72,5,"#faedf7");const heights=[22,39,29,51];for(let i=0;i<4;i++){const h=heights[i]*(.9+.1*Math.sin(t*2+i));rr(39+i*12,88-h,8,h,2,i===3?"#bd78ad":"#d7b4d0")}ln(36,90,88,90,"#d8c5d4",2);ctx.restore();ctx.save();ctx.translate(320+Math.sin(t*1.4)*118,210+Math.cos(t*1.1)*145);dot(0,0,8,"#c9ed65");ctx.restore();ctx.save();ctx.translate(320+Math.cos(t*1.1)*145,210+Math.sin(t*1.4)*105);dot(0,0,5,"#e8a16f");ctx.restore()}\n const drawings={ppt,word,assignment,report,design,certificate,cv,poster,custom};
  window.ashuDrawSelect=function(id){if(!(id in drawings))return;showcaseMode=false;selectedArt=id;transition=performance.now()};
  window.ashuDrawShowcase=function(){showcaseMode=true;showcaseIndex=0;selectedArt=showcaseOrder[showcaseIndex];nextShowcaseAt=performance.now()+3500;transition=performance.now()};
  function animate(now){
@@ -740,7 +740,7 @@ const services={
  design:{title:"Graphic Design",subtitle:"Choose the design you need.",price:99,options:["Event Poster","Banner","Invitation","Social Media Design","Other Design"]},
  certificate:{title:"Certificates",subtitle:"Choose a template from the gallery or submit your requirements manually.",price:49,options:[]},
  cv:{title:"CV / Resume Designing",subtitle:"Choose the resume format that matches your current career stage.",options:["Fresher Resume","Internship Resume","Experienced Professional Resume","Academic CV"]},
- poster:{title:"Poster Presentation",subtitle:"Choose how you would like your academic poster prepared.",options:["Poster Design Only","Poster + Presentation Script"]}
+ poster:{title:"Poster Presentation",subtitle:"Choose how you would like your academic poster prepared.",price:159,options:["Poster Design Only","Poster + Presentation Script"]}
 };
 
 const hints={
@@ -841,7 +841,7 @@ function goHome(){
 }
 function goServices(){if(homeSelection){openService(homeSelection);return;}document.querySelector(".services-wrap")?.scrollIntoView({behavior:"smooth",block:"center"});}
 function servicePriceLabel(key){
- const labels={ppt:"₹99 / 10 Slides",word:"₹49 / 20 Pages",assignment:"₹99 / 20 Pages",report:"₹99 / 20 Pages",design:"₹99",certificate:"₹49",cv:"₹129",poster:"Price to be confirmed",custom:"Contact for pricing"};
+ const labels={ppt:"₹99 / 10 Slides",word:"₹49 / 20 Pages",assignment:"₹99 / 20 Pages",report:"₹99 / 20 Pages",design:"₹99",certificate:"₹49",cv:"₹129",poster:"₹159",custom:"Contact for pricing"};
  return labels[key]||"Contact for pricing";
 }
 function openService(key){
@@ -1080,7 +1080,7 @@ function showSummary(){
  }
  const cert=currentService==="certificate";
  const serviceName=services[currentService]?.title||"Custom Request";
- let total=["custom","poster"].includes(currentService)?null:cert?49:currentService==="cv"?129:services[currentService]?.price||0;
+ let total=currentService==="custom"?null:cert?49:currentService==="cv"?129:services[currentService]?.price||0;
  if(currentService==="ppt"){
   const n=Number(answers.slides);total=n<=10?99:99+(n-10)*10;
  }
