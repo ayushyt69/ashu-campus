@@ -572,6 +572,18 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 .receipt-success-dialog h3{margin:0 0 10px;font-size:clamp(22px,5vw,27px);letter-spacing:-.7px;color:#171717}.receipt-success-dialog>p{margin:0;color:#70756c;font-size:14px;line-height:1.6}
 .receipt-success-dialog .receipt-instructions{margin:22px 0;background:#f5f7f0;border:1px solid #e9eddf;border-radius:12px;padding:18px;color:#34382f}.receipt-success-dialog .receipt-instructions ol{padding-left:21px;margin:12px 0 0}.receipt-success-dialog .primary-btn{width:100%;min-height:58px;border-radius:12px;touch-action:manipulation}
 @media(max-width:520px){.receipt-success-overlay{padding:18px}.receipt-success-dialog{padding:24px 20px;border-radius:16px;max-height:calc(100dvh - 36px)}}
+
+/* Instagram in-app browser gate */
+#instagramBrowserGate{display:none;position:fixed;inset:0;z-index:100000;background:rgba(18,20,24,.68);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:22px}
+#instagramBrowserGate.is-open{display:flex}
+.instagram-browser-dialog{width:min(100%,390px);background:#fff;border:1px solid #ededed;border-radius:20px;padding:28px 23px;text-align:center;box-shadow:0 22px 65px rgba(0,0,0,.2)}
+.instagram-browser-icon{width:54px;height:54px;margin:0 auto 18px;border-radius:16px;background:#f4f6f0;display:grid;place-items:center;font-size:25px}
+.instagram-browser-dialog h2{font-size:21px;letter-spacing:-.5px;line-height:1.2;margin:0 0 11px}
+.instagram-browser-dialog p{font-size:13px;line-height:1.7;color:#737373;margin:0}
+.instagram-browser-action{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;margin-top:22px;padding:13px 16px;border:0;border-radius:30px;background:var(--lime);color:#171717;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.35px;cursor:pointer}
+.instagram-browser-action:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){#instagramBrowserGate,.instagram-browser-dialog{transition:none!important}}
+
 </style>
 <script defer
   src="https://cdn.brekkymetrics.com/v1/brekky.js"
@@ -1145,6 +1157,7 @@ function renderForm(){
    if(!this.value.trim()){selectedFiles=[];const f=document.getElementById("referenceFiles");if(f)f.value="";}
   });
  }
+ if(window.checkInstagramBrowserGate)window.checkInstagramBrowserGate();
 }
 function updatePptPrice(){
  const el=document.getElementById("pptPrice");
@@ -1284,5 +1297,57 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
+<div id="instagramBrowserGate" aria-hidden="true">
+ <section class="instagram-browser-dialog" role="dialog" aria-modal="true" aria-labelledby="instagramBrowserTitle" aria-describedby="instagramBrowserDescription">
+  <div class="instagram-browser-icon" aria-hidden="true">🌐</div>
+  <h2 id="instagramBrowserTitle">Open in Mobile Browser</h2>
+  <p id="instagramBrowserDescription">For a smooth ordering experience and successful receipt download, please open ASHU.CAMPUS in your preferred mobile browser.</p>
+  <button class="instagram-browser-action" id="instagramExternalBrowserButton" type="button">Open in External Browser ↗</button>
+ </section>
+</div>
+<script>
+(function(){
+ const gate=document.getElementById("instagramBrowserGate");
+ const button=document.getElementById("instagramExternalBrowserButton");
+ if(!gate||!button)return;
+ const instagram=/instagram/i.test(navigator.userAgent);
+ const isAndroid=/android/i.test(navigator.userAgent);
+ let previousFocus=null;
+ function setBackgroundInert(value){
+  Array.from(document.body.children).forEach(node=>{
+   if(node!==gate && !node.matches("script,style"))node.inert=value;
+  });
+ }
+ window.checkInstagramBrowserGate=function(){
+  if(!instagram)return;
+  previousFocus=document.activeElement;
+  gate.classList.add("is-open");
+  gate.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  setBackgroundInert(true);
+  button.focus();
+ };
+ window.hideInstagramBrowserGate=function(){
+  gate.classList.remove("is-open");
+  gate.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+  setBackgroundInert(false);
+  if(previousFocus&&previousFocus.focus)previousFocus.focus();
+ };
+ button.addEventListener("click",function(){
+  const destination=window.location.origin+window.location.pathname;
+  if(isAndroid){
+   const intent="intent://"+window.location.host+window.location.pathname+
+    "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url="+
+    encodeURIComponent(destination)+";end";
+   window.location.href=intent;
+  }else{
+   window.open(destination,"_blank","noopener");
+  }
+ });
+})();
+</script>
+
 </body>
 </html>
