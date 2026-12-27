@@ -305,6 +305,44 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
  box-shadow:0 15px 45px rgba(38,59,21,.12);
  position:relative;animation:ashuOfferEnter .35s ease-out;
 }
+
+/* Compact offer dialog and visible close control */
+.ashu-offer-dialog{
+ width:min(100%,390px);
+ max-height:min(82vh,680px);
+ padding:22px;
+ border-radius:18px;
+}
+.ashu-offer-close{
+ position:absolute;top:12px;right:12px;z-index:5;
+ width:32px;height:32px;padding:0;border:1px solid #e9e2f3;
+ border-radius:50%;background:#f8f5fc;color:#5b4b70;
+ display:grid;place-items:center;font-size:23px;line-height:1;
+ cursor:pointer;transition:background .2s,transform .2s;
+}
+.ashu-offer-close:hover{background:#eee5ff;transform:rotate(90deg)}
+.ashu-offer-kicker{padding-right:38px;font-size:10px}
+.ashu-offer-title{font-size:36px;line-height:1;letter-spacing:-1.8px;margin:16px 0 9px}
+.ashu-offer-intro{font-size:12px;line-height:1.5;margin:0 0 14px}
+.ashu-bogo-reward{min-height:150px;padding:13px 12px;gap:6px}
+.ashu-bogo-equation{min-height:53px;font-size:46px}
+.ashu-bogo-plus{font-size:34px}
+.ashu-bogo-label{font-size:9px;letter-spacing:.8px}
+.ashu-bogo-limit{font-size:10px;padding:7px 12px}
+.ashu-offer-conditions{margin-top:17px}
+.ashu-offer-conditions h3{margin-bottom:9px}
+.ashu-offer-condition{min-height:70px;padding:10px}
+.ashu-offer-condition p{font-size:10px;line-height:1.4}
+.ashu-offer-foot{margin-top:12px;padding:10px}
+.ashu-offer-thanks{margin-top:12px;font-size:9px}
+@media(max-width:480px){
+ .ashu-offer-modal{padding:12px}
+ .ashu-offer-dialog{width:min(100%,370px);max-height:84dvh;padding:19px}
+ .ashu-offer-title{font-size:33px;margin:13px 0 8px}
+ .ashu-bogo-reward{min-height:138px}
+ .ashu-offer-condition-grid{gap:8px}
+}
+
 @keyframes ashuOfferEnter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .ashu-offer-dialog:focus{outline:none}
 .ashu-offer-kicker{font-size:11px;letter-spacing:1.6px;font-weight:900;color:#779a32}
@@ -514,7 +552,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 <!-- Animated clickable 5 + 1 loyalty offer ribbon -->
 <div class="ashu-live-offer-ribbon" id="ashuLiveOfferRibbon"
      role="button" tabindex="0" aria-haspopup="dialog" aria-controls="ashuOfferModal"
-     aria-label="Complete five paid orders and get your sixth work free. Click for offer conditions">
+     aria-label="Buy one service and get another service worth up to 49 rupees free. Click for offer details">
  <span class="ashu-offer-decor ashu-offer-orbit left" aria-hidden="true"></span>
  <span class="ashu-offer-decor ashu-offer-orbit right" aria-hidden="true"></span>
  <span class="ashu-offer-decor ashu-offer-star left" aria-hidden="true">✦</span>
@@ -531,6 +569,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 <div class="ashu-offer-modal" id="ashuOfferModal" aria-hidden="true">
  <section class="ashu-offer-dialog" role="dialog" aria-modal="true"
           aria-labelledby="ashuOfferTitle" aria-describedby="ashuOfferIntro" tabindex="-1">
+  <button class="ashu-offer-close" type="button" aria-label="Close offer popup">&times;</button>
   <div class="ashu-offer-kicker">ASHU CAMPUS · SPECIAL OFFER</div>
   <h2 class="ashu-offer-title" id="ashuOfferTitle">BUY 1, GET 1<br><span>FREE!</span></h2>
   <p class="ashu-offer-intro" id="ashuOfferIntro">
@@ -1141,6 +1180,7 @@ function continueTelegram(){
   document.body.style.overflow="";
   ribbon.focus();
  }
+ dialog.querySelector(".ashu-offer-close").addEventListener("click",closeOffer);
  ribbon.addEventListener("click",openOffer);
  ribbon.addEventListener("keydown",function(event){
   if(event.key==="Enter"||event.key===" "){event.preventDefault();openOffer();}
