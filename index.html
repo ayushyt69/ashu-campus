@@ -823,7 +823,7 @@ let currentService="";
 let selectedOption="";
 let answers={};
 let selectedFiles=[];
-let currentOrder="";
+
 const ordersOpen=true; // Set to true when order booking resumes.
 if(ordersOpen){document.getElementById("availabilityNotice")?.remove();document.getElementById("availabilityFootnote")?.remove();}
 let currentView="home";
@@ -877,7 +877,7 @@ function renderInfoPage(view){
    sections:[
     ["Information You Provide","Depending on the service, you may be asked for your name, contact details, educational information, project or design requirements, deadlines and reference materials. Please provide only information relevant to your request."],
     ["Why We Need This Information","The details you provide help us understand your requirements, prepare your request summary and communicate with you about the service you have requested."],
-    ["How Your Request Is Shared","When you choose to continue with a request, the website opens Telegram with a pre-filled message containing your request details. The message is not sent automatically; you decide whether to send it. You must attach any reference files manually in Telegram."],
+    ["How Your Request Is Shared","When you choose to continue with a request, the website opens the Ashu Campus Telegram chat without preparing or sending a message. You must manually attach your Order Receipt and any reference files, then send them yourself."],
     ["Third-Party Services","The website uses Telegram to facilitate communication and loads an analytics service provided by BrekkyMetrics. When you use these services, information may be processed under their respective terms and privacy policies. The exact analytics information processed depends on the provider's service and configuration."],
     ["Your Choices","You choose what information to enter and whether to send the prepared message through Telegram. Avoid sharing passwords, payment credentials or other information that is not needed for your request."],
     ["Privacy Questions","For a question or concern about information you have shared in connection with a service request, contact us through the communication channel used for that request."]
@@ -1192,7 +1192,7 @@ function showSummary(){
  if(currentService==="ppt"){let n=Number(answers.slides);total=n<=10?99:99+(n-10)*10}
  if(["word","assignment","report"].includes(currentService)){let bands={"Up to 20 pages":0,"21–40 pages":20,"41–60 pages":40,"61–80 pages":60,"81–100 pages":80,"101–150 pages":110,"151–200 pages":140,"201–300 pages":180,"More than 300 pages":210};total=currentService==="assignment"?99+Math.max(0,Number(answers.pages)-20)*5:(currentService==="report"?99:49)+(bands[answers.pages||"Up to 20 pages"]||0)}
  currentCalculatedTotal=total;currentReceiptCanvas=makeReceiptCanvas();let preview=currentReceiptCanvas.toDataURL("image/png");
- currentOrder="Hello Ashu Campus, I have reviewed my order. I am attaching my Order Receipt and reference files here.";
+ 
  pushView("summary");
  summaryMarkup='<div class="panel receipt-review-panel"><h3>Review Your Order</h3><div class="receipt-preview-frame"><img class="receipt-preview-image" src="'+preview+'" alt="Order Receipt preview"></div><div class="receipt-total-line"><span>Total Price</span><strong>'+(currentService==="custom"?"To be discussed":"₹"+total)+'</strong></div><details class="review-policy"><summary>Review Policy</summary><div class="review-policy-content"><p>Please check the delivered work carefully, including content, spelling, formatting and your institution requirements, before submitting it.</p><p>Ashu Campus is not responsible for institutional evaluation, rejection, marks or requirements changed after the agreed work is accepted.</p><p>Corrections for mistakes or deviations from the agreed requirements should still be reported.</p></div></details><label class="policy-ack"><input type="checkbox" id="policyAck" onchange="document.getElementById(\'confirmOrderBtn\').disabled=!this.checked"><span>I have read and understood the policy.</span></label><div class="actions"><button class="primary-btn" id="confirmOrderBtn" disabled onclick="confirmOrderReceipt()">Confirm &amp; Continue →</button><button class="outline-btn" onclick="goBack()">Edit Details</button></div></div>';
  document.getElementById("serviceContent").innerHTML=summaryMarkup;
