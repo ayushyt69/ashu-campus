@@ -560,6 +560,9 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 @media(max-width:760px){.certificate-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.certificate-choice-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.certificate-subpage-top{align-items:flex-start}.certificate-subpage-kicker{font-size:8px}.certificate-gallery{gap:10px}.certificate-preview-card{padding:8px}.certificate-form-panel{padding:18px}}
 
+
+/* Order receipt preview */
+.receipt-review-panel{max-width:760px;margin:18px auto;padding:22px}.receipt-review-panel h3{margin-bottom:18px}.receipt-preview-frame{max-height:70vh;overflow:auto;background:#f2f3f4;border:1px solid #e5e7e9;border-radius:10px;padding:12px;text-align:center}.receipt-preview-image{display:block;width:100%;height:auto;max-width:620px;margin:0 auto;box-shadow:0 3px 14px #00000012}.receipt-total-line{display:flex;justify-content:space-between;align-items:center;padding:17px 2px;border-bottom:1px solid var(--line);font-size:13px;font-weight:750}.receipt-total-line strong{font-size:20px}.review-policy{margin-top:18px;border:1px solid var(--line);border-radius:9px;padding:13px 15px}.review-policy summary{font-size:12px;font-weight:800;cursor:pointer}.review-policy-content{padding-top:8px;color:#666;font-size:12px;line-height:1.7}.review-policy-content p{margin:9px 0}.policy-ack{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12px;line-height:1.5}.policy-ack input{width:auto;margin:2px 0 0;flex:0 0 auto}.receipt-confirmation{max-width:620px;margin:18px auto}.receipt-confirmation>p{font-size:13px;color:#777}.receipt-instructions{margin:20px 0;padding:17px;background:#f7f8f3;border-radius:10px;font-size:13px;line-height:1.8}.receipt-instructions ol{padding-left:20px;margin:10px 0 0}.receipt-confirmation .primary-btn{width:100%}@media(max-width:650px){.receipt-review-panel{padding:15px}.receipt-preview-frame{padding:7px}.receipt-total-line strong{font-size:18px}}
 </style>
 <script defer
   src="https://cdn.brekkymetrics.com/v1/brekky.js"
@@ -1143,96 +1146,57 @@ function updateFiles(input){
  const el=document.getElementById("fileNames");
  if(el)el.textContent=selectedFiles.length?"Selected: "+selectedFiles.map(f=>f.name).join(", "):"No files selected.";
 }
+let currentCalculatedTotal=0,currentReceiptCanvas=null;
+function makeReceiptCanvas(){
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=1000,p=70;
+ const labels={templateId:"Selected Certificate Template",studentName:"Recipient / Student Name",certificateTitle:"Certificate Title",achievement:"Achievement / Description",date:"Certificate Date",organisation:"Organisation",department:"Department / Branch",rollNumber:"Roll Number",collegeName:"College Name",certificateType:"Certificate Type",extraNotes:"Additional Instructions",slides:"Number of Slides",pages:currentService==="assignment"?"Number of Pages":"Approximate Page Range"};
+ const extras=["extraNotes","additionalDetails","additionalRequirements","otherDetails"];
+ const entries=Object.entries(answers).filter(([k,v])=>v&&!extras.includes(k));
+ const additional=Object.entries(answers).filter(([k,v])=>v&&extras.includes(k));
+ const sections=[
+  ["SERVICE DETAILS",[["Service",services[currentService]?.title||"Custom Request"],["Category",selectedOption]]],
+  ["CUSTOMER REQUIREMENTS",entries.map(([k,v])=>[labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,x=>x.toUpperCase()),v])],
+  ["ADDITIONAL REQUIREMENTS",additional.length?additional.map(([k,v])=>[labels[k]||k,v]):[["Details","None provided"]]],
+  ["REFERENCE FILES",[["Files",selectedFiles.length?selectedFiles.map(x=>x.name).join(", "):"No files selected"]]]
+ ];
+ ctx.font="24px Arial";
+ const wrap=(s,max)=>{let out=[],line="";String(s).split(/\s+/).forEach(w=>{let t=line?line+" "+w:w;if(ctx.measureText(t).width>max&&line){out.push(line);line=w}else line=t});if(line)out.push(line);return out};
+ let H=300;sections.forEach(s=>{H+=75;s[1].forEach(r=>H+=65+Math.max(1,wrap(r[1],W-2*p).length)*31)});
+ H+=180;canvas.width=W;canvas.height=H;ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#171717";ctx.fillRect(0,0,W,12);
+ let y=78;ctx.font="800 42px Arial";ctx.fillStyle="#171717";ctx.fillText("ASHU",p,y);let x=ctx.measureText("ASHU").width;ctx.fillStyle="#86b92e";ctx.fillText(" CAMPUS",p+x,y);
+ ctx.textAlign="right";ctx.font="bold 17px Arial";ctx.fillStyle="#687078";ctx.fillText("ORDER RECEIPT",W-p,y);ctx.textAlign="left";
+ y+=48;ctx.fillStyle="#86b92e";ctx.fillRect(p,y,W-2*p,4);y+=58;
+ ctx.fillStyle="#171717";ctx.font="bold 34px Arial";ctx.fillText("Order Summary",p,y);y+=38;
+ ctx.fillStyle="#707780";ctx.font="18px Arial";ctx.fillText("Order date: "+new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"long",year:"numeric"}).format(new Date()),p,y);
+ sections.forEach(s=>{y+=62;ctx.fillStyle="#edf3e2";ctx.fillRect(p,y-24,W-2*p,38);ctx.fillStyle="#557f18";ctx.font="bold 17px Arial";ctx.fillText(s[0],p+14,y);y+=42;s[1].forEach(r=>{ctx.fillStyle="#747b82";ctx.font="bold 14px Arial";ctx.fillText(String(r[0]).toUpperCase(),p,y);y+=25;ctx.fillStyle="#202124";ctx.font="24px Arial";wrap(r[1],W-2*p).forEach(line=>{ctx.fillText(line,p,y);y+=31});y+=13})});
+ y+=12;ctx.fillStyle="#f4f8ec";ctx.fillRect(p,y,W-2*p,94);ctx.strokeStyle="#dce8c9";ctx.strokeRect(p,y,W-2*p,94);
+ ctx.fillStyle="#68745a";ctx.font="bold 16px Arial";ctx.fillText("TOTAL PRICE",p+20,y+38);ctx.fillStyle="#171717";ctx.font="bold 29px Arial";ctx.textAlign="right";ctx.fillText(currentService==="custom"?"To be discussed":"₹"+currentCalculatedTotal,W-p-20,y+60);ctx.textAlign="left";
+ y+=137;ctx.strokeStyle="#e5e7e9";ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(W-p,y);ctx.stroke();ctx.textAlign="center";ctx.fillStyle="#777";ctx.font="16px Arial";ctx.fillText("ASHU CAMPUS · Everything You Need for Your Campus Work.",W/2,y+32);ctx.textAlign="left";
+ return canvas;
+}
 function showSummary(){
  const inputs=document.querySelectorAll("#serviceContent input:not([type=file]),#serviceContent textarea,#serviceContent select");
- for(const el of inputs){
-  if(el.id)answers[el.id]=el.value;
-  if(!el.checkValidity()){el.reportValidity();el.focus();return}
-  if(el.required&&!el.value.trim()){el.focus();alert("Please complete: "+el.previousElementSibling.textContent);return}
- }
- if(currentService==="ppt"){
-  const n=Number(answers.slides);
-  if(!Number.isInteger(n)||n<1){alert("Please enter a valid number of slides.");return}
- }
- if(currentService==="assignment"){
-  const n=Number(answers.pages);
-  if(!Number.isInteger(n)||n<1){alert("Please enter a valid number of pages.");return}
- }
- const cert=currentService==="certificate";
- const serviceName=services[currentService]?.title||"Custom Request";
- let total=currentService==="custom"?null:cert?49:currentService==="cv"?129:services[currentService]?.price||0;
- if(currentService==="ppt"){
-  const n=Number(answers.slides);total=n<=10?99:99+(n-10)*10;
- }
- if(["word","assignment","report"].includes(currentService)){
-  const bands={"Up to 20 pages":0,"21–40 pages":20,"41–60 pages":40,"61–80 pages":60,"81–100 pages":80,"101–150 pages":110,"151–200 pages":140,"201–300 pages":180,"More than 300 pages":210};
-  if(currentService==="assignment"){
-  const pages=Number(answers.pages);
-  total=99+Math.max(0,pages-20)*5;
- }else{
-  const base=currentService==="report"?99:49;
-  total=base+(bands[answers.pages||"Up to 20 pages"]??0);
- }
- }
- const labels={templateId:"Selected Certificate Template",studentName:"Recipient / Student Name",certificateTitle:"Certificate Title",achievement:"Achievement / Description",date:"Certificate Date",organisation:"Organisation",department:"Department / Branch",rollNumber:"Roll Number",collegeName:"College Name",certificateType:"Certificate Type",extraNotes:"Additional Instructions",slides:"Number of Slides",pages:currentService==="assignment"?"Number of Pages":"Approximate Page Range"};
- const extraKeys=["extraNotes","additionalDetails","additionalRequirements","otherDetails"];
- const fieldLabel=k=>labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
- const customerEntries=Object.entries(answers).filter(([k,v])=>v&&!extraKeys.includes(k));
- const additionalEntries=Object.entries(answers).filter(([k,v])=>v&&extraKeys.includes(k));
- const customerText=customerEntries.length?customerEntries.map(([k,v])=>`• ${fieldLabel(k)}: ${v}`).join("\n"):"No additional form fields provided.";
- const additionalText=additionalEntries.length?additionalEntries.map(([k,v])=>`${fieldLabel(k)}: ${v}`).join("\n"):"None provided.";
- const fileText=selectedFiles.length?selectedFiles.map(f=>"- "+f.name).join("\n"):"No files selected";
- const priceText=currentService==="custom"?"To be discussed based on your requirements":total===null?"To be confirmed":"₹"+total;
- let summary=`🎓 𝗔𝗦𝗛𝗨 𝗖𝗔𝗠𝗣𝗨𝗦
-━━━━━━━━━━━━━━━━━━
-
-🆕 𝗡𝗘𝗪 𝗖𝗨𝗦𝗧𝗢𝗠𝗘𝗥 𝗢𝗥𝗗𝗘𝗥
-
-🏷️ 𝗢𝗥𝗗𝗘𝗥 𝗦𝗨𝗠𝗠𝗔𝗥𝗬
-• Service: ${serviceName}
-• Category: ${selectedOption}
-• Price: ${priceText}
-
-━━━━━━━━━━━━━━━━━━
-✍️ 𝗖𝗨𝗦𝗧𝗢𝗠𝗘𝗥 𝗜𝗡𝗣𝗨𝗧𝗦
-(Information provided by the customer)
-
-${customerText}
-
-📋 𝗔𝗗𝗗𝗜𝗧𝗜𝗢𝗡𝗔𝗟 𝗥𝗘𝗤𝗨𝗜𝗥𝗘𝗠𝗘𝗡𝗧𝗦
-${additionalText}
-
-📎 𝗙𝗜𝗟𝗘𝗦 𝗧𝗢 𝗕𝗘 𝗔𝗧𝗧𝗔𝗖𝗛𝗘𝗗
-${fileText}
-
-━━━━━━━━━━━━━━━━━━
-🚀 𝗦𝗨𝗕𝗠𝗜𝗧𝗧𝗘𝗗 𝗩𝗜𝗔
-Ashu Campus Website
-
-Please review my order requirements and let me know the next steps.`;
- currentOrder=summary;
+ for(const el of inputs){if(el.id)answers[el.id]=el.value;if(!el.checkValidity()){el.reportValidity();el.focus();return}if(el.required&&!el.value.trim()){el.focus();return}}
+ if(currentService==="ppt"&&(!Number.isInteger(Number(answers.slides))||Number(answers.slides)<1)){alert("Please enter a valid number of slides.");return}
+ if(currentService==="assignment"&&(!Number.isInteger(Number(answers.pages))||Number(answers.pages)<1)){alert("Please enter a valid number of pages.");return}
+ let total=currentService==="custom"?null:currentService==="certificate"?49:currentService==="cv"?129:services[currentService]?.price||0;
+ if(currentService==="ppt"){let n=Number(answers.slides);total=n<=10?99:99+(n-10)*10}
+ if(["word","assignment","report"].includes(currentService)){let bands={"Up to 20 pages":0,"21–40 pages":20,"41–60 pages":40,"61–80 pages":60,"81–100 pages":80,"101–150 pages":110,"151–200 pages":140,"201–300 pages":180,"More than 300 pages":210};total=currentService==="assignment"?99+Math.max(0,Number(answers.pages)-20)*5:(currentService==="report"?99:49)+(bands[answers.pages||"Up to 20 pages"]||0)}
+ currentCalculatedTotal=total;currentReceiptCanvas=makeReceiptCanvas();let preview=currentReceiptCanvas.toDataURL("image/png");
+ currentOrder="Hello Ashu Campus, I have reviewed my order. I am attaching my Order Receipt and reference files here.";
  pushView("summary");
- summaryMarkup=`
- <div class="panel"><h3>Review your order</h3><p class="panel-sub">Check the details and price before continuing.</p>
- <div class="summary" style="margin-top:18px">${esc(summary)}</div>
- <div class="total"><div><b>Total price</b><div class="price-caption">${currentService==="custom"?"Final pricing will be discussed and confirmed based on your requirements before work begins.":currentService==="assignment"?"₹99 covers up to 20 pages; each additional page costs ₹5.":currentService==="cv"?"Fixed price for CV / Resume Designing.":["word","assignment","report"].includes(currentService)?"Estimated price based on the selected page range.":currentService==="certificate"?"Fixed price for all certificate types.":currentService==="design"?"Fixed price for Graphic Design.":"Based on the selected service and requirements."}</div></div><strong>${currentService==="custom"?"To be discussed":total===null?"To be confirmed":"₹"+total}</strong></div>
- <div class="hint">Any selected files must be attached manually in the Telegram chat after opening it.</div>
- <section class="work-policy" aria-labelledby="workPolicyTitle">
-  <div class="work-policy-head" id="workPolicyTitle"><span aria-hidden="true">!</span> IMPORTANT — REVIEW BEFORE SUBMISSION</div>
-  <p>Please check your work carefully after delivery. Verify the content, spelling, formatting and your institution's requirements before submitting it.</p>
-  <p>Once you accept the delivered work, Ashu Campus is not responsible for issues arising from institutional evaluation, rejection, marks or changed requirements.</p>
-  <p class="work-policy-note">Corrections for mistakes or deviations from the agreed requirements should still be reported to Ashu Campus.</p>
-  <label class="policy-ack"><input type="checkbox" onchange="document.getElementById('confirmOrderBtn').disabled=${!ordersOpen}||!this.checked"><span>I have read and understood this policy.</span></label>
- </section>
- <div class="actions">${ordersOpen?`<button class="primary-btn" id="confirmOrderBtn" disabled onclick="continueTelegram()">Confirm & Continue →</button>`:`<button class="primary-btn" disabled>Orders Temporarily Paused</button>`}<button class="outline-btn" onclick="goBack()">Edit Details</button></div>${ordersOpen?"":`<div class="orders-paused"><strong>Order booking is temporarily paused.</strong><br>Your order details are not being sent to Telegram. Please revisit Ashu Campus when booking reopens.</div>`}</div>`;
+ summaryMarkup='<div class="panel receipt-review-panel"><h3>Review Your Order</h3><div class="receipt-preview-frame"><img class="receipt-preview-image" src="'+preview+'" alt="Order Receipt preview"></div><div class="receipt-total-line"><span>Total Price</span><strong>'+(currentService==="custom"?"To be discussed":"₹"+total)+'</strong></div><details class="review-policy"><summary>Review Policy</summary><div class="review-policy-content"><p>Please check the delivered work carefully, including content, spelling, formatting and your institution requirements, before submitting it.</p><p>Ashu Campus is not responsible for institutional evaluation, rejection, marks or requirements changed after the agreed work is accepted.</p><p>Corrections for mistakes or deviations from the agreed requirements should still be reported.</p></div></details><label class="policy-ack"><input type="checkbox" id="policyAck" onchange="document.getElementById(\'confirmOrderBtn\').disabled=!this.checked"><span>I have read and understood the policy.</span></label><div class="actions"><button class="primary-btn" id="confirmOrderBtn" disabled onclick="confirmOrderReceipt()">Confirm &amp; Continue →</button><button class="outline-btn" onclick="goBack()">Edit Details</button></div></div>';
  document.getElementById("serviceContent").innerHTML=summaryMarkup;
 }
-function continueTelegram(){
- if(!ordersOpen){alert("Order booking is temporarily paused. Please revisit Ashu Campus later.");return;}
- const username="ayush_yt69";
- const chatLink="https://t.me/"+username+"?text="+encodeURIComponent(currentOrder);
- window.open(chatLink,"_blank","noopener");
+function confirmOrderReceipt(){
+ if(!ordersOpen){alert("Order booking is temporarily paused. Please revisit Ashu Campus later.");return}
+ if(!currentReceiptCanvas)return;
+ currentReceiptCanvas.toBlob(blob=>{if(!blob){alert("Could not generate your Order Receipt.");return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ASHU-CAMPUS-Order-Receipt.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ document.getElementById("serviceContent").innerHTML='<div class="panel receipt-confirmation"><h3>Order Receipt Downloaded</h3><p>Your Order Receipt is saved on your device.</p><div class="receipt-instructions"><strong>Complete your order on Telegram</strong><ol><li>Open the attachment option in Telegram.</li><li>Choose Gallery or Downloads.</li><li>Select <b>ASHU-CAMPUS-Order-Receipt.png</b>.</li><li>Tap Send.</li></ol></div><button class="primary-btn" onclick="continueTelegram()">Continue to Telegram →</button></div>';
+ },"image/png");
 }
+function continueTelegram(){if(!ordersOpen){alert("Order booking is temporarily paused. Please revisit Ashu Campus later.");return}window.open("https://t.me/ayush_yt69","_blank","noopener");}
 </script>
 
 <div class="campus-buddy" id="campusBuddy">
