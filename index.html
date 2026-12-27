@@ -1073,6 +1073,7 @@ function showSummary(){
  const inputs=document.querySelectorAll("#serviceContent input:not([type=file]),#serviceContent textarea,#serviceContent select");
  for(const el of inputs){
   if(el.id)answers[el.id]=el.value;
+  if(!el.checkValidity()){el.reportValidity();el.focus();return}
   if(el.required&&!el.value.trim()){el.focus();alert("Please complete: "+el.previousElementSibling.textContent);return}
  }
  if(currentService==="ppt"){
