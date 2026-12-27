@@ -92,7 +92,7 @@ textarea{min-height:100px;resize:vertical}
 .service-art-footer b{font-size:15px}
 .art-float{position:absolute;z-index:2;padding:11px 14px;background:#fff;border:1px solid #e8ebf5;border-radius:11px;box-shadow:0 12px 25px #293b6818;font-size:11px;font-weight:750;color:var(--art-accent)}
 .art-float.one{left:7%;top:22%;animation:float 4.5s ease-in-out infinite}.art-float.two{right:6%;bottom:20%;animation:float 5s .8s ease-in-out infinite}
-.service-side-art[data-service="ppt"]{--art-accent:#e58a52;--art-soft:#fff0e6}.service-side-art[data-service="word"]{--art-accent:#4f82d7;--art-soft:#eaf2ff}.service-side-art[data-service="assignment"]{--art-accent:#39a978;--art-soft:#e7f7ef}.service-side-art[data-service="report"]{--art-accent:#8665d7;--art-soft:#f0eaff}.service-side-art[data-service="design"]{--art-accent:#d89b32;--art-soft:#fff5df}.service-side-art[data-service="certificate"]{--art-accent:#d86d91;--art-soft:#fff0f5}.service-side-art[data-service="cv"]{--art-accent:#438c9d;--art-soft:#e8f5f7}.service-side-art[data-service="custom"]{--art-accent:#6673df;--art-soft:#eef0ff}
+.service-side-art[data-service="ppt"]{--art-accent:#e58a52;--art-soft:#fff0e6}.service-side-art[data-service="word"]{--art-accent:#4f82d7;--art-soft:#eaf2ff}.service-side-art[data-service="assignment"]{--art-accent:#39a978;--art-soft:#e7f7ef}.service-side-art[data-service="report"]{--art-accent:#8665d7;--art-soft:#f0eaff}.service-side-art[data-service="design"]{--art-accent:#d89b32;--art-soft:#fff5df}.service-side-art[data-service="certificate"]{--art-accent:#d86d91;--art-soft:#fff0f5}.service-side-art[data-service="cv"]{--art-accent:#438c9d;--art-soft:#e8f5f7}.service-side-art[data-service="custom"]{--art-accent:#6673df;--art-soft:#eef0ff}.service-side-art[data-service="poster"]{--art-accent:#bd78ad;--art-soft:#faedf7}
 @keyframes artOrbit{to{transform:rotate(338deg)}}@keyframes artPulse{0%,100%{opacity:.55;transform:scaleY(.9)}50%{opacity:1;transform:scaleY(1.08)}}
 footer{padding:20px 7%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#999;font-size:10px}footer strong{color:#333}
 @media(max-width:900px){.service-side-art{display:none}.option-list,.panel{width:100%;max-width:720px}}
@@ -642,6 +642,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
       <button class="service-card" data-id="certificate" style="--accent:#e8d18a"><span class="card-top"><i class="service-icon"><i class="icon-certificate"></i></i><span class="card-number">06</span><span class="selected-label">SELECTED</span></span><span class="service-title">Certificates</span><span class="service-subtitle">Custom certificate layouts</span><span class="service-price">₹49</span></button>
       <button class="service-card" data-id="cv" style="--accent:#b8a9ed"><span class="card-top"><i class="service-icon"><i class="icon-cv"></i></i><span class="card-number">07</span><span class="selected-label">SELECTED</span></span><span class="service-title">CV / Resume</span><span class="service-subtitle">Professional first impressions</span><span class="service-price">₹129</span></button>
       <button class="service-card" data-id="custom" style="--accent:#a9d9c4"><span class="card-top"><i class="service-icon"><i class="icon-custom"></i></i><span class="card-number">08</span><span class="selected-label">SELECTED</span></span><span class="service-title">Custom Request</span><span class="service-subtitle">Something different in mind?</span><span class="service-price">Contact for pricing</span></button>
+      <button class="service-card" data-id="poster" style="--accent:#e6a7d7"><span class="card-top"><i class="service-icon">▧</i><span class="card-number">09</span><span class="selected-label">SELECTED</span></span><span class="service-title">Poster Presentation</span><span class="service-subtitle">Academic posters, made clear</span><span class="service-price">Price to be confirmed</span></button>
     </div>
   </section>
   <div class="action-area"><button class="continue-btn" id="continueBtn" disabled>Choose a service to continue <span class="arrow">→</span></button><div class="cta-caption" id="ctaCaption">Explore our services</div></div>
@@ -738,7 +739,8 @@ const services={
  report:{title:"Project Reports",subtitle:"Choose the project documentation you need.",price:99,options:["Project Report","Synopsis","Mini Project Report","Other Project Work"]},
  design:{title:"Graphic Design",subtitle:"Choose the design you need.",price:99,options:["Event Poster","Banner","Invitation","Social Media Design","Other Design"]},
  certificate:{title:"Certificates",subtitle:"Choose a template from the gallery or submit your requirements manually.",price:49,options:[]},
- cv:{title:"CV / Resume Designing",subtitle:"Choose the resume format that matches your current career stage.",options:["Fresher Resume","Internship Resume","Experienced Professional Resume","Academic CV"]}
+ cv:{title:"CV / Resume Designing",subtitle:"Choose the resume format that matches your current career stage.",options:["Fresher Resume","Internship Resume","Experienced Professional Resume","Academic CV"]},
+ poster:{title:"Poster Presentation",subtitle:"Choose how you would like your academic poster prepared.",options:["Poster Design Only","Poster + Presentation Script"]}
 };
 
 const hints={
@@ -747,13 +749,14 @@ const hints={
  assignment:"Include student name, roll number, college, department, branch, year/semester, subject, faculty name, questions and submission instructions.",
  report:"Include student or group names, roll numbers, group name, college, department, branch, year/semester, project guide, project title, college logo and required format.",
  design:"Include event or organisation name, date, time, venue, contact details, logos, names and all text that must appear.",
+ poster:"Include the academic topic, key points, research details, diagrams, charts, references, institution details and any poster size or format requirements.",
  custom:"Include the details of your request, preferred format, names, college details and any other relevant instructions."
 };
 
 let homeSelection=null;
 function renderHomeSelector(){
- const names={ppt:"PPT",word:"Word Documents",assignment:"Assignments",report:"Reports",design:"Graphic Design",certificate:"Certificates",cv:"Resume",custom:"Custom Request"};
- const descriptions={ppt:"Presentation design",word:"Clean and structured files",assignment:"Academic work made easier",report:"Research and documentation",design:"Creative visual content",certificate:"Custom certificate layouts",cv:"Professional first impressions",custom:"Your idea, your requirements"};
+ const names={ppt:"PPT",word:"Word Documents",assignment:"Assignments",report:"Reports",design:"Graphic Design",certificate:"Certificates",cv:"Resume",poster:"Poster Presentation",custom:"Custom Request"};
+ const descriptions={ppt:"Presentation design",word:"Clean and structured files",assignment:"Academic work made easier",report:"Research and documentation",design:"Creative visual content",certificate:"Custom certificate layouts",cv:"Professional first impressions",poster:"Academic poster design",custom:"Your idea, your requirements"};
  const buttons=document.querySelectorAll(".service-card");
  buttons.forEach(button=>{
   button.addEventListener("click",()=>{
@@ -838,7 +841,7 @@ function goHome(){
 }
 function goServices(){if(homeSelection){openService(homeSelection);return;}document.querySelector(".services-wrap")?.scrollIntoView({behavior:"smooth",block:"center"});}
 function servicePriceLabel(key){
- const labels={ppt:"₹99 / 10 Slides",word:"₹49 / 20 Pages",assignment:"₹99 / 20 Pages",report:"₹99 / 20 Pages",design:"₹99",certificate:"₹49",cv:"₹129",custom:"Contact for pricing"};
+ const labels={ppt:"₹99 / 10 Slides",word:"₹49 / 20 Pages",assignment:"₹99 / 20 Pages",report:"₹99 / 20 Pages",design:"₹99",certificate:"₹49",cv:"₹129",poster:"Price to be confirmed",custom:"Contact for pricing"};
  return labels[key]||"Contact for pricing";
 }
 function openService(key){
@@ -859,6 +862,7 @@ function openService(key){
   design:["✎","GRAPHIC DESIGN","A clear idea becomes a design.","Creative layout","Colour & type","Design complete","✦ Creative direction","✓ Export ready"],
   certificate:["✧","CERTIFICATES","A polished design for genuine achievements.","Certificate title","Recipient details","Seal & signature","✦ Thoughtful details","✓ Print ready"],
   cv:["▤","CV / RESUME","Present your experience with clarity.","Profile & skills","Education","Experience","✦ ATS-aware layout","✓ Career ready"],
+  poster:["▧","ACADEMIC POSTER","Turn your topic into a clear visual story.","Research topic","Key findings","Visual layout","✦ Clear information","✓ Ready to present"],
   custom:["✦","CUSTOM REQUEST","A solution shaped around your needs.","Your idea","Requirements","Next steps","✦ Your brief","✓ Let's discuss"]
  };
  const d=config[key]||config.custom;
@@ -975,6 +979,14 @@ function renderForm(){
    ["style","Preferred design style","text","e.g. Minimal, modern, colourful"],
    ["deadline","Required delivery date","date",""]
   ],
+  poster:[
+   ["topic","Academic topic / title","text","Enter your poster topic","required"],
+   ["description","Brief idea / description (Optional)","textarea","Briefly describe your idea, key points, findings or what the poster should cover"],
+   ["content","How ready is your content?","select",["Content is ready","I have key points / rough notes","I need help organising the content"]],
+   ["script","What would you like us to prepare?","select",["Poster Design Only","Poster + Presentation Script"]],
+   ["language","Preferred language","select",["English","Hindi","Bengali","Other / discuss"]],
+   ["deadline","Required delivery date","date",""]
+  ],
   cv:[
    ["fullName","Full name","text","Name to display on the resume","required"],
    ["email","Professional email address","email","you@example.com","required"],
@@ -1068,7 +1080,7 @@ function showSummary(){
  }
  const cert=currentService==="certificate";
  const serviceName=services[currentService]?.title||"Custom Request";
- let total=currentService==="custom"?null:cert?49:currentService==="cv"?129:services[currentService]?.price||0;
+ let total=["custom","poster"].includes(currentService)?null:cert?49:currentService==="cv"?129:services[currentService]?.price||0;
  if(currentService==="ppt"){
   const n=Number(answers.slides);total=n<=10?99:99+(n-10)*10;
  }
