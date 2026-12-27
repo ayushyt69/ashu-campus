@@ -1104,9 +1104,9 @@ function showSummary(){
  const fieldLabel=k=>labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
  const customerEntries=Object.entries(answers).filter(([k,v])=>v&&!extraKeys.includes(k));
  const additionalEntries=Object.entries(answers).filter(([k,v])=>v&&extraKeys.includes(k));
- const customerText=customerEntries.length?customerEntries.map(([k,v])=>`• ${fieldLabel(k)}: ${v}`).join("\\n"):"No additional form fields provided.";
- const additionalText=additionalEntries.length?additionalEntries.map(([k,v])=>`${fieldLabel(k)}: ${v}`).join("\\n"):"None provided.";
- const fileText=selectedFiles.length?selectedFiles.map(f=>"- "+f.name).join("\\n"):"No files selected";
+ const customerText=customerEntries.length?customerEntries.map(([k,v])=>`• ${fieldLabel(k)}: ${v}`).join("\n"):"No additional form fields provided.";
+ const additionalText=additionalEntries.length?additionalEntries.map(([k,v])=>`${fieldLabel(k)}: ${v}`).join("\n"):"None provided.";
+ const fileText=selectedFiles.length?selectedFiles.map(f=>"- "+f.name).join("\n"):"No files selected";
  const priceText=currentService==="custom"?"To be discussed based on your requirements":total===null?"To be confirmed":"₹"+total;
  let summary=`🎓 𝗔𝗦𝗛𝗨 𝗖𝗔𝗠𝗣𝗨𝗦
 ━━━━━━━━━━━━━━━━━━
