@@ -12,15 +12,10 @@ body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
 .brand{font-size:21px;font-weight:950;letter-spacing:-1.5px}.brand span{color:#a7d42e}
-.header-nav{display:none}
-.header-menu{position:relative;margin-left:auto}
-.menu-toggle{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:20px;line-height:1;transition:background .2s,border-color .2s}
-.menu-toggle:hover{background:var(--soft);border-color:#d5d5d5}
-.menu-dropdown{display:none;position:absolute;right:0;top:52px;width:220px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 35px #00000018;z-index:50}
-.menu-dropdown.open{display:block}
-.menu-dropdown button{display:block;width:100%;padding:13px 12px;border:0;border-radius:8px;background:#fff;text-align:left;color:#666;font-size:12px;font-weight:800;letter-spacing:.3px}
-.menu-dropdown button:hover{background:var(--soft);color:var(--ink)}
-.menu-dropdown .menu-divider{height:1px;background:var(--line);margin:5px 4px}
+.header-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
+.header-nav button{padding:10px 0;border:0;background:transparent;color:#666;font-size:11px;font-weight:800;letter-spacing:.3px}
+.header-nav button:hover{color:var(--ink)}
+@media(max-width:650px){.header-nav{gap:12px}.header-nav button{font-size:9px}}
 .primary-btn{background:var(--lime);color:#171717;border:0;border-radius:30px;padding:14px 22px;font-size:11px;font-weight:900;letter-spacing:.5px;transition:.25s}
 .primary-btn:hover{transform:translateY(-3px);box-shadow:0 9px 22px #b9df5b66}
 .secondary-btn,.outline-btn{background:#fff;border:1px solid #ddd;color:#555;border-radius:30px;padding:12px 18px;font-size:11px;font-weight:800}
@@ -640,19 +635,11 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 
 <header>
  <div class="brand" onclick="goHome()" style="cursor:pointer">Ashu <span>Campus.</span></div>
- <nav class="header-nav" aria-label="Primary navigation"></nav>
- <div class="header-menu">
-  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteMenu" onclick="toggleSiteMenu()">☰</button>
-  <div class="menu-dropdown" id="siteMenu">
-   <button type="button" onclick="goHome();closeSiteMenu()">Home</button>
-   <button type="button" onclick="goServices();closeSiteMenu()">Services</button>
-   <button type="button" onclick="openService('custom');closeSiteMenu()">Custom Request</button>
-   <div class="menu-divider"></div>
-   <button type="button" onclick="openInfoPage('about')">About Us</button>
-   <button type="button" onclick="openInfoPage('privacy')">Privacy Policy</button>
-   <button type="button" onclick="openInfoPage('terms')">Terms &amp; Conditions</button>
-  </div>
- </div>
+ <nav class="header-nav" aria-label="Primary navigation">
+  <button type="button" onclick="goHome()">Home</button>
+  <button type="button" onclick="goServices()">Services</button>
+  <button type="button" onclick="openService('custom')">Custom Request</button>
+ </nav>
  </header>
 
 <main id="home">
@@ -852,20 +839,7 @@ function showView(view){
  }
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function toggleSiteMenu(){
- const menu=document.getElementById("siteMenu");
- const button=document.getElementById("menuToggle");
- const open=menu.classList.toggle("open");
- button.setAttribute("aria-expanded",String(open));
-}
-function closeSiteMenu(){
- const menu=document.getElementById("siteMenu");
- const button=document.getElementById("menuToggle");
- if(menu)menu.classList.remove("open");
- if(button)button.setAttribute("aria-expanded","false");
-}
 function openInfoPage(view){
- closeSiteMenu();
  pushView(view);
  showView(view);
 }
@@ -918,14 +892,6 @@ function goBack(){
  if(history.state&&history.state.ashuCampus&&history.state.view!=="home")history.back();
  else goHome();
 }
-document.addEventListener("click",function(event){
- const menu=document.getElementById("siteMenu");
- const button=document.getElementById("menuToggle");
- if(menu&&button&&!menu.contains(event.target)&&!button.contains(event.target))closeSiteMenu();
-});
-document.addEventListener("keydown",function(event){
- if(event.key==="Escape")closeSiteMenu();
-});
 window.addEventListener("popstate",function(event){
  const state=event.state;
  if(!state||!state.ashuCampus){currentService="";selectedOption="";showView("home");return;}
