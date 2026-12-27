@@ -54,6 +54,10 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-13px)}}@keyframes morph{0%,100%{border-radius:38% 62% 60% 40%}50%{border-radius:60% 40% 35% 65%}}
 .page{display:none;min-height:70vh;padding:28px 7% 65px;position:relative}
 .page.active{display:block;animation:rise .4s ease both}
+.page.info-mode>.detail-heading,.page.info-mode>.service-side-art{display:none}
+.page.info-mode #serviceContent{width:100%;max-width:900px}
+.page.info-mode .info-page-panel{max-width:900px}
+
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 .back{background:none;border:0;color:#777;font-weight:800;font-size:11px;letter-spacing:.5px;margin:4px 0 24px;padding:8px 0}.back:hover{color:#171717}
 .detail-heading{max-width:720px;margin-bottom:24px}
@@ -820,10 +824,12 @@ function pushView(view){
 }
 function showView(view){
  currentView=view;
+ const isInfoPage=["about","privacy","terms"].includes(view);
  const pageBack=document.getElementById("pageBack");
- if(pageBack)pageBack.hidden=(view==="form"||view==="summary"||view==="gallery"||view==="about"||view==="privacy"||view==="terms");
+ if(pageBack)pageBack.hidden=(view==="form"||view==="summary"||view==="gallery");
  const home=document.getElementById("home");
  const page=document.getElementById("servicePage");
+ page.classList.toggle("info-mode",isInfoPage);
  if(view==="home"){home.style.display="block";page.classList.remove("active","certificate-mode");}
  else{
   home.style.display="none";page.classList.add("active");
@@ -832,7 +838,7 @@ function showView(view){
   else if(view==="summary")document.getElementById("serviceContent").innerHTML=summaryMarkup;
   else if(view==="gallery"&&currentService==="certificate")renderCertificateGallery(false);
   else if(view==="gallery")showView("options");
-  else if(["about","privacy","terms"].includes(view))renderInfoPage(view);
+  else if(isInfoPage)renderInfoPage(view);
  }
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -896,6 +902,7 @@ function renderInfoPage(view){
   '<div class="panel info-page-panel">'+data.sections.map(section=>'<section class="info-section"><h3>'+section[0]+'</h3><p>'+section[1]+'</p></section>').join('')+'</div>';
 }
 function goBack(){
+ if(["about","privacy","terms"].includes(currentView)){goHome();return;}
  if(history.state&&history.state.ashuCampus&&history.state.view!=="home")history.back();
  else goHome();
 }
