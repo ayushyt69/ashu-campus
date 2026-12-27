@@ -565,12 +565,13 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 .receipt-review-panel{max-width:760px;margin:18px auto;padding:22px}.receipt-review-panel h3{margin-bottom:18px}.receipt-preview-frame{max-height:70vh;overflow:auto;background:#f2f3f4;border:1px solid #e5e7e9;border-radius:10px;padding:12px;text-align:center}.receipt-preview-image{display:block;width:100%;height:auto;max-width:620px;margin:0 auto;box-shadow:0 3px 14px #00000012}.receipt-total-line{display:flex;justify-content:space-between;align-items:center;padding:17px 2px;border-bottom:1px solid var(--line);font-size:13px;font-weight:750}.receipt-total-line strong{font-size:20px}.review-policy{margin-top:18px;border:1px solid var(--line);border-radius:9px;padding:13px 15px}.review-policy summary{font-size:12px;font-weight:800;cursor:pointer}.review-policy-content{padding-top:8px;color:#666;font-size:12px;line-height:1.7}.review-policy-content p{margin:9px 0}.policy-ack{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12px;line-height:1.5}.policy-ack input{width:auto;margin:2px 0 0;flex:0 0 auto}.receipt-confirmation{max-width:620px;margin:18px auto}.receipt-confirmation>p{font-size:13px;color:#777}.receipt-instructions{margin:20px 0;padding:17px;background:#f7f8f3;border-radius:10px;font-size:13px;line-height:1.8}.receipt-instructions ol{padding-left:20px;margin:10px 0 0}.receipt-confirmation .primary-btn{width:100%}@media(max-width:650px){.receipt-review-panel{padding:15px}.receipt-preview-frame{padding:7px}.receipt-total-line strong{font-size:18px}}
 
 /* Focus lock for final receipt confirmation */
-.receipt-success-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:22px;isolation:isolate;overscroll-behavior:contain;touch-action:pan-y}
-.receipt-success-backdrop{position:absolute;inset:0;background:rgba(13,18,10,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
-.receipt-success-dialog{position:relative;z-index:1;width:min(100%,620px);max-height:calc(100dvh - 44px);overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:24px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.32);pointer-events:auto;touch-action:pan-y}
-.receipt-success-dialog h3{margin:0 0 12px;font-size:23px}.receipt-success-dialog>p{margin:0;color:#777;font-size:14px}
-.receipt-success-dialog .receipt-instructions{margin:22px 0}.receipt-success-dialog .primary-btn{width:100%;min-height:56px;touch-action:manipulation}
-@media(max-width:520px){.receipt-success-overlay{padding:14px}.receipt-success-dialog{padding:22px 18px;border-radius:20px;max-height:calc(100dvh - 28px)}}
+/* Full-screen receipt handoff: mounted at body level to avoid transformed page ancestors */
+.receipt-success-overlay{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;isolation:isolate;background:#10140d;overscroll-behavior:none;touch-action:none}
+.receipt-success-backdrop{position:absolute;inset:0;background:rgba(10,14,8,.97);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);pointer-events:auto}
+.receipt-success-dialog{position:relative;z-index:1;width:min(100%,540px);max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #e8ebdf;border-radius:18px;padding:clamp(22px,4vw,34px);box-shadow:0 28px 90px rgba(0,0,0,.45);pointer-events:auto;touch-action:pan-y}
+.receipt-success-dialog h3{margin:0 0 10px;font-size:clamp(22px,5vw,27px);letter-spacing:-.7px;color:#171717}.receipt-success-dialog>p{margin:0;color:#70756c;font-size:14px;line-height:1.6}
+.receipt-success-dialog .receipt-instructions{margin:22px 0;background:#f5f7f0;border:1px solid #e9eddf;border-radius:12px;padding:18px;color:#34382f}.receipt-success-dialog .receipt-instructions ol{padding-left:21px;margin:12px 0 0}.receipt-success-dialog .primary-btn{width:100%;min-height:58px;border-radius:12px;touch-action:manipulation}
+@media(max-width:520px){.receipt-success-overlay{padding:18px}.receipt-success-dialog{padding:24px 20px;border-radius:16px;max-height:calc(100dvh - 36px)}}
 </style>
 <script defer
   src="https://cdn.brekkymetrics.com/v1/brekky.js"
@@ -1204,6 +1205,8 @@ function confirmOrderReceipt(){
  document.body.style.overflow="hidden";
  document.getElementById("serviceContent").innerHTML='<div class="receipt-success-overlay" id="receiptSuccessOverlay" role="dialog" aria-modal="true" aria-labelledby="receiptSuccessTitle"><div class="receipt-success-backdrop" aria-hidden="true"></div><section class="receipt-success-dialog"><h3 id="receiptSuccessTitle">Order Receipt Downloaded</h3><p>Your Order Receipt is saved on your device.</p><div class="receipt-instructions"><strong>Complete your order on Telegram</strong><ol><li>Open the attachment option in Telegram.</li><li>Choose Gallery or Downloads.</li><li>Select <b>ASHU-CAMPUS-Order-Receipt.png</b>.</li><li>Tap Send.</li></ol></div><button class="primary-btn" id="receiptTelegramBtn" onclick="continueTelegram()">Continue to Telegram →</button></section></div>';
  const overlay=document.getElementById("receiptSuccessOverlay");
+ document.body.appendChild(overlay);
+ document.body.classList.add("receipt-handoff-active");
  overlay.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();},true);
  overlay.addEventListener("touchmove",event=>{if(!event.target.closest(".receipt-success-dialog"))event.preventDefault();},{passive:false});
  document.addEventListener("keydown",lockReceiptOverlayKeys,true);
