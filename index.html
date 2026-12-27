@@ -387,6 +387,74 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
  .ashu-offer-reward:after,.ashu-offer-expiry-icon{animation:none!important;transition:none!important}
 }
 
+
+/* Buy 1, Get 1 offer popup — popup-only styling */
+.ashu-bogo-reward{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+ min-height:190px;padding:20px 14px;
+ background:linear-gradient(145deg,#fbf8ff,#f0e8ff);
+ border:1px solid #d9c5fa;
+ box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(113,56,213,.08);
+}
+.ashu-bogo-equation{
+ display:flex;align-items:center;justify-content:center;gap:17px;
+ min-height:68px;font-size:58px;line-height:1;font-weight:950;
+ letter-spacing:-3px;color:#7138d5;
+}
+.ashu-bogo-digit{display:inline-block;animation:ashuBogoDigit 3.2s ease-in-out infinite}
+.ashu-bogo-digit.second{animation-delay:.22s}
+.ashu-bogo-plus{
+ display:inline-block;color:#a34de8;font-size:43px;
+ animation:ashuBogoPlus 3.2s ease-in-out infinite;
+}
+.ashu-bogo-label{
+ position:relative;z-index:1;color:#55466e;font-size:10px;
+ line-height:1.6;letter-spacing:1.15px;text-align:center;font-weight:900;
+}
+.ashu-bogo-limit{
+ position:relative;z-index:1;display:inline-block;margin-top:3px;
+ padding:9px 15px;border-radius:30px;background:#eaffc9;
+ color:#355b08;border:1px solid #d7f0a9;font-size:11px;
+ font-style:normal;font-weight:900;letter-spacing:.35px;
+ animation:ashuBogoLimitGlow 2.4s ease-in-out infinite;
+}
+.ashu-bogo-foot{
+ border-color:#e4d8f6;background:#faf7ff;
+}
+.ashu-bogo-foot .ashu-offer-expiry-icon{
+ background:#eee5ff;color:#7138d5;animation:ashuBogoCheck 2.8s ease-in-out infinite;
+}
+.ashu-bogo-foot .ashu-offer-expiry-text strong{color:#7138d5}
+.ashu-bogo-foot .ashu-offer-expiry-text span{color:#777}
+@keyframes ashuBogoDigit{
+ 0%,12%{opacity:.35;transform:translateY(9px) scale(.94)}
+ 28%,76%{opacity:1;transform:translateY(0) scale(1)}
+ 92%,100%{opacity:.45;transform:translateY(-5px) scale(.97)}
+}
+@keyframes ashuBogoPlus{
+ 0%,14%{opacity:.35;transform:rotate(-90deg) scale(.82)}
+ 34%,76%{opacity:1;transform:rotate(0) scale(1)}
+ 100%{opacity:.4;transform:rotate(90deg) scale(.85)}
+}
+@keyframes ashuBogoLimitGlow{
+ 0%,100%{box-shadow:0 0 0 0 rgba(125,190,40,0)}
+ 50%{box-shadow:0 0 16px 3px rgba(125,190,40,.25)}
+}
+@keyframes ashuBogoCheck{
+ 0%,100%{box-shadow:0 0 0 0 rgba(113,56,213,0)}
+ 50%{box-shadow:0 0 12px 2px rgba(113,56,213,.16)}
+}
+@media(max-width:480px){
+ .ashu-bogo-reward{min-height:178px;padding:18px 12px}
+ .ashu-bogo-equation{font-size:53px;gap:15px}
+ .ashu-bogo-plus{font-size:39px}
+ .ashu-bogo-label{font-size:9px;letter-spacing:.8px}
+ .ashu-bogo-limit{font-size:10px;padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ashu-bogo-digit,.ashu-bogo-plus,.ashu-bogo-limit,.ashu-bogo-foot .ashu-offer-expiry-icon{animation:none!important}
+}
+
 .work-policy{margin:20px 0 16px;padding:17px 18px;border:1px solid #eadfc8;border-left:4px solid #c99b4b;border-radius:12px;background:linear-gradient(135deg,#fffdf8,#fff);box-shadow:0 5px 16px rgba(80,60,20,.045)}.work-policy-head{display:flex;align-items:center;gap:9px;margin-bottom:10px;color:#78551d;font-size:11px;font-weight:900;letter-spacing:.55px}.work-policy-head span{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#f7edda;font-size:13px}.work-policy p{margin:0 0 9px;color:#555;font-size:11px;line-height:1.7}.work-policy p:last-of-type{margin-bottom:13px}.work-policy-note{padding-top:10px;border-top:1px solid #eee5d6;color:#777!important;font-size:10px!important}.policy-ack{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:11px 12px;border:1px solid #e9e9e9;border-radius:9px;background:#fff;color:#444;font-size:11px;line-height:1.5;cursor:pointer}.policy-ack input{width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:#9fc943}.policy-ack span{display:block}
 /* Certificate gallery: existing PDF rendered with a website-only overlay */
 .certificate-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin-top:24px}
@@ -463,43 +531,41 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 <div class="ashu-offer-modal" id="ashuOfferModal" aria-hidden="true">
  <section class="ashu-offer-dialog" role="dialog" aria-modal="true"
           aria-labelledby="ashuOfferTitle" aria-describedby="ashuOfferIntro" tabindex="-1">
-  <div class="ashu-offer-kicker">ASHU CAMPUS · LOYALTY REWARD</div>
-  <h2 class="ashu-offer-title" id="ashuOfferTitle">5 WORKS.<br><span>1 FREE.</span></h2>
+  <div class="ashu-offer-kicker">ASHU CAMPUS · SPECIAL OFFER</div>
+  <h2 class="ashu-offer-title" id="ashuOfferTitle">BUY 1, GET 1<br><span>FREE!</span></h2>
   <p class="ashu-offer-intro" id="ashuOfferIntro">
-   Your loyalty deserves a little extra. Complete five paid orders and get your sixth work absolutely free.
+   Purchase any one Ashu Campus service and get another eligible service absolutely free.
   </p>
-  <div class="ashu-offer-reward">
-   <div>
-    <small>YOUR SIXTH WORK</small>
-    <strong>100% FREE</strong>
+  <div class="ashu-offer-reward ashu-bogo-reward">
+   <div class="ashu-bogo-equation" aria-label="One plus one">
+    <span class="ashu-bogo-digit">1</span>
+    <span class="ashu-bogo-plus">+</span>
+    <span class="ashu-bogo-digit second">1</span>
    </div>
-   <em>₹99<br>MAX VALUE</em>
+   <strong class="ashu-bogo-label">BUY ONE SERVICE · GET ANOTHER FREE</strong>
+   <em class="ashu-bogo-limit">FREE SERVICE WORTH UP TO ₹49</em>
   </div>
   <div class="ashu-offer-conditions">
-   <h3>OFFER CONDITIONS</h3>
+   <h3>HOW TO CLAIM</h3>
    <div class="ashu-offer-condition-grid">
     <div class="ashu-offer-condition">
-     <div class="ashu-offer-condition-top"><span class="ashu-offer-condition-number">01 / ACCOUNT</span><span class="ashu-offer-condition-check">✓</span></div>
-     <p>Use the <b>same account</b> for all orders.</p>
+     <div class="ashu-offer-condition-top"><span class="ashu-offer-condition-number">01 / PURCHASE</span><span class="ashu-offer-condition-check">✓</span></div>
+     <p>Purchase <b>any one Ashu Campus service.</b></p>
     </div>
     <div class="ashu-offer-condition">
-     <div class="ashu-offer-condition-top"><span class="ashu-offer-condition-number">02 / TIME</span><span class="ashu-offer-condition-check">✓</span></div>
-     <p>Complete all six within <b>4 months.</b></p>
+     <div class="ashu-offer-condition-top"><span class="ashu-offer-condition-number">02 / CHOOSE</span><span class="ashu-offer-condition-check">✓</span></div>
+     <p>Choose another service worth <b>up to ₹49.</b></p>
     </div>
     <div class="ashu-offer-condition">
-     <div class="ashu-offer-condition-top"><span class="ashu-offer-condition-number">03 / VALIDITY</span><span class="ashu-offer-condition-check">✓</span></div>
-     <p>Only <b>completed and paid</b> orders count.</p>
-    </div>
-    <div class="ashu-offer-condition">
-     <div class="ashu-offer-condition-top"><span class="ashu-offer-condition-number">04 / FREE WORK</span><span class="ashu-offer-condition-check">✓</span></div>
-     <p>Free work must be worth <b>₹99 or less.</b></p>
+     <div class="ashu-offer-condition-top"><span class="ashu-offer-condition-number">03 / REWARD</span><span class="ashu-offer-condition-check">✓</span></div>
+     <p>Your selected eligible service is <b>absolutely free.</b></p>
     </div>
    </div>
   </div>
-  <div class="ashu-offer-foot">
-   <div class="ashu-offer-expiry-icon">!</div>
+  <div class="ashu-offer-foot ashu-bogo-foot">
+   <div class="ashu-offer-expiry-icon">✓</div>
    <div class="ashu-offer-expiry-text">
-    <strong>NO FIXED EXPIRY DATE</strong>
+    <strong>ASHU CAMPUS SPECIAL OFFER</strong>
     <span>Available until further notice.</span>
    </div>
   </div>
