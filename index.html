@@ -1335,6 +1335,13 @@ if ("serviceWorker" in navigator) {
   setBackgroundInert(false);
   if(previousFocus&&previousFocus.focus)previousFocus.focus();
  };
+ window.addEventListener("popstate",function(){
+  if(!gate.classList.contains("is-open"))return;
+  window.hideInstagramBrowserGate();
+  currentService="";
+  selectedOption="";
+  if(typeof window.goHome==="function")window.goHome();
+ });
  button.addEventListener("click",function(){
   const destination=window.location.origin+window.location.pathname;
   if(isAndroid){
