@@ -566,6 +566,11 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
   data-app="bm_0728e397fc65810b80a0f90143d9eac4"
   data-api="https://cdn.brekkymetrics.com/v1/ingest">
 </script>
+  <link rel="manifest" href="/ashu-campus/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="/ashu-campus/icons/app-192.png">
 </head>
 <body>
 
@@ -1281,5 +1286,13 @@ function continueTelegram(){
 })();
 </script>
 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/ashu-campus/sw.js")
+      .catch(error => console.error("ASHU.CAMPUS service worker registration failed:", error));
+  });
+}
+</script>
 </body>
 </html>
