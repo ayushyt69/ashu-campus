@@ -922,6 +922,14 @@ function goBack(){
  else goHome();
 }
 window.addEventListener("popstate",function(event){
+ const receiptSuccess=document.getElementById("receiptSuccessOverlay");
+ if(receiptSuccess){
+  receiptSuccess.remove();
+  currentService="";
+  selectedOption="";
+  goHome();
+  return;
+ }
  const state=event.state;
  if(!state||!state.ashuCampus){currentService="";selectedOption="";showView("home");return;}
  currentService=state.service||currentService;
