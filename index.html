@@ -1237,7 +1237,7 @@ function confirmOrderReceipt(){
    try{sessionStorage.setItem("ashuCampusMarNoticeShown","1");}catch(error){}
    if(!manuallyOpened){
     setOpen(true);
-    window.setTimeout(()=>{if(!manuallyOpened)setOpen(false);},4000);
+    window.setTimeout(()=>{if(!manuallyOpened){setOpen(false);document.getElementById("campusBuddy").style.display="none";}},4000);
    }
   }
  },7000);
