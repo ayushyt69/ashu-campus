@@ -1,0 +1,32 @@
+{
+  "id": "/ashu-campus/",
+  "name": "ASHU.CAMPUS",
+  "short_name": "ASHU.CAMPUS",
+  "description": "Student services and academic workspace",
+  "start_url": "/ashu-campus/",
+  "scope": "/ashu-campus/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/ashu-campus/icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ashu-campus/icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ashu-campus/icons/app-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
