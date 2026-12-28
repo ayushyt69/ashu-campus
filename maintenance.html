@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e60016">
+<title>ASHU.CAMPUS — We'll Be Back Soon</title>
+<style>
+:root{color-scheme:dark;--red:#ff2638;--deep:#9e0010;--white:#fff;--muted:#e5b9bd}
+*{box-sizing:border-box}
+html,body{width:100%;min-height:100%;margin:0}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:18px;background:radial-gradient(ellipse at 50% 35%,#4a0c13 0,#21070b 48%,#100508 100%);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(#ff465522 1px,transparent 1px),linear-gradient(90deg,#ff465522 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
+.wrap{width:min(100%,520px);text-align:center;position:relative;z-index:1;padding:25px 16px 22px}
+.brand{font-size:clamp(35px,9vw,58px);font-weight:1000;letter-spacing:-3px;line-height:1.05;text-shadow:0 5px 28px #ff152c55}
+.brand span{color:var(--red)}
+.brand-line{height:4px;width:92px;border-radius:10px;background:linear-gradient(90deg,transparent,var(--red),#ff9aa3);margin:13px auto 21px;box-shadow:0 0 20px #ff2638a6}
+.gear-stage{width:126px;height:126px;margin:0 auto 13px;position:relative;display:grid;place-items:center}
+.gear{font-size:91px;line-height:1;color:var(--red);text-shadow:0 0 30px #ff263866;animation:gearTurn 12s linear infinite}
+.tool{position:absolute;font-size:37px;filter:drop-shadow(0 3px 7px #000);animation:toolMove 2.8s ease-in-out infinite}
+.spark{position:absolute;color:#ffb1b7;font-size:19px;animation:spark 1.8s ease-in-out infinite}
+.spark.a{top:3px;right:0}.spark.b{bottom:8px;left:0;animation-delay:.8s}
+h1{font-size:clamp(31px,8vw,47px);letter-spacing:-1.8px;line-height:1.02;margin:8px 0 12px;font-weight:950}
+h1 em{font-style:normal;color:#ff5664}
+.description{max-width:390px;margin:0 auto;color:#e8c7ca;font-size:14px;line-height:1.65}
+.status{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 15px;padding:13px 19px;border:1px solid #ff5968;border-radius:12px;background:linear-gradient(110deg,#e60016,#a90012);box-shadow:0 9px 28px #e6001645, inset 0 1px #ffffff40;font-size:clamp(12px,3.4vw,15px);font-weight:950;letter-spacing:1.1px;animation:statusGlow 2.2s ease-in-out infinite}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff28;animation:blink 1.2s ease-in-out infinite}
+.notify{display:flex;align-items:center;justify-content:center;gap:9px;margin:4px auto 13px;padding:12px 19px;border:1px solid #ff7c87;border-radius:999px;background:#ffffff0d;color:#fff;font-size:13px;font-weight:800;cursor:pointer;transition:.2s}
+.notify:hover{background:#ff2638;color:#fff;transform:translateY(-2px);box-shadow:0 8px 24px #ff263855}
+.bell{display:inline-block;font-size:18px;transform-origin:top center;animation:bellRing 2.6s ease-in-out infinite}
+.notify:disabled{opacity:.7;cursor:default;transform:none}
+.visit{margin:0;color:#f3c7cb;font-size:13px;font-weight:700}.heart{color:#ff5261}
+.note{min-height:18px;margin:8px 0 0;color:#ffc0c5;font-size:11px;line-height:1.4}
+@keyframes gearTurn{to{transform:rotate(360deg)}}@keyframes toolMove{0%,100%{transform:rotate(-18deg) scale(1)}50%{transform:rotate(18deg) scale(1.08)}}@keyframes spark{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}@keyframes statusGlow{0%,100%{box-shadow:0 9px 28px #e6001645,0 0 0 0 #ff263800}50%{box-shadow:0 9px 32px #e6001680,0 0 0 5px #ff26381c}}@keyframes bellRing{0%,78%,100%{transform:rotate(0)}82%{transform:rotate(18deg)}86%{transform:rotate(-15deg)}90%{transform:rotate(10deg)}94%{transform:rotate(-6deg)}}
+@media(max-height:700px){.wrap{padding:7px 12px}.brand{font-size:35px}.brand-line{margin:8px auto 11px}.gear-stage{width:90px;height:90px;margin-bottom:6px}.gear{font-size:67px}.tool{font-size:29px}h1{font-size:34px;margin:5px 0 8px}.status{margin:13px auto 10px;padding:10px 15px}.notify{margin-bottom:8px;padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">ASHU<span>.</span>CAMPUS</div>
+  <div class="brand-line"></div>
+  <div class="gear-stage" aria-hidden="true">
+    <div class="gear">⚙</div><div class="tool">🔧</div>
+    <span class="spark a">✦</span><span class="spark b">✧</span>
+  </div>
+  <h1>We'll Be <em>Back Soon!</em></h1>
+  <p class="description">We're carrying out maintenance to improve your experience. The website will be available again soon.</p>
+  <div class="status"><span class="status-dot"></span>WEBSITE UNDER MAINTENANCE</div>
+  <button class="notify" id="notifyButton" type="button"><span class="bell">♧</span> Notify Me When Live</button>
+  <p class="visit">Please visit again soon! <span class="heart">♥</span></p>
+  <p class="note" id="notifyMessage" role="status" aria-live="polite"></p>
+</main>
+<script>
+(function(){
+  const button=document.getElementById("notifyButton");
+  const message=document.getElementById("notifyMessage");
+  const key="ashuCampusNotifyWhenLive";
+  if(!("Notification" in window) || !("serviceWorker" in navigator)){
+    button.disabled=true;
+    message.textContent="Notifications aren't supported in this browser.";
+    return;
+  }
+  if(Notification.permission==="denied"){
+    button.disabled=true;
+    message.textContent="Notifications are blocked in your browser settings.";
+    return;
+  }
+  if(localStorage.getItem(key)==="1"){
+    button.disabled=true;
+    button.innerHTML='<span class="bell">✓</span> Notification Enabled';
+    message.textContent="We'll notify this browser when you return after the website is live.";
+  }
+  button.addEventListener("click",async function(){
+    if(button.disabled)return;
+    button.disabled=true;
+    message.textContent="Requesting notification permission…";
+    try{
+      const permission=await Notification.requestPermission();
+      if(permission!=="granted"){
+        message.textContent=permission==="denied"?"Permission was denied. You can enable it in browser settings.":"Permission wasn't granted.";
+        button.disabled=permission==="denied";
+        return;
+      }
+      await navigator.serviceWorker.register("sw.js");
+      localStorage.setItem(key,"1");
+      button.innerHTML='<span class="bell">✓</span> Notification Enabled';
+      message.textContent="Saved! When you revisit after the website is live, you'll receive a notification.";
+    }catch(error){
+      button.disabled=false;
+      message.textContent="Couldn't enable notifications. Please try again in your browser.";
+      console.error(error);
+    }
+  });
+})();
+</script>
+</body>
+</html>
