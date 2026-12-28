@@ -1178,31 +1178,67 @@ function updateFiles(input){
 }
 let currentCalculatedTotal=0,currentReceiptCanvas=null;
 function makeReceiptCanvas(){
- const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=1000,p=70;
- const labels={templateId:"Selected Certificate Template",studentName:"Recipient / Student Name",certificateTitle:"Certificate Title",achievement:"Achievement / Description",date:"Certificate Date",organisation:"Organisation",department:"Department / Branch",rollNumber:"Roll Number",collegeName:"College Name",certificateType:"Certificate Type",extraNotes:"Additional Instructions",slides:"Number of Slides",pages:currentService==="assignment"?"Number of Pages":"Approximate Page Range"};
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=1000,p=68;
+ const labels={
+  templateId:"Selected Certificate Template",studentName:"Recipient / Student Name",
+  certificateTitle:"Certificate Title",achievement:"Achievement / Description",
+  date:"Certificate Date",organisation:"Organisation",department:"Department / Branch",
+  rollNumber:"Roll Number",collegeName:"College Name",certificateType:"Certificate Type",
+  extraNotes:"Additional Instructions",additionalDetails:"Additional Details",
+  additionalRequirements:"Additional Requirements",otherDetails:"Other Details",
+  slides:"Number of Slides",pages:currentService==="assignment"?"Number of Pages":"Page Range",
+  topic:"Topic",title:"Title",subject:"Subject",description:"Description",
+  name:"Name",email:"Email Address",phone:"Contact Number",contact:"Contact Number",
+  resumeStyle:"Preferred Resume Style"
+ };
  const extras=["extraNotes","additionalDetails","additionalRequirements","otherDetails"];
- const entries=Object.entries(answers).filter(([k,v])=>v&&!extras.includes(k));
- const additional=Object.entries(answers).filter(([k,v])=>v&&extras.includes(k));
+ const displayValue=v=>Array.isArray(v)?v.join(", "):typeof v==="object"&&v!==null?Object.entries(v).map(([k,x])=>k+": "+x).join(" · "):String(v);
+ const clean=Object.entries(answers).filter(([k,v])=>v!==null&&v!==undefined&&String(displayValue(v)).trim()&&!extras.includes(k));
+ const additional=Object.entries(answers).filter(([k,v])=>v!==null&&v!==undefined&&String(displayValue(v)).trim()&&extras.includes(k));
+ const customerKeys=["customerName","customerEmail","customerPhone","emailAddress","phoneNumber"];
+ const customerRows=customerKeys.filter(k=>answers[k]&&String(answers[k]).trim()).map(k=>[labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,x=>x.toUpperCase()),displayValue(answers[k])]);
+ const requirementRows=clean.filter(([k])=>!customerKeys.includes(k)).map(([k,v])=>[labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,x=>x.toUpperCase()),displayValue(v)]);
  const sections=[
-  ["SERVICE DETAILS",[["Service",services[currentService]?.title||"Custom Request"],["Category",selectedOption]]],
-  ["CUSTOMER REQUIREMENTS",entries.map(([k,v])=>[labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,x=>x.toUpperCase()),v])],
-  ["ADDITIONAL REQUIREMENTS",additional.length?additional.map(([k,v])=>[labels[k]||k,v]):[["Details","None provided"]]],
-  ["REFERENCE FILES",[["Files",selectedFiles.length?selectedFiles.map(x=>x.name).join(", "):"No files selected"]]]
- ];
- ctx.font="24px Arial";
- const wrap=(s,max)=>{let out=[],line="";String(s).split(/\s+/).forEach(w=>{let t=line?line+" "+w:w;if(ctx.measureText(t).width>max&&line){out.push(line);line=w}else line=t});if(line)out.push(line);return out};
- let H=300;sections.forEach(s=>{H+=75;s[1].forEach(r=>H+=65+Math.max(1,wrap(r[1],W-2*p).length)*31)});
- H+=180;canvas.width=W;canvas.height=H;ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
- ctx.fillStyle="#171717";ctx.fillRect(0,0,W,12);
- let y=78;ctx.font="800 42px Arial";ctx.fillStyle="#171717";ctx.fillText("ASHU",p,y);let x=ctx.measureText("ASHU").width;ctx.fillStyle="#86b92e";ctx.fillText(" CAMPUS",p+x,y);
- ctx.textAlign="right";ctx.font="bold 17px Arial";ctx.fillStyle="#687078";ctx.fillText("ORDER RECEIPT",W-p,y);ctx.textAlign="left";
- y+=48;ctx.fillStyle="#86b92e";ctx.fillRect(p,y,W-2*p,4);y+=58;
- ctx.fillStyle="#171717";ctx.font="bold 34px Arial";ctx.fillText("Order Summary",p,y);y+=38;
- ctx.fillStyle="#707780";ctx.font="18px Arial";ctx.fillText("Order date: "+new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"long",year:"numeric"}).format(new Date()),p,y);
- sections.forEach(s=>{y+=62;ctx.fillStyle="#edf3e2";ctx.fillRect(p,y-24,W-2*p,38);ctx.fillStyle="#557f18";ctx.font="bold 17px Arial";ctx.fillText(s[0],p+14,y);y+=42;s[1].forEach(r=>{ctx.fillStyle="#747b82";ctx.font="bold 14px Arial";ctx.fillText(String(r[0]).toUpperCase(),p,y);y+=25;ctx.fillStyle="#202124";ctx.font="24px Arial";wrap(r[1],W-2*p).forEach(line=>{ctx.fillText(line,p,y);y+=31});y+=13})});
- y+=12;ctx.fillStyle="#f4f8ec";ctx.fillRect(p,y,W-2*p,94);ctx.strokeStyle="#dce8c9";ctx.strokeRect(p,y,W-2*p,94);
- ctx.fillStyle="#68745a";ctx.font="bold 16px Arial";ctx.fillText("TOTAL PRICE",p+20,y+38);ctx.fillStyle="#171717";ctx.font="bold 29px Arial";ctx.textAlign="right";ctx.fillText(currentService==="custom"?"To be discussed":"₹"+currentCalculatedTotal,W-p-20,y+60);ctx.textAlign="left";
- y+=137;ctx.strokeStyle="#e5e7e9";ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(W-p,y);ctx.stroke();ctx.textAlign="center";ctx.fillStyle="#777";ctx.font="16px Arial";ctx.fillText("ASHU CAMPUS · Everything You Need for Your Campus Work.",W/2,y+32);ctx.textAlign="left";
+  ...(customerRows.length?[["CUSTOMER DETAILS",customerRows]]:[]),
+  ["SERVICE DETAILS",[["Selected Service",services[currentService]?.title||"Custom Request"],["Category",selectedOption]]],
+  ["CUSTOMER REQUIREMENTS",requirementRows],
+  ...(additional.length?[["ADDITIONAL REQUIREMENTS",additional.map(([k,v])=>[labels[k]||k,displayValue(v)])]]:[]),
+  ["REFERENCE FILES",[["Uploaded Files",selectedFiles.length?selectedFiles.map(x=>x.name).join(", "):"No files attached"]]]
+ ].filter(s=>s[1].length);
+ const dateText=new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"long",year:"numeric"}).format(new Date());
+ const wrap=(text,max,font)=>{ctx.font=font;const words=String(text).split(/\s+/);const lines=[];let line="";for(const word of words){const next=line?line+" "+word:word;if(ctx.measureText(next).width>max&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);return lines.length?lines:[""]};
+ const rowLayouts=sections.map(section=>({title:section[0],rows:section[1].map(row=>({label:String(row[0]),value:String(row[1]),lines:wrap(row[1],W-2*p-42,"600 23px Arial")}))}));
+ let H=52+54+2+42+36+35;
+ rowLayouts.forEach(section=>{H+=66;section.rows.forEach(row=>{H+=28+row.lines.length*31+20})});
+ H+=38+100+56;
+ canvas.width=W;canvas.height=H;
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#20232a";ctx.fillRect(0,0,W,9);
+ let y=83;
+ ctx.textAlign="left";ctx.fillStyle="#20232a";ctx.font="800 39px Arial";ctx.fillText("ASHU",p,y);
+ const brandWidth=ctx.measureText("ASHU").width;ctx.fillStyle="#777";ctx.fillText(".CAMPUS",p+brandWidth,y);
+ ctx.textAlign="right";ctx.fillStyle="#20232a";ctx.font="bold 23px Arial";ctx.fillText("Order Receipt",W-p,y);
+ ctx.fillStyle="#888";ctx.font="16px Arial";ctx.fillText(dateText,W-p,y+27);
+ ctx.textAlign="left";y+=42;ctx.fillStyle="#20232a";ctx.fillRect(p,y,W-2*p,2);y+=57;
+ ctx.fillStyle="#20232a";ctx.font="bold 34px Arial";ctx.fillText("Order Summary",p,y);
+ y+=48;
+ rowLayouts.forEach(section=>{
+  y+=13;ctx.fillStyle="#f3f4f5";ctx.fillRect(p,y-22,W-2*p,37);
+  ctx.fillStyle="#555d66";ctx.font="bold 15px Arial";ctx.fillText(section.title,p+14,y+2);y+=42;
+  section.rows.forEach(row=>{
+   ctx.fillStyle="#777";ctx.font="14px Arial";ctx.fillText(row.label,p,y);
+   y+=25;ctx.fillStyle="#20232a";ctx.font="600 23px Arial";
+   row.lines.forEach(line=>{ctx.fillText(line,p,y);y+=31});
+   y+=15;
+  });
+ });
+ y+=8;ctx.fillStyle="#20232a";ctx.fillRect(p,y,W-2*p,100);
+ ctx.fillStyle="#d4d6da";ctx.font="15px Arial";ctx.fillText("TOTAL ORDER AMOUNT",p+22,y+39);
+ ctx.fillStyle="#fff";ctx.font="bold 32px Arial";ctx.textAlign="right";
+ ctx.fillText(currentService==="custom"?"To be discussed":"₹"+currentCalculatedTotal,W-p-22,y+65);
+ ctx.textAlign="left";y+=135;
+ ctx.strokeStyle="#e7e7e7";ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(W-p,y);ctx.stroke();
+ ctx.fillStyle="#888";ctx.font="14px Arial";ctx.textAlign="left";ctx.fillText("ASHU.CAMPUS",p,y+29);
  return canvas;
 }
 function showSummary(){
