@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ashu Campus | Student Workspace</title>
 <script>
+/* Keep the service worker updated before routing visitors. */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(error =>
+    console.warn("ASHU.CAMPUS service worker update failed:", error)
+  );
+}
 /* Change only this value: true = maintenance page, false = normal website. */
 const maintenanceMode = true;
 if (maintenanceMode) {
