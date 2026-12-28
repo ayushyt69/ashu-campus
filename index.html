@@ -4,6 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ashu Campus | Student Workspace</title>
+<script>
+/* Change only this value: true = maintenance page, false = normal website. */
+const maintenanceMode = true;
+if (maintenanceMode) {
+  window.location.replace("maintenance.html");
+} else {
+  (async function () {
+    try {
+      if (localStorage.getItem("ashuCampusNotifyWhenLive") !== "1") return;
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      if (!("serviceWorker" in navigator)) return;
+      const registration = await navigator.serviceWorker.register("sw.js");
+      await registration.showNotification("ASHU.CAMPUS is back online! 🎉", {
+        body: "The website is live again. Come take a look!",
+        icon: "assets/ashu-campus-icon.png",
+        badge: "assets/ashu-campus-icon.png",
+        tag: "ashu-campus-live",
+        renotify: false
+      });
+      localStorage.removeItem("ashuCampusNotifyWhenLive");
+    } catch (error) {
+      console.warn("Could not show the ASHU.CAMPUS live notification:", error);
+    }
+  })();
+}
+</script>
 <style>
 :root{--ink:#171717;--muted:#777;--line:#e9e9e9;--lime:#c8ef59;--soft:#f7f8f3}
 *{box-sizing:border-box}
