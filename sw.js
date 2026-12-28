@@ -1,4 +1,4 @@
-const CACHE_NAME = "ashu-campus-v2";
+const CACHE_NAME = "ashu-campus-v3";
 const APP_SHELL = [
   "/ashu-campus/",
   "/ashu-campus/index.html",
@@ -7,9 +7,7 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL))
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
   self.skipWaiting();
 });
 
@@ -28,6 +26,15 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Always ask the network for page navigations and HTML.
+  // Never serve a stale homepage or maintenance switch from cache.
+  if (request.mode === "navigate" ||
+      (request.headers.get("accept") || "").includes("text/html")) {
+    event.respondWith(fetch(new Request(request, { cache: "no-store" })));
+    return;
+  }
+
+  // Other static assets remain network-first, with cache fallback offline.
   event.respondWith((async () => {
     try {
       const response = await fetch(request);
@@ -38,11 +45,7 @@ self.addEventListener("fetch", event => {
       return response;
     } catch (error) {
       const cached = await caches.match(request);
-      if (cached) return cached;
-      if (request.mode === "navigate") {
-        return (await caches.match("/ashu-campus/")) || Response.error();
-      }
-      return Response.error();
+      return cached || Response.error();
     }
   })());
 });
