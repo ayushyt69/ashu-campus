@@ -1214,7 +1214,7 @@ function makeReceiptCanvas(){
  const rowLayouts=sections.map(section=>({title:section[0],rows:section[1].map(row=>({label:String(row[0]),value:String(row[1]),lines:wrap(row[1],W-2*p-42,"600 23px Arial")}))}));
  let H=52+54+2+42+36+35;
  rowLayouts.forEach(section=>{H+=66;section.rows.forEach(row=>{H+=28+row.lines.length*31+20})});
- H+=38+100+56;
+ H+=38+100+206;
  canvas.width=W;canvas.height=H;
  ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
  ctx.fillStyle="#20232a";ctx.fillRect(0,0,W,9);
