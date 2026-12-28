@@ -1133,12 +1133,6 @@ function renderForm(){
  let html=cert?`<div class="certificate-subpage"><div class="certificate-subpage-top"><button class="back" onclick="goBack()">← BACK TO ${answers.templateId==="Manual selection"?"CERTIFICATES":"GALLERY"}</button><span class="certificate-subpage-kicker">CERTIFICATE REQUEST</span></div><div class="panel certificate-form-panel"><div class="certificate-form-heading"><h3>Certificate Details</h3><p class="panel-sub">Enter the information carefully before submitting.</p></div><div class="certificate-selected-label">${esc(answers.templateId==="Manual selection"?"Design selection: Ashu Campus will choose a suitable design.":"Selected template: "+answers.templateId)}</div>`:`<button class="back" onclick="goBack()">← ${custom?"BACK TO HOME":"BACK TO OPTIONS"}</button>
  <div class="panel"><h3>${esc(selectedOption)}</h3><p class="panel-sub">Fill in the details below.</p>`;
 
- if(currentService!=="cv"){
-  html+='<div class="field" style="margin-top:24px;padding-top:18px;border-top:1px solid #eee"><h3 style="font-size:15px;margin:0 0 14px">Customer Details</h3>'+
-   '<label for="customerName">Customer Name <span class="required">*</span></label><input id="customerName" type="text" value="'+esc(answers.customerName||"")+'" placeholder="Enter your name" required oninput="save(\'customerName\',this.value)">'+
-   '<div class="field"><label for="customerEmail">Email Address (Optional)</label><input id="customerEmail" type="email" value="'+esc(answers.customerEmail||"")+'" placeholder="you@example.com" oninput="save(\'customerEmail\',this.value)"></div>'+
-   '<div class="field"><label for="customerPhone">Contact Number (Optional)</label><input id="customerPhone" type="tel" value="'+esc(answers.customerPhone||"")+'" placeholder="Enter your contact number" oninput="save(\'customerPhone\',this.value)"></div></div>';
- }
  fields.forEach(([id,label,type,placeholder,required])=>{
   const mark=required?` <span class="required">*</span>`:"";
   html+=`<div class="field"><label for="${id}">${label}${mark}</label>`;
@@ -1184,10 +1178,8 @@ function updateFiles(input){
 }
 let currentCalculatedTotal=0,currentReceiptCanvas=null;
 function makeReceiptCanvas(){
- const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=1100,p=76;
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=1000,p=68;
  const labels={
-  customerName:"Customer Name",customerEmail:"Email Address",customerPhone:"Contact Number",
-  fullName:"Full Name",email:"Email Address",phone:"Contact Number",
   templateId:"Selected Certificate Template",studentName:"Recipient / Student Name",
   certificateTitle:"Certificate Title",achievement:"Achievement / Description",
   date:"Certificate Date",organisation:"Organisation",department:"Department / Branch",
@@ -1196,110 +1188,57 @@ function makeReceiptCanvas(){
   additionalRequirements:"Additional Requirements",otherDetails:"Other Details",
   slides:"Number of Slides",pages:currentService==="assignment"?"Number of Pages":"Page Range",
   topic:"Topic",title:"Title",subject:"Subject",description:"Description",
-  script:"Presentation Script",duration:"Presentation Duration",language:"Language",
-  deadline:"Required Delivery Date",content:"Content Status",format:"File Format",
-  branch:"Branch / Department",details:"Project Details",size:"Design Size / Platform",
-  style:"Preferred Design Style",location:"Location",targetRole:"Target Role",
-  experienceLevel:"Career Stage",education:"Education Details",skills:"Key Skills",
-  summary:"Professional Summary",experience:"Work Experience / Internships",
-  projects:"Projects",certifications:"Certifications",achievements:"Achievements",
-  languages:"Languages",linkedin:"LinkedIn Profile",portfolio:"Portfolio / Website",
+  name:"Name",email:"Email Address",phone:"Contact Number",contact:"Contact Number",
   resumeStyle:"Preferred Resume Style"
  };
  const extras=["extraNotes","additionalDetails","additionalRequirements","otherDetails"];
  const displayValue=v=>Array.isArray(v)?v.join(", "):typeof v==="object"&&v!==null?Object.entries(v).map(([k,x])=>k+": "+x).join(" · "):String(v);
- const hasValue=v=>v!==null&&v!==undefined&&String(displayValue(v)).trim()!=="";
- const customerRows=[];
- const customerName=answers.customerName|| (currentService==="cv"?answers.fullName:"");
- const customerEmail=answers.customerEmail|| (currentService==="cv"?answers.email:"");
- const customerPhone=answers.customerPhone|| (currentService==="cv"?answers.phone:"");
- if(hasValue(customerName))customerRows.push(["Customer Name",displayValue(customerName)]);
- if(hasValue(customerEmail))customerRows.push(["Email Address",displayValue(customerEmail)]);
- if(hasValue(customerPhone))customerRows.push(["Contact Number",displayValue(customerPhone)]);
- const requirementRows=Object.entries(answers)
-  .filter(([k,v])=>hasValue(v)&&!extras.includes(k)&&!["customerName","customerEmail","customerPhone"].includes(k)&&!(currentService==="cv"&&["fullName","email","phone"].includes(k)))
-  .map(([k,v])=>[labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,x=>x.toUpperCase()),displayValue(v)]);
- const additionalRows=Object.entries(answers)
-  .filter(([k,v])=>hasValue(v)&&extras.includes(k))
-  .map(([k,v])=>[labels[k]||k,displayValue(v)]);
- const fileRows=selectedFiles.length?selectedFiles.map(f=>["Uploaded File",f.name]):[["Reference Files","No reference files provided"]];
+ const clean=Object.entries(answers).filter(([k,v])=>v!==null&&v!==undefined&&String(displayValue(v)).trim()&&!extras.includes(k));
+ const additional=Object.entries(answers).filter(([k,v])=>v!==null&&v!==undefined&&String(displayValue(v)).trim()&&extras.includes(k));
+ const customerKeys=["customerName","customerEmail","customerPhone","emailAddress","phoneNumber"];
+ const customerRows=customerKeys.filter(k=>answers[k]&&String(answers[k]).trim()).map(k=>[labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,x=>x.toUpperCase()),displayValue(answers[k])]);
+ const requirementRows=clean.filter(([k])=>!customerKeys.includes(k)).map(([k,v])=>[labels[k]||k.replace(/([A-Z])/g," $1").replace(/^./,x=>x.toUpperCase()),displayValue(v)]);
  const sections=[
-  ["CUSTOMER DETAILS",customerRows.length?customerRows:[["Customer Details","Not provided"]],"#4b12c8","#f3efff"],
-  ["SERVICE DETAILS",[["Selected Service",services[currentService]?.title||"Custom Request"],["Category",selectedOption||"Not specified"]],"#a85d00","#fff6e5"],
-  ["CUSTOMER REQUIREMENTS",requirementRows.length?requirementRows:[["Requirements","No additional requirements provided"]],"#b0246b","#fdeff6"],
-  ...(additionalRows.length?[["ADDITIONAL REQUIREMENTS",additionalRows,"#8b4f9e","#f7effa"]]:[]),
-  ["REFERENCE FILES",fileRows,"#0b6e63","#eaf8f5"]
- ];
+  ...(customerRows.length?[["CUSTOMER DETAILS",customerRows]]:[]),
+  ["SERVICE DETAILS",[["Selected Service",services[currentService]?.title||"Custom Request"],["Category",selectedOption]]],
+  ["CUSTOMER REQUIREMENTS",requirementRows],
+  ...(additional.length?[["ADDITIONAL REQUIREMENTS",additional.map(([k,v])=>[labels[k]||k,displayValue(v)])]]:[]),
+  ["REFERENCE FILES",[["Uploaded Files",selectedFiles.length?selectedFiles.map(x=>x.name).join(", "):"No files attached"]]]
+ ].filter(s=>s[1].length);
  const dateText=new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"long",year:"numeric"}).format(new Date());
- const wrap=(text,max,font)=>{
-  ctx.font=font;
-  const words=String(text).split(/\s+/),lines=[];
-  let line="";
-  for(const word of words){
-   let candidate=line?line+" "+word:word;
-   if(ctx.measureText(candidate).width>max&&line){lines.push(line);line=word}
-   else line=candidate;
-   while(ctx.measureText(line).width>max&&line.length>1){
-    let cut=line.length;
-    while(cut>1&&ctx.measureText(line.slice(0,cut)).width>max)cut--;
-    lines.push(line.slice(0,cut));line=line.slice(cut);
-   }
-  }
-  if(line)lines.push(line);
-  return lines.length?lines:[""];
- };
- const sectionLayouts=sections.map(section=>({
-  title:section[0],rows:section[1].map(row=>({
-   label:String(row[0]),value:String(row[1]),
-   lines:wrap(row[1],W-2*p-300,"600 21px Arial")
-  })),accent:section[2],soft:section[3]
- }));
- let H=600;
- sectionLayouts.forEach(section=>{
-  H+=102;
-  section.rows.forEach(row=>{H+=Math.max(44,row.lines.length*30)+23});
- });
+ const wrap=(text,max,font)=>{ctx.font=font;const words=String(text).split(/\s+/);const lines=[];let line="";for(const word of words){const next=line?line+" "+word:word;if(ctx.measureText(next).width>max&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);return lines.length?lines:[""]};
+ const rowLayouts=sections.map(section=>({title:section[0],rows:section[1].map(row=>({label:String(row[0]),value:String(row[1]),lines:wrap(row[1],W-2*p-42,"600 23px Arial")}))}));
+ let H=52+54+2+42+36+35;
+ rowLayouts.forEach(section=>{H+=66;section.rows.forEach(row=>{H+=28+row.lines.length*31+20})});
+ H+=38+100+56;
  canvas.width=W;canvas.height=H;
- ctx.fillStyle="#eef0f4";ctx.fillRect(0,0,W,H);
- ctx.fillStyle="#fff";ctx.fillRect(22,22,W-44,H-44);
- ctx.strokeStyle="#070c3d";ctx.lineWidth=3;ctx.strokeRect(22,22,W-44,H-44);
- let y=105;
- ctx.textAlign="left";ctx.fillStyle="#20232a";ctx.font="800 42px Arial";ctx.fillText("ASHU.CAMPUS",p,y);
- ctx.textAlign="right";ctx.font="bold 27px Arial";ctx.fillText("Order Receipt",W-p,y);
- ctx.fillStyle="#666";ctx.font="17px Arial";ctx.fillText(dateText,W-p,y+30);
- y+=58;ctx.strokeStyle="#070c3d";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(W-p,y);ctx.stroke();
- y+=65;ctx.textAlign="left";ctx.fillStyle="#20232a";ctx.font="bold 34px Arial";ctx.fillText("Order Receipt",p,y);
- y+=28;
- sectionLayouts.forEach(section=>{
-  y+=19;
-  const sectionHeight=83+section.rows.reduce((sum,row)=>sum+Math.max(44,row.lines.length*30)+23,0);
-  ctx.fillStyle=section.soft;ctx.fillRect(p,y,W-2*p,sectionHeight);
-  ctx.strokeStyle=section.accent;ctx.lineWidth=1.5;ctx.strokeRect(p,y,W-2*p,sectionHeight);
-  ctx.fillStyle=section.accent;ctx.fillRect(p,y,7,sectionHeight);
-  y+=39;ctx.textAlign="left";ctx.fillStyle=section.accent;ctx.font="bold 17px Arial";ctx.fillText(section.title,p+24,y);
-  y+=25;
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#20232a";ctx.fillRect(0,0,W,9);
+ let y=83;
+ ctx.textAlign="left";ctx.fillStyle="#20232a";ctx.font="800 39px Arial";ctx.fillText("ASHU",p,y);
+ const brandWidth=ctx.measureText("ASHU").width;ctx.fillStyle="#777";ctx.fillText(".CAMPUS",p+brandWidth,y);
+ ctx.textAlign="right";ctx.fillStyle="#20232a";ctx.font="bold 23px Arial";ctx.fillText("Order Receipt",W-p,y);
+ ctx.fillStyle="#888";ctx.font="16px Arial";ctx.fillText(dateText,W-p,y+27);
+ ctx.textAlign="left";y+=42;ctx.fillStyle="#20232a";ctx.fillRect(p,y,W-2*p,2);y+=57;
+ ctx.fillStyle="#20232a";ctx.font="bold 34px Arial";ctx.fillText("Order Summary",p,y);
+ y+=48;
+ rowLayouts.forEach(section=>{
+  y+=13;ctx.fillStyle="#f3f4f5";ctx.fillRect(p,y-22,W-2*p,37);
+  ctx.fillStyle="#555d66";ctx.font="bold 15px Arial";ctx.fillText(section.title,p+14,y+2);y+=42;
   section.rows.forEach(row=>{
-   ctx.textAlign="left";ctx.fillStyle="#4b5068";ctx.font="16px Arial";ctx.fillText(row.label,p+24,y);
-   ctx.textAlign="right";ctx.fillStyle="#20232a";ctx.font="600 20px Arial";
-   row.lines.forEach(line=>{ctx.fillText(line,W-p-22,y);y+=30});
-   y+=23;
+   ctx.fillStyle="#777";ctx.font="14px Arial";ctx.fillText(row.label,p,y);
+   y+=25;ctx.fillStyle="#20232a";ctx.font="600 23px Arial";
+   row.lines.forEach(line=>{ctx.fillText(line,p,y);y+=31});
+   y+=15;
   });
-  y+=19;
  });
- y+=8;ctx.fillStyle="#070c3d";ctx.fillRect(p,y,W-2*p,94);
- ctx.textAlign="left";ctx.fillStyle="#d9dbe6";ctx.font="bold 17px Arial";ctx.fillText("TOTAL ORDER AMOUNT",p+25,y+38);
- ctx.textAlign="right";ctx.fillStyle="#fff";ctx.font="bold 34px Arial";
- ctx.fillText(currentService==="custom"?"To be discussed":"₹"+currentCalculatedTotal,W-p-25,y+61);
- y+=127;
- ctx.fillStyle="#fef3f2";ctx.fillRect(p,y,W-2*p,76);
- ctx.strokeStyle="#b42318";ctx.lineWidth=1;ctx.strokeRect(p,y,W-2*p,76);
- ctx.textAlign="left";ctx.fillStyle="#7a1f17";ctx.font="bold 16px Arial";ctx.fillText("IMPORTANT",p+18,y+25);
- ctx.fillStyle="#4b5068";ctx.font="15px Arial";
- ctx.fillText("This document acknowledges your order only. It does not confirm payment.",p+18,y+51);
- y+=111;
- ctx.strokeStyle="#070c3d";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W-p-250,y);ctx.lineTo(W-p,y);ctx.stroke();
- ctx.textAlign="center";ctx.fillStyle="#4b5068";ctx.font="14px Arial";ctx.fillText("Authorised signature",W-p-125,y+24);
- ctx.textAlign="left";ctx.fillStyle="#888";ctx.font="14px Arial";ctx.fillText("ASHU.CAMPUS",p,y+24);
+ y+=8;ctx.fillStyle="#20232a";ctx.fillRect(p,y,W-2*p,100);
+ ctx.fillStyle="#d4d6da";ctx.font="15px Arial";ctx.fillText("TOTAL ORDER AMOUNT",p+22,y+39);
+ ctx.fillStyle="#fff";ctx.font="bold 32px Arial";ctx.textAlign="right";
+ ctx.fillText(currentService==="custom"?"To be discussed":"₹"+currentCalculatedTotal,W-p-22,y+65);
+ ctx.textAlign="left";y+=135;
+ ctx.strokeStyle="#e7e7e7";ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(W-p,y);ctx.stroke();
+ ctx.fillStyle="#888";ctx.font="14px Arial";ctx.textAlign="left";ctx.fillText("ASHU.CAMPUS",p,y+29);
  return canvas;
 }
 function showSummary(){
