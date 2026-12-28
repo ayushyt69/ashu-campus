@@ -251,28 +251,6 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 @media(max-width:560px){.ashunex-promo{width:90%;padding:15px;align-items:flex-start;flex-direction:column;gap:12px}.ashunex-promo h2{font-size:17px}}
 
 
-/* Campus Buddy mascot */
-.campus-buddy{position:fixed;right:22px;bottom:20px;z-index:80;display:flex;align-items:flex-end;gap:10px;pointer-events:auto}
-.buddy-figure{width:112px;height:126px;object-fit:contain;filter:drop-shadow(0 9px 13px #0002);animation:buddyFloat 3.8s ease-in-out infinite;pointer-events:auto;cursor:pointer;touch-action:manipulation}
-.buddy-teaser{pointer-events:auto;max-width:190px;margin-bottom:72px;padding:11px 13px;border:1px solid #e8edda;border-radius:14px 14px 3px 14px;background:#fff;box-shadow:0 8px 25px #00000012;color:#333;font-size:11px;line-height:1.45;animation:buddyPop .35s ease both}
-.buddy-teaser strong{display:block;margin:0 18px 5px 0;font-size:10px;color:#789d27;letter-spacing:.5px}.buddy-teaser span{display:block}.buddy-notice-close{position:absolute;top:5px;right:7px;border:0;background:transparent;color:#999;font-size:17px;line-height:1;cursor:pointer}.buddy-mar-cta{display:block;margin-top:9px;padding:7px 10px;border:0;border-radius:20px;background:var(--lime);color:#171717;font-size:10px;font-weight:900;cursor:pointer}
-.buddy-panel{position:fixed;right:22px;bottom:155px;z-index:81;width:min(330px,calc(100vw - 32px));padding:17px;border:1px solid #e7e7e7;border-radius:18px;background:#fff;box-shadow:0 18px 55px #0002;display:none}
-.buddy-panel.open{display:block;animation:buddyPop .22s ease both}
-.buddy-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.buddy-panel-title{font-size:14px;font-weight:950;letter-spacing:-.3px}
-.buddy-panel-title span{color:#91b82e}
-.buddy-close{width:28px;height:28px;border:1px solid #eee;border-radius:50%;background:#fff;font-size:17px;color:#777}
-.buddy-intro{padding:12px;border-radius:12px;background:#f7f8f3;color:#555;font-size:12px;line-height:1.6}
-.buddy-actions{display:grid;gap:8px;margin-top:12px}
-.buddy-action{width:100%;padding:11px 12px;text-align:left;border:1px solid #e9e9e9;border-radius:10px;background:#fff;color:#333;font-size:11px;font-weight:800;transition:.2s}
-.buddy-action:hover{border-color:#b6d96a;background:#fbfdf5;transform:translateX(2px)}
-.buddy-foot{margin-top:11px;color:#999;font-size:9px;text-align:center}
-@keyframes buddyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes buddyPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:560px){.campus-buddy{right:9px;bottom:10px;gap:5px}.buddy-figure{width:86px;height:100px}.buddy-teaser{max-width:150px;margin-bottom:57px;font-size:10px;padding:9px 10px}.buddy-panel{right:10px;bottom:116px}}
-@media(prefers-reduced-motion:reduce){.buddy-figure,.buddy-teaser,.buddy-panel{animation:none}}
-
-
 /* Ashu Campus animated 5 + 1 offer ribbon */
 .ashu-live-offer-ribbon{
  width:calc(100% - 8px);margin:9px 4px 12px;min-height:116px;padding:9px 8px;
@@ -1307,40 +1285,7 @@ function confirmOrderReceipt(){
 }
 </script>
 
-<div class="campus-buddy" id="campusBuddy">
- <div class="buddy-teaser" id="buddyTeaser" role="status" aria-live="polite" style="display:none"><strong>MAR POINTS STILL PENDING? 👀</strong><span id="buddyTeaserText">Don't have your MAR points sorted yet? Get your certificate made here in just 5 minutes. 😭</span></div>
- <img class="buddy-figure" src="file_000000004ca492089fc49c39252c0600.png" alt="Open Campus Buddy" id="buddyMascot" width="112" height="126" role="button" tabindex="0" aria-controls="buddyTeaser" aria-expanded="false">
-</div>
-<script>
-(function(){
- const teaser=document.getElementById("buddyTeaser");
- const mascot=document.getElementById("buddyMascot");
- if(!teaser||!mascot)return;
- let manuallyOpened=false;
- function setOpen(open){
-  teaser.style.display=open?"block":"none";
-  mascot.setAttribute("aria-expanded",String(open));
- }
- mascot.addEventListener("click",()=>{
-  manuallyOpened=!manuallyOpened;
-  setOpen(manuallyOpened);
- });
- mascot.addEventListener("keydown",event=>{
-  if(event.key==="Enter"||event.key===" "){event.preventDefault();mascot.click();}
- });
- window.setTimeout(()=>{
-  let alreadyShown=false;
-  try{alreadyShown=sessionStorage.getItem("ashuCampusMarNoticeShown")==="1";}catch(error){}
-  if(!alreadyShown&&(!("currentView" in window)||currentView==="home")){
-   try{sessionStorage.setItem("ashuCampusMarNoticeShown","1");}catch(error){}
-   if(!manuallyOpened){
-    setOpen(true);
-    window.setTimeout(()=>{if(!manuallyOpened){setOpen(false);document.getElementById("campusBuddy").style.display="none";}},4000);
-   }
-  }
- },7000);
-})();;
-</script>
+
 
 
 <script>
