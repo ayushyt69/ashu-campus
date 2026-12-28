@@ -1,7 +1,8 @@
-const CACHE_NAME = "ashu-campus-v1";
+const CACHE_NAME = "ashu-campus-v2";
 const APP_SHELL = [
   "/ashu-campus/",
   "/ashu-campus/index.html",
+  "/ashu-campus/maintenance.html",
   "/ashu-campus/manifest.json"
 ];
 
