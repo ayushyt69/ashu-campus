@@ -1176,6 +1176,10 @@ function updateFiles(input){
  const el=document.getElementById("fileNames");
  if(el)el.textContent=selectedFiles.length?"Selected: "+selectedFiles.map(f=>f.name).join(", "):"No files selected.";
 }
+const authoritySignature = new Image();
+authoritySignature.src = "assets/authority-signature.svg";
+const authoritySignatureReady = authoritySignature.decode().catch(() => null);
+
 let currentCalculatedTotal=0,currentReceiptCanvas=null;
 function makeReceiptCanvas(){
  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=1000,p=68;
@@ -1239,9 +1243,14 @@ function makeReceiptCanvas(){
  ctx.textAlign="left";y+=135;
  ctx.strokeStyle="#e7e7e7";ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(W-p,y);ctx.stroke();
  ctx.fillStyle="#888";ctx.font="14px Arial";ctx.textAlign="left";ctx.fillText("ASHU.CAMPUS",p,y+29);
+ if(authoritySignature.complete&&authoritySignature.naturalWidth){
+  ctx.drawImage(authoritySignature,W-p-190,y+8,180,100);
+  ctx.fillStyle="#777";ctx.font="bold 12px Arial";ctx.textAlign="right";
+  ctx.fillText("AUTHORISED SIGNATURE",W-p,y+126);
+ }
  return canvas;
 }
-function showSummary(){
+async function showSummary(){
  const inputs=document.querySelectorAll("#serviceContent input:not([type=file]),#serviceContent textarea,#serviceContent select");
  for(const el of inputs){if(el.id)answers[el.id]=el.value;if(!el.checkValidity()){el.reportValidity();el.focus();return}if(el.required&&!el.value.trim()){el.focus();return}}
  if(currentService==="ppt"&&(!Number.isInteger(Number(answers.slides))||Number(answers.slides)<1)){alert("Please enter a valid number of slides.");return}
@@ -1249,7 +1258,7 @@ function showSummary(){
  let total=currentService==="custom"?null:currentService==="certificate"?49:currentService==="cv"?129:services[currentService]?.price||0;
  if(currentService==="ppt"){let n=Number(answers.slides);total=n<=10?99:99+(n-10)*10}
  if(["word","assignment","report"].includes(currentService)){let bands={"Up to 20 pages":0,"21–40 pages":20,"41–60 pages":40,"61–80 pages":60,"81–100 pages":80,"101–150 pages":110,"151–200 pages":140,"201–300 pages":180,"More than 300 pages":210};total=currentService==="assignment"?99+Math.max(0,Number(answers.pages)-20)*5:(currentService==="report"?99:49)+(bands[answers.pages||"Up to 20 pages"]||0)}
- currentCalculatedTotal=total;currentReceiptCanvas=makeReceiptCanvas();let preview=currentReceiptCanvas.toDataURL("image/png");
+ currentCalculatedTotal=total;await authoritySignatureReady;currentReceiptCanvas=makeReceiptCanvas();let preview=currentReceiptCanvas.toDataURL("image/png");
  
  pushView("summary");
  summaryMarkup='<div class="panel receipt-review-panel"><h3>Review Your Order</h3><div class="receipt-preview-frame"><img class="receipt-preview-image" src="'+preview+'" alt="Order Receipt preview"></div><div class="receipt-total-line"><span>Total Price</span><strong>'+(currentService==="custom"?"To be discussed":"₹"+total)+'</strong></div><details class="review-policy"><summary>Review Policy</summary><div class="review-policy-content"><p>Please check the delivered work carefully, including content, spelling, formatting and your institution requirements, before submitting it.</p><p>Ashu Campus is not responsible for institutional evaluation, rejection, marks or requirements changed after the agreed work is accepted.</p><p>Corrections for mistakes or deviations from the agreed requirements should still be reported.</p></div></details><label class="policy-ack"><input type="checkbox" id="policyAck" onchange="document.getElementById(\'confirmOrderBtn\').disabled=!this.checked"><span>I have read and understood the policy.</span></label><div class="actions"><button class="primary-btn" id="confirmOrderBtn" disabled onclick="confirmOrderReceipt()">Confirm &amp; Continue →</button><button class="outline-btn" onclick="goBack()">Edit Details</button></div></div>';
