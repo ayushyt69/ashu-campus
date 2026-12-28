@@ -47,52 +47,9 @@ h1 em{font-style:normal;color:#ff5664}
   <h1>We'll Be <em>Back Soon!</em></h1>
   <p class="description">We're carrying out maintenance to improve your experience. The website will be available again soon.</p>
   <div class="status"><span class="status-dot"></span>WEBSITE UNDER MAINTENANCE</div>
-  <button class="notify" id="notifyButton" type="button"><span class="bell">🔔</span> Notify Me When Live</button>
   <p class="visit">Please visit again soon! <span class="heart">♥</span></p>
   <p class="note" id="notifyMessage" role="status" aria-live="polite"></p>
 </main>
-<script>
-(function(){
-  const button=document.getElementById("notifyButton");
-  const message=document.getElementById("notifyMessage");
-  const key="ashuCampusNotifyWhenLive";
-  if(!("Notification" in window) || !("serviceWorker" in navigator)){
-    button.disabled=true;
-    message.textContent="Notifications aren't supported in this browser.";
-    return;
-  }
-  if(Notification.permission==="denied"){
-    button.disabled=true;
-    message.textContent="Notifications are blocked in your browser settings.";
-    return;
-  }
-  if(localStorage.getItem(key)==="1"){
-    button.disabled=true;
-    button.innerHTML='<span class="bell">✓</span> Notification Enabled';
-    message.textContent="We'll notify this browser when you return after the website is live.";
-  }
-  button.addEventListener("click",async function(){
-    if(button.disabled)return;
-    button.disabled=true;
-    message.textContent="Requesting notification permission…";
-    try{
-      const permission=await Notification.requestPermission();
-      if(permission!=="granted"){
-        message.textContent=permission==="denied"?"Permission was denied. You can enable it in browser settings.":"Permission wasn't granted.";
-        button.disabled=permission==="denied";
-        return;
-      }
-      await navigator.serviceWorker.register("sw.js");
-      localStorage.setItem(key,"1");
-      button.innerHTML='<span class="bell">✓</span> Notification Enabled';
-      message.textContent="Saved! When you revisit after the website is live, you'll receive a notification.";
-    }catch(error){
-      button.disabled=false;
-      message.textContent="Couldn't enable notifications. Please try again in your browser.";
-      console.error(error);
-    }
-  });
-})();
-</script>
+
 </body>
 </html>
