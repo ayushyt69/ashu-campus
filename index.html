@@ -1254,12 +1254,11 @@ function makeReceiptCanvas(){
    lines:wrap(row[1],W-2*p-300,"600 21px Arial")
   })),accent:section[2],soft:section[3]
  }));
- let H=270;
+ let H=600;
  sectionLayouts.forEach(section=>{
-  H+=64;
+  H+=102;
   section.rows.forEach(row=>{H+=Math.max(44,row.lines.length*30)+23});
  });
- H+=100+145+110;
  canvas.width=W;canvas.height=H;
  ctx.fillStyle="#eef0f4";ctx.fillRect(0,0,W,H);
  ctx.fillStyle="#fff";ctx.fillRect(22,22,W-44,H-44);
@@ -1273,7 +1272,7 @@ function makeReceiptCanvas(){
  y+=28;
  sectionLayouts.forEach(section=>{
   y+=19;
-  const sectionHeight=64+section.rows.reduce((sum,row)=>sum+Math.max(44,row.lines.length*30)+23,0);
+  const sectionHeight=83+section.rows.reduce((sum,row)=>sum+Math.max(44,row.lines.length*30)+23,0);
   ctx.fillStyle=section.soft;ctx.fillRect(p,y,W-2*p,sectionHeight);
   ctx.strokeStyle=section.accent;ctx.lineWidth=1.5;ctx.strokeRect(p,y,W-2*p,sectionHeight);
   ctx.fillStyle=section.accent;ctx.fillRect(p,y,7,sectionHeight);
