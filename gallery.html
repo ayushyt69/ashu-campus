@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8faff">
 <meta name="description" content="Explore the visual showcase of ASHU.CAMPUS.">
-<title>The Gallery | ASHU.CAMPUS</title>
+<title>Showcase | ASHU.CAMPUS</title>
 <style>
 *{box-sizing:border-box}
 html,body{min-height:100%;margin:0}
@@ -56,8 +56,8 @@ button:focus-visible{outline:2px solid #3158ee;outline-offset:4px}
     <h1>Ideas into <span>Visuals.</span></h1>
     <small>A glimpse of the ASHU.CAMPUS experience.</small>
   </div>
-  <section class="slideshow" aria-label="Gallery slideshow" aria-live="polite">
-    <div class="status" id="status">Loading gallery…</div>
+  <section class="slideshow" aria-label="Showcase slideshow" aria-live="polite">
+    <div class="status" id="status">Loading showcase…</div>
     <button class="nav prev" id="previous" type="button" aria-label="Previous image" hidden>‹</button>
     <button class="nav next" id="next" type="button" aria-label="Next image" hidden>›</button>
   </section>
@@ -85,7 +85,7 @@ function renderGallery(){
     frame.className="frame"+(index===0?" active":"");
     const img=document.createElement("img");
     img.src=image.download_url;
-    img.alt="ASHU.CAMPUS gallery image "+(index+1);
+    img.alt="ASHU.CAMPUS showcase image "+(index+1);
     img.loading=index===0?"eager":"lazy";
     img.decoding="async";
     frame.appendChild(img);
@@ -137,12 +137,12 @@ async function loadGallery(){
       .filter(file=>file.type==="file"&&IMAGE_TYPES.test(file.name))
       .sort((a,b)=>a.name.localeCompare(b.name));
     if(!images.length){
-      statusMessage.textContent="No gallery images yet. Check back soon.";
+      statusMessage.textContent="No showcase images yet. Check back soon.";
       return;
     }
     renderGallery();
   }catch(error){
-    statusMessage.textContent="The gallery couldn't load right now. Please refresh and try again.";
+    statusMessage.textContent="The showcase couldn't load right now. Please refresh and try again.";
   }
 }
 loadGallery();
