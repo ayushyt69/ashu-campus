@@ -4,17 +4,396 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<title>About ASHU.CAMPUS | ASHU.CAMPUS</title>
+<title>About ASHU.CAMPUS</title>
+
 <style>
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0}
-body{display:grid;place-items:center;background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif}
-.coming-soon{font-size:clamp(30px,7vw,58px);font-weight:750;letter-spacing:-2px;animation:softPulse 2s ease-in-out infinite}
-@keyframes softPulse{0%,100%{opacity:.45;transform:translateY(3px)}50%{opacity:1;transform:translateY(-3px)}}
-@media(prefers-reduced-motion:reduce){.coming-soon{animation:none}}
+:root {
+  --ink: #171717;
+  --muted: #777;
+  --line: #e9e9e9;
+  --lime: #c8ef59;
+  --soft: #f7f8f3;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+header {
+  height: 72px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 950;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand span {
+  color: #a7d42e;
+}
+
+.menu-toggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 17px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.menu {
+  position: absolute;
+  right: 7%;
+  top: 62px;
+  width: min(290px, 86vw);
+  padding: 9px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 18px 45px #17171718;
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu a {
+  display: block;
+  padding: 14px;
+  border-radius: 9px;
+  color: #252525;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.menu a:hover {
+  background: var(--soft);
+}
+
+main {
+  width: min(100% - 44px, 1000px);
+  margin: auto;
+}
+
+.hero {
+  min-height: 340px;
+  padding: 85px 15px 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #888;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(49px, 10vw, 88px);
+  line-height: .88;
+  letter-spacing: -.09em;
+  font-weight: 950;
+  margin: 25px 0 18px;
+}
+
+.hero h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+.hero p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 460px;
+  margin: 0;
+}
+
+.about {
+  max-width: 790px;
+  margin: 15px auto 100px;
+  padding: 35px 0 0;
+  border-top: 2px solid var(--ink);
+}
+
+.about-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.heading-mark {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 5px #c8ef5928;
+}
+
+.about-heading span {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #777;
+}
+
+.about h2 {
+  font-size: clamp(26px, 5vw, 38px);
+  letter-spacing: -1.7px;
+  line-height: 1.15;
+  font-weight: 950;
+  margin: 0 0 24px;
+}
+
+.about h2 span {
+  background: linear-gradient(transparent 67%, var(--lime) 67%);
+}
+
+.about-text {
+  color: #666;
+  font-size: 15px;
+  line-height: 2;
+  margin: 0;
+}
+
+.signature {
+  margin-top: 28px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: .3px;
+}
+
+.end-mark {
+  width: 42px;
+  height: 5px;
+  border-radius: 10px;
+  background: var(--lime);
+  margin-top: 45px;
+}
+
+footer {
+  padding: 20px 7%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #999;
+  font-size: 10px;
+}
+
+footer strong {
+  color: #333;
+}
+
+@media(max-width:650px) {
+  header {
+    height: 65px;
+    padding: 0 5%;
+  }
+
+  .menu {
+    right: 5%;
+    top: 57px;
+  }
+
+  main {
+    width: calc(100% - 36px);
+  }
+
+  .hero {
+    min-height: 290px;
+    padding: 70px 5px 55px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 12vw, 70px);
+  }
+
+  .hero p {
+    font-size: 12px;
+  }
+
+  .about {
+    margin-bottom: 75px;
+    padding-top: 28px;
+  }
+
+  .about h2 {
+    font-size: 29px;
+  }
+
+  .about-text {
+    font-size: 14px;
+    line-height: 1.95;
+  }
+
+  footer {
+    padding: 18px 5%;
+    font-size: 9px;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="coming-soon">Coming Soon</div>
+
+<header>
+  <a href="index.html" class="brand">
+    ASHU<span>.</span>CAMPUS
+  </a>
+
+  <button class="menu-toggle" id="menuToggle"
+          aria-label="Open navigation"
+          aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="menu" id="menu" hidden>
+    <a href="index.html">Home <span>↗</span></a>
+    <a href="campus-journal.html">Campus General <span>↗</span></a>
+    <a href="gallery.html">Showcase <span>↗</span></a>
+    <a href="video.html">Video Collection <span>↗</span></a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="eyebrow">GET TO KNOW ASHU.CAMPUS</div>
+
+    <h1>
+      More than<br>
+      <span>a website.</span>
+    </h1>
+
+    <p>
+      One idea, built around the everyday world
+      of students.
+    </p>
+  </section>
+
+  <section class="about">
+
+    <div class="about-heading">
+      <div class="heading-mark"></div>
+      <span>THE STORY & THE PURPOSE</span>
+    </div>
+
+    <h2>So, what exactly is <span>ASHU.CAMPUS?</span></h2>
+
+    <p class="about-text">
+      ASHU.CAMPUS is a student-focused digital platform created to bring
+      useful services, creative ideas and digital experiences together
+      in one place. But the thought behind it goes beyond simply building
+      a website. Student life is not always as straightforward as it looks.
+      Along with classes, assignments and examinations, there are deadlines,
+      pressure, responsibilities, personal ambitions, confusion, small
+      achievements and countless experiences that only another student
+      can truly relate to. ASHU.CAMPUS comes from that understanding.
+      It was created with the belief that students deserve a space that
+      considers their everyday needs, respects their time and makes room
+      for both practicality and creativity. Whether someone needs help
+      with a document, wants to explore a creative service, discover
+      something interesting or simply spend a moment on content they
+      can relate to, the idea is to make that experience accessible
+      and convenient. The name itself brings together two simple ideas:
+      ASHU represents the person behind this initiative, while CAMPUS
+      represents the student community and the world it is intended
+      to connect with. What started as one student's idea is gradually
+      becoming a platform shaped by new thoughts, improvements and
+      possibilities. It is not built around the idea that everything
+      is already perfect; it is built around the willingness to keep
+      creating, learning and improving. Ultimately, ASHU.CAMPUS is
+      made with students in mind, inspired by student life and created
+      to offer something meaningful to the community it belongs to.
+    </p>
+
+    <p class="about-text" style="margin-top:18px;">
+      And this is only the beginning. ASHU.CAMPUS will continue to evolve
+      with new features, creative additions and ideas that make the digital
+      side of student life more useful and interesting. The goal is to keep
+      building something students can return to and find something worth
+      exploring.
+    </p>
+
+    <div class="signature">— Ashu</div>
+    <div class="end-mark"></div>
+
+  </section>
+
+</main>
+
+<footer>
+  <span>Made with ♥ by <strong>Ashu</strong>, for students.</span>
+  <span>© 2026 ASHU.CAMPUS. All rights reserved.</span>
+</footer>
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
+
+toggle.addEventListener("click", () => {
+  const isOpen = toggle.getAttribute("aria-expanded") === "true";
+  toggle.setAttribute("aria-expanded", String(!isOpen));
+  toggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+  menu.hidden = isOpen;
+});
+
+document.addEventListener("click", event => {
+  if (!toggle.contains(event.target) && !menu.contains(event.target)) {
+    menu.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  }
+});
+</script>
+
 </body>
 </html>
