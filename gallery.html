@@ -3,18 +3,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f8faff">
+<meta name="description" content="Explore the visual showcase of ASHU.CAMPUS.">
 <title>The Gallery | ASHU.CAMPUS</title>
 <style>
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0}
-body{display:grid;place-items:center;background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif}
-.coming-soon{font-size:clamp(30px,7vw,58px);font-weight:750;letter-spacing:-2px;animation:softPulse 2s ease-in-out infinite}
-@keyframes softPulse{0%,100%{opacity:.45;transform:translateY(3px)}50%{opacity:1;transform:translateY(-3px)}}
-@media(prefers-reduced-motion:reduce){.coming-soon{animation:none}}
+html,body{min-height:100%;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:#f8faff;color:#172554;font-family:Arial,Helvetica,sans-serif}
+header{width:100%;padding:25px 7%;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px;color:#172554}
+.brand span,.heading h1 span,footer span{color:#3158ee}
+.label{font-size:11px;letter-spacing:2px;color:#64748b;font-weight:700}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 5% 45px}
+.heading{text-align:center;margin-bottom:25px}
+.heading p{color:#3158ee;font-size:11px;font-weight:700;letter-spacing:3px;margin:0 0 10px}
+.heading h1{font-size:clamp(28px,5vw,43px);letter-spacing:-1.5px;color:#142653;margin:0}
+.heading small{display:block;margin-top:10px;color:#718096;font-size:14px}
+.slideshow{width:min(100%,850px);position:relative;display:flex;align-items:center;justify-content:center;min-height:300px}
+.frame{width:100%;display:none;animation:fade .8s ease}
+.frame.active{display:block}
+.frame img{display:block;width:100%;height:min(65vh,720px);object-fit:contain;border-radius:12px}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:43px;height:43px;border:1px solid #e0e7ff;border-radius:50%;background:rgba(255,255,255,.94);color:#244cff;font-size:25px;cursor:pointer;box-shadow:0 4px 15px rgba(30,64,175,.12);transition:background .2s,color .2s}
+.nav:hover{background:#244cff;color:#fff}
+.prev{left:-22px}.next{right:-22px}
+.indicators{display:flex;gap:9px;justify-content:center;margin-top:23px}
+.dot{width:8px;height:8px;padding:0;border:0;border-radius:20px;background:#cbd5e1;cursor:pointer;transition:width .3s,background .3s}
+.dot.active{width:25px;background:#3158ee}
+.counter{margin-top:13px;font-size:11px;letter-spacing:2px;color:#94a3b8;font-weight:700}
+.status{max-width:90%;text-align:center;color:#718096;font-size:14px;padding:35px 15px}
+footer{padding:18px;text-align:center;color:#94a3b8;font-size:12px}
+footer span{font-weight:700}
+button:focus-visible{outline:2px solid #3158ee;outline-offset:4px}
+*{-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){
+ header{padding:20px 6%}.brand{font-size:20px}.label{font-size:9px;letter-spacing:1px}
+ main{padding:25px 5% 35px}.heading{margin-bottom:22px}
+ .frame img{height:55vh}.nav{width:35px;height:35px;font-size:21px}
+ .prev{left:-8px}.next{right:-8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<div class="coming-soon">Coming Soon</div>
+<header>
+  <div class="brand">ASHU<span>.CAMPUS</span></div>
+  <div class="label">VISUAL SHOWCASE</div>
+</header>
+<main>
+  <div class="heading">
+    <p>EXPLORE OUR WORK</p>
+    <h1>Ideas into <span>Visuals.</span></h1>
+    <small>A glimpse of the ASHU.CAMPUS experience.</small>
+  </div>
+  <section class="slideshow" aria-label="Gallery slideshow" aria-live="polite">
+    <div class="status" id="status">Loading gallery…</div>
+    <button class="nav prev" id="previous" type="button" aria-label="Previous image" hidden>‹</button>
+    <button class="nav next" id="next" type="button" aria-label="Next image" hidden>›</button>
+  </section>
+  <div class="indicators" id="indicators"></div>
+  <div class="counter" id="counter" hidden></div>
+</main>
+<footer>Made with <span>♥</span> by Ashu, for students.</footer>
+<script>
+const GALLERY_API = "https://api.github.com/repos/ayushyt69/ashu-campus/contents/gallery";
+const IMAGE_TYPES = /\.(jpe?g|png|webp|gif|avif)$/i;
+const slideshow = document.querySelector(".slideshow");
+const indicators = document.getElementById("indicators");
+const counter = document.getElementById("counter");
+const statusMessage = document.getElementById("status");
+const previousButton = document.getElementById("previous");
+const nextButton = document.getElementById("next");
+let images = [];
+let current = 0;
+let timer;
+
+function renderGallery(){
+  statusMessage?.remove();
+  images.forEach((image,index)=>{
+    const frame=document.createElement("div");
+    frame.className="frame"+(index===0?" active":"");
+    const img=document.createElement("img");
+    img.src=image.download_url;
+    img.alt="ASHU.CAMPUS gallery image "+(index+1);
+    img.loading=index===0?"eager":"lazy";
+    img.decoding="async";
+    frame.appendChild(img);
+    slideshow.insertBefore(frame,previousButton);
+    const dot=document.createElement("button");
+    dot.type="button";
+    dot.className="dot"+(index===0?" active":"");
+    dot.setAttribute("aria-label","Show image "+(index+1));
+    dot.addEventListener("click",()=>showSlide(index));
+    indicators.appendChild(dot);
+  });
+  previousButton.hidden=false;
+  nextButton.hidden=false;
+  counter.hidden=false;
+  updateCounter();
+  if(images.length>1) startTimer();
+  else {
+    previousButton.hidden=true;
+    nextButton.hidden=true;
+  }
+}
+
+function showSlide(index){
+  const frames=slideshow.querySelectorAll(".frame");
+  const dots=indicators.querySelectorAll(".dot");
+  current=(index+images.length)%images.length;
+  frames.forEach((frame,i)=>frame.classList.toggle("active",i===current));
+  dots.forEach((dot,i)=>dot.classList.toggle("active",i===current));
+  updateCounter();
+  startTimer();
+}
+
+function updateCounter(){
+  counter.textContent=String(current+1).padStart(2,"0")+" / "+String(images.length).padStart(2,"0");
+}
+function startTimer(){
+  clearInterval(timer);
+  if(images.length>1) timer=setInterval(()=>showSlide(current+1),5000);
+}
+previousButton.addEventListener("click",()=>showSlide(current-1));
+nextButton.addEventListener("click",()=>showSlide(current+1));
+
+async function loadGallery(){
+  try{
+    const response=await fetch(GALLERY_API,{headers:{Accept:"application/vnd.github+json"}});
+    if(!response.ok) throw new Error("Gallery request failed");
+    const files=await response.json();
+    images=files
+      .filter(file=>file.type==="file"&&IMAGE_TYPES.test(file.name))
+      .sort((a,b)=>a.name.localeCompare(b.name));
+    if(!images.length){
+      statusMessage.textContent="No gallery images yet. Check back soon.";
+      return;
+    }
+    renderGallery();
+  }catch(error){
+    statusMessage.textContent="The gallery couldn't load right now. Please refresh and try again.";
+  }
+}
+loadGallery();
+</script>
 </body>
 </html>
