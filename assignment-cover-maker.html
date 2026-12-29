@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Assignment Cover Maker | ASHU.CAMPUS</title>
+<style>
+:root{--ink:#18243a;--muted:#737b89;--line:#e5e8ed;--navy:#172b4d;--pale:#e8edf3}
+*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#202633;font-family:Arial,Helvetica,sans-serif}
+header{height:64px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-size:19px;font-weight:950;letter-spacing:-1.2px;color:#171717;text-decoration:none}.brand span{color:#a7d42e}
+.back{font-size:11px;font-weight:800;color:#667085;text-decoration:none}
+.layout{max-width:1440px;margin:0 auto;padding:28px;display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:28px;align-items:start}
+.form-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px #18243a08}
+h1{font-size:25px;letter-spacing:-1px;margin:0 0 7px}.intro{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 22px}
+.field{margin:14px 0}.field label{display:block;font-size:11px;font-weight:800;margin-bottom:7px;color:#3b4554}
+input{width:100%;border:1px solid #dfe3e9;border-radius:8px;padding:11px 12px;font:13px Arial;color:#202633;background:#fff;outline:none}
+input:focus{border-color:#7188ad;box-shadow:0 0 0 3px #7188ad1c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.section-label{font-size:10px;font-weight:900;letter-spacing:1.3px;color:#8a93a1;margin:22px 0 8px;padding-bottom:8px;border-bottom:1px solid #eef0f3}
+.hint{font-size:10px;line-height:1.6;color:#8992a0;margin-top:6px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px 16px;font-size:11px;font-weight:850}
+.primary{background:#172b4d;color:#fff}.secondary{background:#f0f2f5;color:#424b59}
+.preview-area{min-width:0;display:flex;flex-direction:column;align-items:center}
+.preview-heading{width:min(100%,794px);display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;color:#737b89;font-size:11px;font-weight:800}
+.paper-wrap{width:min(100%,794px);background:#e9edf2;padding:16px;border-radius:12px;box-shadow:0 10px 30px #172b4d12}
+canvas{display:block;width:100%;height:auto;background:#fff;box-shadow:0 3px 12px #172b4d18}
+@media(max-width:950px){.layout{grid-template-columns:1fr;padding:18px}.form-panel{max-width:760px;width:100%;margin:auto}.preview-area{width:100%}}
+@media(max-width:520px){header{height:58px}.layout{padding:12px;gap:18px}.form-panel{padding:17px}.grid{grid-template-columns:1fr}.paper-wrap{padding:7px}}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ body{background:#fff}
+ header,.form-panel,.preview-heading{display:none!important}
+ .layout{display:block;padding:0;margin:0}
+ .preview-area{display:block}
+ .paper-wrap{width:210mm;padding:0;background:#fff;box-shadow:none;border-radius:0}
+ canvas{width:210mm;height:297mm;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Ashu <span>Campus.</span></a><a class="back" href="free-tools.html">← FREE TOOLS</a></header>
+<div class="layout">
+<section class="form-panel">
+<h1>Assignment Cover Maker</h1>
+<p class="intro">Fill in your details and preview your A4 assignment front page live.</p>
+<div class="field"><label for="college">College / Institution Name</label><input id="college" value="DR. B. C. ROY ENGINEERING COLLEGE"></div>
+<div class="field"><label for="logo">College Logo (optional)</label><input id="logo" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Upload a PNG, JPG or WebP logo.</div></div>
+<div class="field"><label for="department">Department</label><input id="department" value="ELECTRONICS AND COMMUNICATION ENGINEERING"></div>
+<div class="grid">
+<div class="field"><label for="session">Academic Session</label><input id="session" placeholder="2026–2027"></div>
+<div class="field"><label for="semester">Class / Semester</label><input id="semester" placeholder="3rd Semester"></div>
+</div>
+<div class="section-label">ASSIGNMENT DETAILS</div>
+<div class="field"><label for="heading">Heading</label><input id="heading" value="ASSIGNMENT ON"></div>
+<div class="field"><label for="title">Assignment Title</label><input id="title" placeholder="Enter assignment title"></div>
+<div class="grid">
+<div class="field"><label for="subject">Subject Name</label><input id="subject" placeholder="Subject name"></div>
+<div class="field"><label for="code">Subject Code</label><input id="code" placeholder="Subject code"></div>
+</div>
+<div class="section-label">SUBMISSION DETAILS</div>
+<div class="field"><label for="teacher">Submitted To (Teacher / Professor)</label><input id="teacher" placeholder="Name of teacher"></div>
+<div class="field"><label for="student">Submitted By (Student Name)</label><input id="student" placeholder="Your full name"></div>
+<div class="grid">
+<div class="field"><label for="roll">Roll Number</label><input id="roll" placeholder="Roll number"></div>
+<div class="field"><label for="date">Date of Submission</label><input id="date" type="date"></div>
+</div>
+<div class="actions"><button class="primary" id="jpg">Download JPG</button><button class="secondary" id="pdf">Download PDF</button><button class="secondary" id="reset">Reset</button></div>
+<p class="hint">The PDF option opens your browser's print dialog. Choose “Save as PDF”.</p>
+</section>
+<section class="preview-area">
+<div class="preview-heading"><span>LIVE PREVIEW</span><span>A4 · PORTRAIT</span></div>
+<div class="paper-wrap"><canvas id="cover" width="1240" height="1754"></canvas></div>
+</section>
+</div>
+<script>
+const canvas=document.getElementById("cover"),ctx=canvas.getContext("2d");
+const ids=["college","department","session","semester","heading","title","subject","code","teacher","student","roll","date"];
+const fields=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+let logoImage=null;
+function polygon(points,fill){ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+function drawBorder(){ctx.strokeStyle="#172b4d";ctx.lineWidth=5;ctx.strokeRect(46,46,1148,1662);ctx.strokeStyle="#cbd2dc";ctx.lineWidth=2;ctx.strokeRect(61,61,1118,1632)}
+function drawGeometricAccents(){
+ // Top-left layered ribbon
+ polygon([[62,62],[270,62],[62,230]],"#172b4d");
+ polygon([[62,62],[210,62],[62,180]],"#6f7f96");
+ polygon([[62,62],[142,62],[62,125]],"#dce2e9");
+ // Top-right layered ribbon
+ polygon([[1178,62],[970,62],[1178,230]],"#172b4d");
+ polygon([[1178,62],[1030,62],[1178,180]],"#6f7f96");
+ polygon([[1178,62],[1098,62],[1178,125]],"#dce2e9");
+ // Bottom-left layered ribbon
+ polygon([[62,1692],[270,1692],[62,1524]],"#172b4d");
+ polygon([[62,1692],[210,1692],[62,1574]],"#6f7f96");
+ polygon([[62,1692],[142,1692],[62,1629]],"#dce2e9");
+ // Bottom-right layered ribbon
+ polygon([[1178,1692],[970,1692],[1178,1524]],"#172b4d");
+ polygon([[1178,1692],[1030,1692],[1178,1574]],"#6f7f96");
+ polygon([[1178,1692],[1098,1692],[1178,1629]],"#dce2e9");
+ // Small centred diamond ornament
+ ctx.save();ctx.translate(620,104);ctx.rotate(Math.PI/4);ctx.fillStyle="#6f7f96";ctx.fillRect(-10,-10,20,20);ctx.restore();
+}
+function text(value,x,y,size,weight="600",color="#172b4d",maxWidth=980){
+ ctx.fillStyle=color;ctx.font=weight+" "+size+"px Arial";ctx.textAlign="center";
+ let str=String(value||"").trim();if(!str)return;
+ while(ctx.measureText(str).width>maxWidth&&size>20){size-=2;ctx.font=weight+" "+size+"px Arial"}
+ ctx.fillText(str,x,y);
+}
+function drawLogo(){
+ if(!logoImage)return;
+ const maxW=210,maxH=155,scale=Math.min(maxW/logoImage.width,maxH/logoImage.height,1);
+ ctx.drawImage(logoImage,620-logoImage.width*scale/2,220,maxW>0?logoImage.width*scale:0,logoImage.height*scale);
+}
+function render(){
+ ctx.clearRect(0,0,1240,1754);ctx.fillStyle="#fff";ctx.fillRect(0,0,1240,1754);
+ drawGeometricAccents();drawBorder();
+ text(fields.college.value,620,450,38,"800","#172b4d",930);
+ drawLogo();
+ text(fields.department.value,620,640,27,"700","#394b66",900);
+ ctx.strokeStyle="#cbd2dc";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(280,690);ctx.lineTo(960,690);ctx.stroke();
+ text(fields.heading.value,620,800,34,"800","#172b4d");
+ text(fields.title.value,620,875,38,"700","#273b59",900);
+ text(fields.subject.value?("SUBJECT: "+fields.subject.value):"",620,990,27,"600","#394b66");
+ text(fields.code.value?("SUBJECT CODE: "+fields.code.value):"",620,1040,24,"600","#59677b");
+ // Submission information blocks
+ ctx.textAlign="left";ctx.fillStyle="#172b4d";ctx.font="800 26px Arial";
+ ctx.fillText("SUBMITTED TO",250,1240);ctx.fillText("SUBMITTED BY",680,1240);
+ ctx.fillStyle="#394b66";ctx.font="600 25px Arial";
+ ctx.fillText(fields.teacher.value||"—",250,1290);ctx.fillText(fields.student.value||"—",680,1290);
+ ctx.font="22px Arial";ctx.fillStyle="#667085";
+ ctx.fillText("Class / Semester: "+(fields.semester.value||"—"),680,1340);
+ ctx.fillText("Roll Number: "+(fields.roll.value||"—"),680,1380);
+ ctx.textAlign="center";text(fields.session.value,620,1500,23,"600","#59677b");
+ const dateValue=fields.date.value?new Date(fields.date.value+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"}):"";
+ text(dateValue?"Date of Submission: "+dateValue:"",620,1550,21,"600","#59677b");
+}
+ids.forEach(id=>fields[id].addEventListener("input",render));
+document.getElementById("logo").addEventListener("change",event=>{
+ const file=event.target.files&&event.target.files[0];if(!file){logoImage=null;render();return}
+ const reader=new FileReader();reader.onload=()=>{const image=new Image();image.onload=()=>{logoImage=image;render()};image.src=reader.result};reader.readAsDataURL(file);
+});
+document.getElementById("jpg").addEventListener("click",()=>{
+ try{const link=document.createElement("a");link.download="ASHU-CAMPUS-Assignment-Cover.jpg";link.href=canvas.toDataURL("image/jpeg",.98);link.click()}
+ catch(error){alert("JPG export could not be completed in this browser. Please open this page in Chrome and try again.")}
+});
+document.getElementById("pdf").addEventListener("click",()=>window.print());
+document.getElementById("reset").addEventListener("click",()=>{
+ ids.forEach(id=>{if(id==="college")fields[id].value="DR. B. C. ROY ENGINEERING COLLEGE";else if(id==="department")fields[id].value="ELECTRONICS AND COMMUNICATION ENGINEERING";else if(id==="heading")fields[id].value="ASSIGNMENT ON";else fields[id].value=""});
+ document.getElementById("logo").value="";logoImage=null;render();
+});
+render();
+</script>
+</body>
+</html>
