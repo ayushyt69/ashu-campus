@@ -600,21 +600,6 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 .site-credit strong{color:#333}
 .site-credit .credit-heart{color:#e45b72;font-size:11px}
 .site-credit .credit-year{font-size:9px;color:#aaa}
-
-/* Installed-app launch overlay: visible only in standalone display mode */
-.ashu-launch-splash{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;flex-direction:column;background:#f8f9fc;opacity:1;visibility:visible}
-.ashu-standalone-launch .ashu-launch-splash{display:flex}
-.ashu-launch-icon{width:112px;height:112px;object-fit:contain;border-radius:26px;animation:ashuIconReveal 1s cubic-bezier(.2,.8,.2,1) both}
-.ashu-launch-brand{margin-top:25px;font-size:25px;font-weight:800;letter-spacing:-1px;color:#242820;animation:ashuFadeUp .8s ease .25s both}
-.ashu-launch-tagline{margin-top:9px;font-size:10px;letter-spacing:3px;color:#9298a5;animation:ashuFadeUp .8s ease .4s both}
-.ashu-launch-loader{width:100px;height:4px;margin:35px auto 0;background:#e5eaf2;border-radius:20px;overflow:hidden;animation:ashuFadeUp .8s ease .5s both}
-.ashu-launch-loader:after{content:"";display:block;width:40%;height:100%;border-radius:20px;background:linear-gradient(90deg,#3674d9,#70a8ff,#3674d9);box-shadow:0 0 10px #3674d966;animation:ashuLoading 1.4s ease-in-out infinite}
-.ashu-launch-splash.ashu-launch-hide{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
-@keyframes ashuIconReveal{from{opacity:0;transform:scale(.7) translateY(15px)}to{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes ashuFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes ashuLoading{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
-@media(prefers-reduced-motion:reduce){.ashu-launch-icon,.ashu-launch-brand,.ashu-launch-tagline,.ashu-launch-loader,.ashu-launch-loader:after{animation:none!important}.ashu-launch-splash.ashu-launch-hide{transition:none}}
-
 </style>
 <script defer
   src="https://cdn.brekkymetrics.com/v1/brekky.js"
@@ -626,21 +611,8 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="apple-touch-icon" href="/ashu-campus/icons/app-192.png">
-  <script>
-    (function () {
-      const standalone = window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true;
-      if (standalone) document.documentElement.classList.add("ashu-standalone-launch");
-    })();
-  </script>
 </head>
 <body>
-  <div class="ashu-launch-splash" id="ashuLaunchSplash" aria-label="ASHU.CAMPUS is loading">
-    <img class="ashu-launch-icon" src="/ashu-campus/icons/app-192.png" alt="ASHU.CAMPUS">
-    <div class="ashu-launch-brand">ASHU.CAMPUS</div>
-    <div class="ashu-launch-tagline">YOUR CAMPUS SPACE</div>
-    <div class="ashu-launch-loader" aria-hidden="true"></div>
-  </div>
 
 <!-- Animated clickable 5 + 1 loyalty offer ribbon -->
 <div class="ashu-live-offer-ribbon" id="ashuLiveOfferRibbon"
@@ -1416,18 +1388,6 @@ if ("serviceWorker" in navigator) {
    window.open(destination,"_blank","noopener");
   }
  });
-})();
-</script>
-
-
-<script>
-(function () {
-  const splash = document.getElementById("ashuLaunchSplash");
-  if (!splash || !document.documentElement.classList.contains("ashu-standalone-launch")) return;
-  window.setTimeout(function () {
-    splash.classList.add("ashu-launch-hide");
-    window.setTimeout(function () { splash.remove(); }, 400);
-  }, 2200);
 })();
 </script>
 
