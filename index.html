@@ -1563,6 +1563,9 @@ if ("serviceWorker" in navigator) {
  if(!button||!overlay||!content||!closeButton)return;
  let announcement=null;
  let previousFocus=null;
+ let slideTimer=null;
+ let activeImageIndex=0;
+ let touchStartX=null;
 
  async function loadAnnouncement(){
   try{
@@ -1570,10 +1573,13 @@ if ("serviceWorker" in navigator) {
    if(!response.ok)throw new Error("Announcement folder unavailable");
    const files=await response.json();
    const images=files.filter(file=>file.type==="file"&&/\.(png|jpe?g|webp|gif|avif)$/i.test(file.name));
-   const preferred=images.find(file=>/^announcement\./i.test(file.name));
-   const image=preferred||images[0];
-   if(image){
-    announcement={type:"image",url:image.download_url};
+   images.sort((a,b)=>{
+    const ap=/^announcement\./i.test(a.name)?0:1;
+    const bp=/^announcement\./i.test(b.name)?0:1;
+    return ap-bp||a.name.localeCompare(b.name);
+   });
+   if(images.length){
+    announcement={type:"images",items:images.map(file=>({url:file.download_url,name:file.name}))};
     return;
    }
    const textFile=files.find(file=>file.type==="file"&&file.name.toLowerCase()==="announcement.txt");
@@ -1586,15 +1592,30 @@ if ("serviceWorker" in navigator) {
    }
   }catch(error){console.warn("ASHU.CAMPUS announcement could not be loaded:",error)}
  }
+ function showAnnouncementImage(index){
+  if(!announcement||announcement.type!=="images"||!announcement.items.length)return;
+  activeImageIndex=(index+announcement.items.length)%announcement.items.length;
+  const image=content.querySelector(".live-notification-image");
+  if(!image)return;
+  image.src=announcement.items[activeImageIndex].url;
+  image.alt="ASHU.CAMPUS announcement "+(activeImageIndex+1);
+ }
+ function stopAnnouncementSlides(){
+  if(slideTimer){clearInterval(slideTimer);slideTimer=null;}
+ }
  function openAnnouncement(){
   if(!announcement)return;
+  stopAnnouncementSlides();
   content.replaceChildren();
-  if(announcement.type==="image"&&announcement.url){
+  if(announcement.type==="images"&&announcement.items.length){
    const image=document.createElement("img");
    image.className="live-notification-image";
-   image.src=announcement.url;
    image.alt="ASHU.CAMPUS announcement";
    content.appendChild(image);
+   showAnnouncementImage(0);
+   if(announcement.items.length>1){
+    slideTimer=setInterval(()=>showAnnouncementImage(activeImageIndex+1),4500);
+   }
   }else if(announcement.type==="text"&&announcement.message){
    const message=document.createElement("div");
    message.className="live-notification-text";
@@ -1608,11 +1629,25 @@ if ("serviceWorker" in navigator) {
   closeButton.focus();
  }
  function closeAnnouncement(){
+  stopAnnouncementSlides();
   overlay.classList.remove("is-open");
   overlay.setAttribute("aria-hidden","true");
   document.body.style.overflow="";
   if(previousFocus&&previousFocus.focus)previousFocus.focus();
  }
+ content.addEventListener("touchstart",event=>{
+  if(announcement?.type==="images"&&announcement.items.length>1)touchStartX=event.changedTouches[0].clientX;
+ },{passive:true});
+ content.addEventListener("touchend",event=>{
+  if(touchStartX===null||!announcement||announcement.type!=="images"||announcement.items.length<2)return;
+  const delta=event.changedTouches[0].clientX-touchStartX;
+  touchStartX=null;
+  if(Math.abs(delta)>45){
+   showAnnouncementImage(activeImageIndex+(delta<0?1:-1));
+   stopAnnouncementSlides();
+   slideTimer=setInterval(()=>showAnnouncementImage(activeImageIndex+1),4500);
+  }
+ },{passive:true});
  button.addEventListener("click",openAnnouncement);
  closeButton.addEventListener("click",closeAnnouncement);
  overlay.addEventListener("click",event=>{if(event.target===overlay)closeAnnouncement()});
