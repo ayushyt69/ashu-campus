@@ -92,16 +92,27 @@ async function loadVideos() {
   }
 }
 
+let audioEnabled = false;
+
 function playVideo(index) {
   if (!videos.length) return;
   activeIndex = index;
+  emptyMessage.hidden = true;
+  video.hidden = false;
+  muteButton.hidden = false;
   video.src = videos[activeIndex].download_url;
-  video.muted = true;
-  muteButton.textContent = "Unmute";
-  muteButton.setAttribute("aria-pressed", "true");
+  video.muted = !audioEnabled;
+  video.volume = 1;
+  muteButton.textContent = audioEnabled ? "Mute" : "Unmute";
+  muteButton.setAttribute("aria-pressed", String(audioEnabled));
   video.load();
   const attempt = video.play();
-  if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
+  if (attempt && typeof attempt.catch === "function") {
+    attempt.catch(() => {
+      // If the browser blocks playback with audio, keep the user's audio choice
+      // and let the next direct interaction start playback.
+    });
+  }
 }
 
 video.addEventListener("ended", () => {
@@ -109,9 +120,25 @@ video.addEventListener("ended", () => {
 });
 
 muteButton.addEventListener("click", () => {
-  video.muted = !video.muted;
-  muteButton.textContent = video.muted ? "Unmute" : "Mute";
-  muteButton.setAttribute("aria-pressed", String(video.muted));
+  audioEnabled = !audioEnabled;
+  video.muted = !audioEnabled;
+  video.volume = 1;
+  muteButton.textContent = audioEnabled ? "Mute" : "Unmute";
+  muteButton.setAttribute("aria-pressed", String(audioEnabled));
+  if (audioEnabled) {
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
+  }
+});
+
+// Never leave the empty-state message over a successfully loaded video.
+video.addEventListener("loadeddata", () => {
+  emptyMessage.hidden = true;
+  video.hidden = false;
+});
+video.addEventListener("canplay", () => {
+  emptyMessage.hidden = true;
+  video.hidden = false;
 });
 
 loadVideos();
