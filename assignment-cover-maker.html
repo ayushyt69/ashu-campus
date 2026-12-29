@@ -46,15 +46,15 @@ canvas{display:block;width:100%;height:auto;background:#fff;box-shadow:0 3px 12p
 <section class="form-panel">
 <h1>Assignment Cover Maker</h1>
 <p class="intro">Fill in your details and preview your A4 assignment front page live.</p>
-<div class="field"><label for="college">College / Institution Name</label><input id="college" value="DR. B. C. ROY ENGINEERING COLLEGE"></div>
+<div class="field"><label for="college">College / Institution Name</label><input id="college"></div>
 <div class="field"><label for="logo">College Logo (optional)</label><input id="logo" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Upload a PNG, JPG or WebP logo.</div></div>
-<div class="field"><label for="department">Department</label><input id="department" value="ELECTRONICS AND COMMUNICATION ENGINEERING"></div>
+<div class="field"><label for="department">Department</label><input id="department"></div>
 <div class="grid">
 <div class="field"><label for="session">Academic Session</label><input id="session" placeholder="2026–2027"></div>
 <div class="field"><label for="semester">Semester</label><input id="semester" placeholder="3rd Semester"></div>
 </div>
 <div class="section-label">ASSIGNMENT DETAILS</div>
-<div class="field"><label for="heading">Heading</label><input id="heading" value="ASSIGNMENT ON"></div>
+<div class="field"><label for="heading">Heading</label><input id="heading"></div>
 <div class="field"><label for="title">Assignment Title</label><input id="title" placeholder="Enter assignment title"></div>
 <div class="grid">
 <div class="field"><label for="subject">Subject Name</label><input id="subject" placeholder="Subject name"></div>
@@ -137,11 +137,11 @@ function render(){
  ctx.fillText("SUBMITTED BY",rightX,1240);
 
  wrappedText(fields.teacher.value,leftX,1290,columnWidth,34,24,"600","#394b66");
- wrappedText(fields.student.value||"—",rightX,1290,columnWidth,34,24,"600","#394b66");
+ wrappedText(fields.student.value,rightX,1290,columnWidth,34,24,"600","#394b66");
 
  ctx.font="22px Arial";ctx.fillStyle="#667085";ctx.textAlign="left";
- ctx.fillText("Semester: "+(fields.semester.value||"—"),rightX,1370);
- ctx.fillText("Roll Number: "+(fields.roll.value||"—"),rightX,1405);
+ ctx.fillText("Semester: "+fields.semester.value,rightX,1370);
+ ctx.fillText("Roll Number: "+fields.roll.value,rightX,1405);
  ctx.textAlign="center";text(fields.session.value,620,1500,23,"600","#59677b");
  const dateValue=fields.date.value?new Date(fields.date.value+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"}):"";
  text(dateValue?"Date of Submission: "+dateValue:"",620,1550,21,"600","#59677b");
@@ -157,7 +157,7 @@ document.getElementById("jpg").addEventListener("click",()=>{
 });
 document.getElementById("pdf").addEventListener("click",()=>window.print());
 document.getElementById("reset").addEventListener("click",()=>{
- ids.forEach(id=>{if(id==="college")fields[id].value="DR. B. C. ROY ENGINEERING COLLEGE";else if(id==="department")fields[id].value="ELECTRONICS AND COMMUNICATION ENGINEERING";else if(id==="heading")fields[id].value="ASSIGNMENT ON";else fields[id].value=""});
+ ids.forEach(id=>{fields[id].value=""});
  document.getElementById("logo").value="";logoImage=null;render();
 });
 render();
