@@ -50,22 +50,17 @@ header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:
 .campus-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
 .campus-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
 .campus-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
-.campus-menu{position:absolute;right:7%;top:62px;width:min(760px,86vw);padding:12px;background:#fff;border:1px solid #e9e9e9;border-radius:25px;box-shadow:0 18px 45px #17171718;z-index:50}
+.campus-menu{position:absolute;right:7%;top:62px;width:min(290px,86vw);padding:9px;background:#fff;border:1px solid #e9e9e9;border-radius:15px;box-shadow:0 18px 45px #17171718;z-index:50}
 .campus-menu[hidden]{display:none}
-.campus-menu a,.campus-menu button{--base:#f3f6fc;--light:rgba(65,120,210,.14);--text:#376cc1;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:112px;margin:8px 0;padding:0 30px;display:flex;align-items:center;justify-content:flex-start;border:1px solid transparent;border-radius:15px;background:var(--base);color:var(--text);text-decoration:none;text-align:left;font-family:inherit;font-size:inherit;font-weight:750;cursor:pointer}
-.campus-menu a:before,.campus-menu button:before{content:"";position:absolute;z-index:-1;inset:-100% -60%;background:linear-gradient(115deg,transparent 38%,var(--light) 45%,rgba(255,255,255,.85) 50%,var(--light) 55%,transparent 62%);transform:translateX(-75%);animation:campusMenuSweep 1.8s linear infinite}
-.campus-menu a:after,.campus-menu button:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.25) 45%,transparent 65%);background-size:220% 100%;animation:campusMenuSheen 2.5s linear infinite}
-.campus-menu a:hover,.campus-menu button:hover{background:var(--base);filter:none}
-.campus-menu .menu-title{position:relative;z-index:2;font-size:clamp(27px,4vw,35px);font-weight:750;letter-spacing:-1.2px}
-.campus-menu .free{--base:#fff0f2;--light:rgba(220,25,55,.22);--text:#c51b35}
-.campus-menu .free .menu-title{background:linear-gradient(90deg,#a20e20 0%,#d71936 25%,#a20e20 40%,#e2b94b 48%,#fff0a6 52%,#e2b94b 56%,#a20e20 65%,#d71936 80%,#a20e20 100%);background-size:300% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:campusMenuGold 2.2s linear infinite}
-.campus-menu .campus{--base:#eff5ff;--light:rgba(55,108,193,.18);--text:#376cc1}
-.campus-menu .privacy{--base:#f5efff;--light:rgba(128,83,184,.18);--text:#8053b8}
-.campus-menu .terms{--base:#fff3e9;--light:rgba(200,117,67,.18);--text:#c87543}
-@keyframes campusMenuSweep{0%{transform:translateX(-75%)}55%,100%{transform:translateX(75%)}}
-@keyframes campusMenuSheen{from{background-position:180% 0}to{background-position:-180% 0}}
-@keyframes campusMenuGold{from{background-position:100% 0}to{background-position:-200% 0}}
-@media(max-width:650px){header{height:65px;padding:0 5%}.campus-menu{right:5%;top:57px;padding:8px;border-radius:21px}.campus-menu a,.campus-menu button{min-height:96px;padding:0 19px;border-radius:13px}.campus-menu .menu-title{font-size:26px}}
+.campus-menu a,.campus-menu button{position:relative;width:100%;min-height:44px;margin:0;padding:15px 14px;display:flex;align-items:center;justify-content:flex-start;border:0;border-radius:0;background:#fff;color:#252525;text-decoration:none;text-align:left;font-family:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.campus-menu a+a,.campus-menu a+button,.campus-menu button+a,.campus-menu button+button{border-top:1px solid #e9e9e9}
+.campus-menu a:hover,.campus-menu button:hover{background:#fff}
+.campus-menu .menu-title{position:relative;z-index:2;font-size:12px;font-weight:750;letter-spacing:0}
+.campus-menu .free{background:#fff;color:#171717}
+.campus-menu .free .menu-title{background:linear-gradient(90deg,#171717 0%,#171717 30%,#91b92d 45%,#c8ef59 50%,#91b92d 55%,#171717 70%,#171717 100%);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:campusMenuText 2.2s linear infinite}
+.campus-menu .campus,.campus-menu .privacy,.campus-menu .terms{background:#fff;color:#252525}
+@keyframes campusMenuText{from{background-position:100% 0}to{background-position:-150% 0}}
+@media(max-width:650px){header{height:65px;padding:0 5%}.campus-menu{right:5%;top:57px;padding:9px;border-radius:15px}.campus-menu a,.campus-menu button{min-height:44px;padding:15px 14px}.campus-menu .menu-title{font-size:12px}}
 .header-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 .header-nav button{padding:10px 0;border:0;background:transparent;color:#666;font-size:11px;font-weight:800;letter-spacing:.3px}
 .header-nav button:hover{color:var(--ink)}
