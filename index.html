@@ -1061,7 +1061,10 @@ function renderOptions(){
   '<div class="handwritten-coming-soon"><button class="option" type="button" disabled aria-disabled="true"><span>Handwritten Assignments</span><span class="coming-soon-pill">COMING SOON</span></button></div>':'';
  area.innerHTML=optionMarkup+handwrittenMarkup;
 }
-const CERTIFICATE_PDF="assets/certificates/Ashu%20Campus%20Certificate%20Collection%20(CERT-001%20to%20CERT-010)_20261226_214035_0000.pdf";
+const CERTIFICATE_PDFS=[
+ "assets/certificates/Ashu%20Campus%20Certificate%20Collection%20(CERT-001%20to%20CERT-010)_20261226_214035_0000.pdf",
+ "assets/certificates/ASHU.CAMPUS%20Certificate%20Templates%20(CERT-011%20to%20CERT-030)_20261230_013658_0000.pdf"
+];
 function loadPdfJs(){
  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
  if(window.certificatePdfJsPromise)return window.certificatePdfJsPromise;
@@ -1079,18 +1082,23 @@ async function renderCertificateGallery(addHistory=true){
  const area=document.getElementById("serviceContent");
  area.innerHTML='<div class="certificate-subpage"><div class="certificate-subpage-top"><button class="back" onclick="goBack()">← BACK TO CERTIFICATES</button><span class="certificate-subpage-kicker">DESIGN COLLECTION</span></div><div class="certificate-gallery-heading"><h3>Choose your design</h3><p>Browse the collection and select a certificate template.</p></div><div class="certificate-gallery" id="certificateGallery"><div class="certificate-loading">Loading certificate previews…</div></div></div>';
  try{
-  const pdfjs=await loadPdfJs();const pdf=await pdfjs.getDocument(CERTIFICATE_PDF).promise;const gallery=document.getElementById("certificateGallery");if(!gallery)return;gallery.innerHTML="";
-  const count=Math.min(pdf.numPages,10);
-  for(let i=1;i<=count;i++){
-   const page=await pdf.getPage(i);const base=page.getViewport({scale:1});const scale=Math.min(1.35,280/base.width);const viewport=page.getViewport({scale});
-   const card=document.createElement("article");card.className="certificate-preview-card";const frame=document.createElement("div");frame.className="certificate-preview-frame";
-   const canvas=document.createElement("canvas");canvas.width=Math.ceil(viewport.width*2);canvas.height=Math.ceil(viewport.height*2);canvas.style.width="100%";canvas.style.height="auto";frame.appendChild(canvas);
-   const overlay=document.createElement("div");overlay.className="certificate-preview-overlay";overlay.innerHTML='<span>ASHU CAMPUS</span><small>PREVIEW</small>';frame.appendChild(overlay);
-   const label=document.createElement("div");label.className="certificate-preview-label";label.innerHTML='<strong>CERT-'+String(i).padStart(3,"0")+'</strong><span>Template '+String(i).padStart(2,"0")+'</span>';
-   const choose=document.createElement("button");choose.className="certificate-select-btn";choose.textContent="Use This Template →";choose.onclick=()=>selectCertificateTemplate(i);
-   card.append(frame,label,choose);gallery.appendChild(card);await page.render({canvasContext:canvas.getContext("2d"),viewport:page.getViewport({scale:scale*2})}).promise;
+  const pdfjs=await loadPdfJs();const gallery=document.getElementById("certificateGallery");if(!gallery)return;gallery.innerHTML="";
+  let templateNumber=0;
+  for(const source of CERTIFICATE_PDFS){
+   const pdf=await pdfjs.getDocument(source).promise;
+   for(let pageNumber=1;pageNumber<=pdf.numPages;pageNumber++){
+    templateNumber++;
+    const pdfPage=await pdf.getPage(pageNumber);const base=pdfPage.getViewport({scale:1});const scale=Math.min(1.35,280/base.width);const viewport=pdfPage.getViewport({scale});
+    const card=document.createElement("article");card.className="certificate-preview-card";const frame=document.createElement("div");frame.className="certificate-preview-frame";
+    const canvas=document.createElement("canvas");canvas.width=Math.ceil(viewport.width*2);canvas.height=Math.ceil(viewport.height*2);canvas.style.width="100%";canvas.style.height="auto";frame.appendChild(canvas);
+    const overlay=document.createElement("div");overlay.className="certificate-preview-overlay";overlay.innerHTML='<span>ASHU CAMPUS</span><small>PREVIEW</small>';frame.appendChild(overlay);
+    const label=document.createElement("div");label.className="certificate-preview-label";label.innerHTML='<strong>CERT-'+String(templateNumber).padStart(3,"0")+'</strong><span>Template '+String(templateNumber).padStart(3,"0")+'</span>';
+    const choose=document.createElement("button");choose.className="certificate-select-btn";choose.textContent="Use This Template →";choose.onclick=()=>selectCertificateTemplate(templateNumber);
+    card.append(frame,label,choose);gallery.appendChild(card);await pdfPage.render({canvasContext:canvas.getContext("2d"),viewport:pdfPage.getViewport({scale:scale*2})}).promise;
+   }
   }
-  if(count===0)gallery.innerHTML='<div class="certificate-loading">No certificate pages were found in the PDF.</div>';
+  if(templateNumber===0)gallery.innerHTML='<div class="certificate-loading">No certificate pages were found in the PDFs.</div>';
+  if(templateNumber!==30)console.warn("ASHU.CAMPUS expected 30 certificate templates but found "+templateNumber+".");
  }catch(error){const gallery=document.getElementById("certificateGallery");if(gallery)gallery.innerHTML='<div class="certificate-loading certificate-error">Could not load PDF previews. Go back and use manual submission instead.</div>';console.error(error);}
 }
 function startManualCertificate(){answers={templateId:"Manual selection"};selectedOption="Enter Details Manually";pushView("form");renderForm();window.scrollTo({top:0,behavior:"smooth"});}
