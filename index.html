@@ -948,7 +948,7 @@ function showView(view){
  currentView=view;
  const isInfoPage=["about","privacy","terms"].includes(view);
  const pageBack=document.getElementById("pageBack");
- if(pageBack)pageBack.hidden=(view==="form"||view==="summary"||view==="gallery");
+ if(pageBack)pageBack.hidden=(view==="form"||view==="summary"||view==="gallery"||view==="cv-gallery");
  const home=document.getElementById("home");
  const page=document.getElementById("servicePage");
  page.classList.toggle("info-mode",isInfoPage);
@@ -960,6 +960,7 @@ function showView(view){
   else if(view==="form")renderForm();
   else if(view==="summary")document.getElementById("serviceContent").innerHTML=summaryMarkup;
   else if(view==="gallery"&&currentService==="certificate")renderCertificateGallery(false);
+  else if(view==="cv-gallery"&&currentService==="cv")renderCvTemplateGallery(false);
   else if(view==="gallery")showView("options");
   else if(isInfoPage)renderInfoPage(view);
  }
@@ -1171,6 +1172,31 @@ async function renderCertificateGallery(addHistory=true){
 }
 function startManualCertificate(){answers={templateId:"Manual selection"};selectedOption="Enter Details Manually";pushView("form");renderForm();window.scrollTo({top:0,behavior:"smooth"});}
 function selectCertificateTemplate(number){answers={templateId:"CERT-"+String(number).padStart(3,"0")};selectedOption="Gallery Template "+answers.templateId;pushView("form");renderForm();window.scrollTo({top:0,behavior:"smooth"});}
+const CV_TEMPLATE_PDF="assets/cv-templates/Resume%20Template%20Gallery%20(20%20layouts)_20261230_045825_0000.pdf";
+async function renderCvTemplateGallery(addHistory=true){
+ if(currentService!=="cv")return;
+ if(addHistory)pushView("cv-gallery");
+ const page=document.getElementById("servicePage");page.classList.add("certificate-mode");
+ const area=document.getElementById("serviceContent");
+ area.innerHTML='<div class="certificate-subpage"><div class="certificate-subpage-top"><button class="back" onclick="goBack()">← BACK TO DETAILS</button><span class="certificate-subpage-kicker">CV / RESUME DESIGN COLLECTION</span></div><div class="certificate-gallery-heading"><h3>Choose your CV template</h3><p>Browse all 20 layouts and select the design you would like us to use.</p></div><div class="certificate-gallery" id="cvTemplateGallery"><div class="certificate-loading">Loading CV template previews…</div></div></div>';
+ try{
+  const pdfjs=await loadPdfJs();const gallery=document.getElementById("cvTemplateGallery");if(!gallery)return;gallery.innerHTML="";
+  const pdf=await pdfjs.getDocument(CV_TEMPLATE_PDF).promise;let templateNumber=0;
+  for(let pageNumber=1;pageNumber<=pdf.numPages;pageNumber++){
+   templateNumber++;const pdfPage=await pdf.getPage(pageNumber);const base=pdfPage.getViewport({scale:1});const scale=Math.min(1.35,280/base.width);const viewport=pdfPage.getViewport({scale});
+   const card=document.createElement("article");card.className="certificate-preview-card";const frame=document.createElement("div");frame.className="certificate-preview-frame";
+   const canvas=document.createElement("canvas");canvas.width=Math.ceil(viewport.width*2);canvas.height=Math.ceil(viewport.height*2);canvas.style.width="100%";canvas.style.height="auto";frame.appendChild(canvas);
+   const overlay=document.createElement("div");overlay.className="certificate-preview-overlay";overlay.innerHTML='<span>ASHU CAMPUS</span><small>PREVIEW</small>';frame.appendChild(overlay);
+   const id="CV-"+String(templateNumber).padStart(3,"0");const label=document.createElement("div");label.className="certificate-preview-label";label.innerHTML='<strong>'+id+'</strong><span>Template '+String(templateNumber).padStart(2,"0")+'</span>';
+   const choose=document.createElement("button");choose.className="certificate-select-btn";choose.textContent="Use This Template →";choose.onclick=()=>selectCvTemplate(templateNumber);
+   card.append(frame,label,choose);gallery.appendChild(card);await pdfPage.render({canvasContext:canvas.getContext("2d"),viewport:pdfPage.getViewport({scale:scale*2})}).promise;
+  }
+  if(templateNumber===0)gallery.innerHTML='<div class="certificate-loading">No CV template pages were found in the PDF.</div>';
+  if(templateNumber!==20)console.warn("ASHU.CAMPUS expected 20 CV templates but found "+templateNumber+".");
+ }catch(error){const gallery=document.getElementById("cvTemplateGallery");if(gallery)gallery.innerHTML='<div class="certificate-loading certificate-error">Could not load CV template previews. Please go back and try again.</div>';console.error(error);}
+}
+function selectCvTemplate(number){answers.cvTemplateId="CV-"+String(number).padStart(3,"0");showSummary();}
+function editCvDetails(){if(history.state&&history.state.view==="summary"){history.go(-2);}else goBack();}
 function renderCvMethod(){
  const area=document.getElementById("serviceContent");
  area.innerHTML='<div class="cv-method-panel"><div class="cv-method-heading"><span class="detail-kicker">CV / RESUME</span><h3>How would you like to share your details?</h3><p>Choose the way that is easiest for you. Both options lead to the same CV creation process.</p></div><div class="cv-method-options"><button class="cv-method-option" type="button" onclick="startCvForm(\'manual\')"><strong>Fill in the details manually</strong><span>Answer a few questions about your education, skills, projects and experience.</span><b>Continue →</b></button><button class="cv-method-option" type="button" onclick="startCvForm(\'prepared\')"><strong>I already have my details prepared</strong><span>Paste a prompt written with AI or your ready-made CV content. We will use it to prepare your CV.</span><b>Continue →</b></button></div></div>';
@@ -1296,8 +1322,7 @@ function renderForm(){
  if(cert){
   html+=`<div class="field" id="logoField" style="display:${answers.collegeName?"block":"none"}"><label>College Logo (Optional)</label><input type="file" id="referenceFiles" accept=".png,.jpg,.jpeg,image/png,image/jpeg" onchange="updateFiles(this)"><div class="hint" id="fileNames">Upload your college logo if you want it included.</div></div>`;
  }else if(currentService==="cv"){
-  html+=`<div class="field"><label>Preferred Resume Style</label><select id="resumeStyle" onchange="save('resumeStyle',this.value)"><option value="">Select a style (optional)</option><option>Clean & Minimal</option><option>Modern Professional</option><option>ATS-Friendly / Simple</option><option>Academic</option><option>Not sure — recommend one</option></select></div>
-  <div class="field"><label>Upload Existing Resume or Supporting Document (Optional)</label><input type="file" id="referenceFiles" accept=".pdf,.doc,.docx" onchange="updateFiles(this)"><div class="hint" id="fileNames">Attach an existing resume or a document with your education, projects, certificates or other details.</div></div>
+  html+=`<div class="field"><label>Upload Your Photo or Supporting Documents (Optional)</label><input type="file" id="referenceFiles" multiple accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp,.pdf,.doc,.docx" onchange="updateFiles(this)"><div class="hint" id="fileNames">Upload a professional photo if you would like it showcased in your CV. You can also attach an existing resume or supporting documents.</div></div>
   <div class="hint">${cvInputMode==="prepared"?"Please include accurate details in your pasted content. We will review it and ask about any important information that is missing.":"Share accurate information only. If you do not have work experience yet, your academic projects, internships, technical skills and relevant activities can be highlighted instead."}</div>`;
  }else{
   html+=`<div class="field"><label>Additional Details (Optional)</label><div class="hint">${hints[currentService]||hints.custom}</div><textarea id="extraNotes" placeholder="Enter names, roll numbers, college details, instructions or other information..." oninput="save('extraNotes',this.value)">${esc(answers.extraNotes||"")}</textarea></div>
@@ -1334,7 +1359,7 @@ let currentCalculatedTotal=0,currentReceiptCanvas=null;
 function makeReceiptCanvas(){
  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=1000,p=68;
  const labels={
-  templateId:"Selected Certificate Template",preparedCvContent:"Prepared CV Content / Prompt",cvInputMethod:"CV Details Submission Method",studentName:"Recipient / Student Name",
+  templateId:"Selected Certificate Template",cvTemplateId:"Selected CV Template",preparedCvContent:"Prepared CV Content / Prompt",cvInputMethod:"CV Details Submission Method",studentName:"Recipient / Student Name",
   certificateTitle:"Certificate Title",achievement:"Achievement / Description",
   date:"Certificate Date",organisation:"Organisation",department:"Department / Branch",
   rollNumber:"Roll Number",collegeName:"College Name",certificateType:"Certificate Type",
@@ -1405,13 +1430,14 @@ async function showSummary(){
  for(const el of inputs){if(el.id)answers[el.id]=el.value;if(!el.checkValidity()){el.reportValidity();el.focus();return}if(el.required&&!el.value.trim()){el.focus();return}}
  if(currentService==="ppt"&&(!Number.isInteger(Number(answers.slides))||Number(answers.slides)<1)){alert("Please enter a valid number of slides.");return}
  if(currentService==="assignment"&&(!Number.isInteger(Number(answers.pages))||Number(answers.pages)<1)){alert("Please enter a valid number of pages.");return}
+ if(currentService==="cv"&&!answers.cvTemplateId){renderCvTemplateGallery();return;}
  let total=currentService==="custom"?null:currentService==="certificate"?49:currentService==="cv"?129:services[currentService]?.price||0;
  if(currentService==="ppt"){let n=Number(answers.slides);total=n<=10?99:99+(n-10)*10}
  if(["word","assignment","report"].includes(currentService)){let bands={"Up to 20 pages":0,"21–40 pages":20,"41–60 pages":40,"61–80 pages":60,"81–100 pages":80,"101–150 pages":110,"151–200 pages":140,"201–300 pages":180,"More than 300 pages":210};total=currentService==="assignment"?99+Math.max(0,Number(answers.pages)-20)*5:(currentService==="report"||currentService==="word"?99:49)+(bands[answers.pages||"Up to 20 pages"]||0)}
  currentCalculatedTotal=total;await authoritySignatureReady;currentReceiptCanvas=makeReceiptCanvas();let preview=currentReceiptCanvas.toDataURL("image/png");
  
  pushView("summary");
- summaryMarkup='<div class="panel receipt-review-panel"><h3>Review Your Order</h3><div class="receipt-preview-frame"><img class="receipt-preview-image" src="'+preview+'" alt="Order Receipt preview"></div><div class="receipt-total-line"><span>Total Price</span><strong>'+(currentService==="custom"?"To be discussed":"₹"+total)+'</strong></div><details class="review-policy"><summary>Review Policy</summary><div class="review-policy-content"><p>Please check the delivered work carefully, including content, spelling, formatting and your institution requirements, before submitting it.</p><p>Ashu Campus is not responsible for institutional evaluation, rejection, marks or requirements changed after the agreed work is accepted.</p><p>Corrections for mistakes or deviations from the agreed requirements should still be reported.</p></div></details><label class="policy-ack"><input type="checkbox" id="policyAck" onchange="document.getElementById(\'confirmOrderBtn\').disabled=!this.checked"><span>I have read and understood the policy.</span></label><div class="actions"><button class="primary-btn" id="confirmOrderBtn" disabled onclick="confirmOrderReceipt()">Confirm &amp; Continue →</button><button class="outline-btn" onclick="goBack()">Edit Details</button></div></div>';
+ summaryMarkup='<div class="panel receipt-review-panel"><h3>Review Your Order</h3><div class="receipt-preview-frame"><img class="receipt-preview-image" src="'+preview+'" alt="Order Receipt preview"></div><div class="receipt-total-line"><span>Total Price</span><strong>'+(currentService==="custom"?"To be discussed":"₹"+total)+'</strong></div><details class="review-policy"><summary>Review Policy</summary><div class="review-policy-content"><p>Please check the delivered work carefully, including content, spelling, formatting and your institution requirements, before submitting it.</p><p>Ashu Campus is not responsible for institutional evaluation, rejection, marks or requirements changed after the agreed work is accepted.</p><p>Corrections for mistakes or deviations from the agreed requirements should still be reported.</p></div></details><label class="policy-ack"><input type="checkbox" id="policyAck" onchange="document.getElementById(\'confirmOrderBtn\').disabled=!this.checked"><span>I have read and understood the policy.</span></label><div class="actions"><button class="primary-btn" id="confirmOrderBtn" disabled onclick="confirmOrderReceipt()">Confirm &amp; Continue →</button><button class="outline-btn" onclick="currentService===\'cv\'?editCvDetails():goBack()">Edit Details</button></div></div>';
  document.getElementById("serviceContent").innerHTML=summaryMarkup;
 }
 function confirmOrderReceipt(){
