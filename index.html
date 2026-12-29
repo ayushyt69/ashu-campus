@@ -800,7 +800,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 <script>
 const services={
  ppt:{title:"PPT Creation",subtitle:"Choose the presentation category that best fits your requirement.",price:99,options:["Academic Presentation","Seminar / Webinar Presentation","Other Presentation"]},
- word:{title:"Word Documents",subtitle:"Choose the document service you need.",price:49,options:["Document Formatting","Typing & Preparation","Lab Report","Other Document"]},
+ word:{title:"Word Documents",subtitle:"Choose the document service you need.",price:99,options:["Document Formatting","Typing & Preparation","Lab Report","Other Document"]},
  assignment:{title:"Assignments",subtitle:"Choose the type of assignment you need.",price:99,options:["Create Assignment","Other Assignments"]},
  report:{title:"Project Reports",subtitle:"Choose the project documentation you need.",price:99,options:["Project Report","Synopsis","Mini Project Report","Other Project Work"]},
  design:{title:"Graphic Design",subtitle:"Choose the design you need.",price:99,options:["Event Poster","Banner","Invitation","Social Media Design","Other Design"]},
@@ -1272,7 +1272,7 @@ async function showSummary(){
  if(currentService==="assignment"&&(!Number.isInteger(Number(answers.pages))||Number(answers.pages)<1)){alert("Please enter a valid number of pages.");return}
  let total=currentService==="custom"?null:currentService==="certificate"?49:currentService==="cv"?129:services[currentService]?.price||0;
  if(currentService==="ppt"){let n=Number(answers.slides);total=n<=10?99:99+(n-10)*10}
- if(["word","assignment","report"].includes(currentService)){let bands={"Up to 20 pages":0,"21–40 pages":20,"41–60 pages":40,"61–80 pages":60,"81–100 pages":80,"101–150 pages":110,"151–200 pages":140,"201–300 pages":180,"More than 300 pages":210};total=currentService==="assignment"?99+Math.max(0,Number(answers.pages)-20)*5:(currentService==="report"?99:49)+(bands[answers.pages||"Up to 20 pages"]||0)}
+ if(["word","assignment","report"].includes(currentService)){let bands={"Up to 20 pages":0,"21–40 pages":20,"41–60 pages":40,"61–80 pages":60,"81–100 pages":80,"101–150 pages":110,"151–200 pages":140,"201–300 pages":180,"More than 300 pages":210};total=currentService==="assignment"?99+Math.max(0,Number(answers.pages)-20)*5:(currentService==="report"||currentService==="word"?99:49)+(bands[answers.pages||"Up to 20 pages"]||0)}
  currentCalculatedTotal=total;await authoritySignatureReady;currentReceiptCanvas=makeReceiptCanvas();let preview=currentReceiptCanvas.toDataURL("image/png");
  
  pushView("summary");
