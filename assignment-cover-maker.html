@@ -130,15 +130,18 @@ function render(){
  text(fields.title.value,620,875,38,"700","#273b59",900);
  text(fields.subject.value?("SUBJECT: "+fields.subject.value):"",620,990,27,"600","#394b66");
  text(fields.code.value?("SUBJECT CODE: "+fields.code.value):"",620,1040,24,"600","#59677b");
- // Submission information blocks
+ // Submission information blocks — separated columns with independent text wrapping
+ const leftX=210,rightX=720,columnWidth=310;
  ctx.textAlign="left";ctx.fillStyle="#172b4d";ctx.font="800 26px Arial";
- ctx.fillText("SUBMITTED TO",250,1240);ctx.fillText("SUBMITTED BY",680,1240);
- wrappedText(fields.teacher.value,250,1290,350,32,25,"600","#394b66");
- ctx.fillStyle="#394b66";ctx.font="600 25px Arial";
- ctx.fillText(fields.student.value||"—",680,1290);
- ctx.font="22px Arial";ctx.fillStyle="#667085";
- ctx.fillText("Semester: "+(fields.semester.value||"—"),680,1325);
- ctx.fillText("Roll Number: "+(fields.roll.value||"—"),680,1360);
+ ctx.fillText("SUBMITTED TO",leftX,1240);
+ ctx.fillText("SUBMITTED BY",rightX,1240);
+
+ wrappedText(fields.teacher.value,leftX,1290,columnWidth,34,24,"600","#394b66");
+ wrappedText(fields.student.value||"—",rightX,1290,columnWidth,34,24,"600","#394b66");
+
+ ctx.font="22px Arial";ctx.fillStyle="#667085";ctx.textAlign="left";
+ ctx.fillText("Semester: "+(fields.semester.value||"—"),rightX,1370);
+ ctx.fillText("Roll Number: "+(fields.roll.value||"—"),rightX,1405);
  ctx.textAlign="center";text(fields.session.value,620,1500,23,"600","#59677b");
  const dateValue=fields.date.value?new Date(fields.date.value+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"}):"";
  text(dateValue?"Date of Submission: "+dateValue:"",620,1550,21,"600","#59677b");
