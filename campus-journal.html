@@ -153,58 +153,76 @@ body {
   margin-top: 7px;
 }
 
-/* FEATURED */
+/* FEATURED WORDS */
 .featured {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 25px;
-  padding: 27px 30px;
-  border-radius: 20px;
-  background: #e9edff;
-  border: 1px solid #dce3ff;
+  padding: 38px 5px;
+  border-top: 1px solid #e4e7ee;
+  border-bottom: 1px solid #e4e7ee;
   margin-bottom: 55px;
   text-decoration: none;
   color: var(--ink);
-  transition: .25s ease;
+  transition: padding .3s ease;
 }
 
 .featured:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 35px rgba(49,76,160,.12);
+  padding-left: 14px;
+  padding-right: 14px;
 }
 
 .featured-tag {
   color: var(--blue);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
 }
 
 .featured h3 {
   font-family: 'Playfair Display', serif;
-  font-size: 26px;
-  margin-bottom: 8px;
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 15px;
 }
 
 .featured p {
-  color: #626e89;
-  font-size: 13px;
-  line-height: 1.7;
+  color: #65718a;
+  font-size: clamp(14px, 2vw, 19px);
+  line-height: 1.8;
+  max-width: 650px;
 }
 
-.featured-icon {
+.featured-action {
   flex-shrink: 0;
-  width: 75px;
-  height: 75px;
-  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.action-arrow {
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  background: white;
-  color: var(--blue);
-  font-size: 35px;
+  border: 1px solid #d7def8;
+  border-radius: 50%;
+  font-size: 24px;
+  transition: .3s ease;
+}
+
+.featured:hover .action-arrow {
+  background: var(--blue);
+  color: white;
+  transform: translate(3px, -3px);
 }
 
 /* CARDS */
@@ -327,18 +345,34 @@ footer strong {
   }
 
   .featured {
-    padding: 23px 20px;
+    padding: 30px 3px;
+    gap: 12px;
+  }
+
+  .featured-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
   }
 
   .featured h3 {
-    font-size: 22px;
+    font-size: 34px;
   }
 
-  .featured-icon {
-    width: 55px;
-    height: 55px;
-    font-size: 27px;
-    border-radius: 17px;
+  .featured p {
+    font-size: 14px;
+  }
+
+  .featured-action {
+    flex-direction: column-reverse;
+    gap: 7px;
+    font-size: 9px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .action-arrow {
+    width: 38px;
+    height: 38px;
   }
 
   .cards {
@@ -397,7 +431,11 @@ footer strong {
         <h3>A thought worth sharing.</h3>
         <p>Personal thoughts, meaningful quotes and little reminders.</p>
       </div>
-      <div class="featured-icon">✍</div>
+
+      <div class="featured-action">
+        <span>EXPLORE WORDS</span>
+        <span class="action-arrow">↗</span>
+      </div>
     </a>
 
     <div class="cards">
