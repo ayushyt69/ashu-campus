@@ -3,18 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>Words & Thoughts | ASHU.CAMPUS</title>
+<title>Words by Ashu</title>
+
 <style>
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0}
-body{display:grid;place-items:center;background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif}
-.coming-soon{font-size:clamp(30px,7vw,58px);font-weight:750;letter-spacing:-2px;animation:softPulse 2s ease-in-out infinite}
-@keyframes softPulse{0%,100%{opacity:.45;transform:translateY(3px)}50%{opacity:1;transform:translateY(-3px)}}
-@media(prefers-reduced-motion:reduce){.coming-soon{animation:none}}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #faf9f6;
+  color: #202b3c;
+  font-family: "Georgia", serif;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.brand {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #65758b;
+  margin-bottom: 75px;
+}
+
+.quote-area {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quote {
+  font-size: clamp(25px, 5vw, 38px);
+  line-height: 1.45;
+  font-weight: 400;
+  opacity: 1;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.quote.fade {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.signature {
+  margin-top: 35px;
+  font-family: Arial, sans-serif;
+  color: #788393;
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+}
+
+.signature strong {
+  display: block;
+  color: #26364c;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
 </style>
 </head>
+
 <body>
-<div class="coming-soon">Coming Soon</div>
+
+<div class="container">
+
+  <div class="brand">WORDS BY ASHU</div>
+
+  <div class="quote-area">
+    <div class="quote" id="quote">
+      You are allowed to grow at your own pace.
+    </div>
+  </div>
+
+  <div class="signature">
+    Written with care, for every student figuring things out.
+    <strong>— Ashu</strong>
+  </div>
+
+</div>
+
+<script>
+const quotes = [
+  "You are allowed to grow at your own pace.",
+  "One bad day doesn't define your journey.",
+  "Your marks are not your worth.",
+  "Small steps are still progress.",
+  "Rest is part of the journey, too.",
+  "You don't have to have everything figured out.",
+  "It's okay to begin again.",
+  "Your journey doesn't need to look like anyone else's.",
+  "Be patient with the person you are becoming.",
+  "Asking for help is a sign of courage.",
+  "You deserve the kindness you give others.",
+  "Progress matters, even when nobody notices."
+];
+
+let index = 0;
+const quote = document.getElementById("quote");
+
+setInterval(() => {
+  quote.classList.add("fade");
+
+  setTimeout(() => {
+    index = (index + 1) % quotes.length;
+    quote.textContent = quotes[index];
+    quote.classList.remove("fade");
+  }, 500);
+
+}, 4500);
+</script>
+
 </body>
 </html>
