@@ -44,6 +44,56 @@ body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
 .brand{font-size:21px;font-weight:950;letter-spacing:-1.5px}.brand span{color:#a7d42e}
+.live-notification-btn{
+ width:39px;height:39px;flex:0 0 39px;position:relative;
+ display:grid;place-items:center;padding:0;
+ border:1px solid #e1ebd2;border-radius:12px;
+ background:#f4f8ed;color:#36542a;
+ transition:transform .2s,background .2s;
+ animation:liveNotifyFloat 2.8s ease-in-out infinite;
+}
+.live-notification-btn:hover{background:#eaf3df;transform:translateY(-2px)}
+.live-notification-btn svg{width:19px;height:19px;display:block}
+.live-notification-dot{
+ position:absolute;right:7px;top:6px;width:7px;height:7px;
+ border:1.5px solid #f4f8ed;border-radius:50%;background:#a5d83c;
+ box-shadow:0 0 0 3px #a5d83c22;
+}
+@keyframes liveNotifyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.live-notification-overlay{
+ position:fixed;inset:0;z-index:1200;padding:20px;
+ display:none;align-items:center;justify-content:center;
+ background:rgba(10,18,9,.42);
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.live-notification-overlay.is-open{display:flex}
+.live-notification-content{
+ position:relative;max-width:100%;max-height:100%;
+ display:flex;align-items:center;justify-content:center;
+ animation:liveNotifyEnter .45s ease both;
+}
+.live-notification-image{
+ display:block;width:auto;height:auto;max-width:min(90vw,1000px);
+ max-height:86vh;object-fit:contain;border-radius:4px;
+ box-shadow:0 18px 65px #0005;
+}
+.live-notification-text{
+ max-width:min(90vw,620px);padding:22px 30px;
+ border:1px solid #ffffff30;border-radius:16px;
+ background:rgba(20,32,17,.52);color:#fff;text-align:center;
+ font-size:clamp(16px,3.5vw,20px);font-weight:650;
+ line-height:1.5;white-space:pre-wrap;
+ box-shadow:0 12px 45px #0003;
+}
+.live-notification-close{
+ position:fixed;top:18px;right:18px;z-index:2;
+ width:38px;height:38px;border:1px solid #ffffff45;
+ border-radius:50%;background:#18231699;color:#fff;
+ font-size:24px;line-height:1;display:grid;place-items:center;
+}
+@keyframes liveNotifyEnter{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.live-notification-btn{animation:none}.live-notification-content{animation:none}}
+
 .campus-menu-toggle{width:42px;height:42px;border:1px solid #e8e8e8;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;transition:.2s}
 .campus-menu-toggle:hover{border-color:#c8ef59;box-shadow:0 5px 14px #0000000d}
 .campus-menu-toggle span{display:block;width:17px;height:2px;border-radius:2px;background:#171717;transition:transform .2s,opacity .2s}
@@ -697,6 +747,9 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 
 <header>
  <div class="brand" onclick="goHome()" style="cursor:pointer">Ashu <span>Campus.</span></div>
+ <button class="live-notification-btn" id="liveNotificationButton" type="button" aria-label="Open latest announcement" aria-haspopup="dialog" aria-controls="liveNotificationOverlay">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="live-notification-dot"></span>
+ </button>
  <button class="campus-menu-toggle" id="campusMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="campusMenu" onclick="toggleCampusMenu()">
   <span></span><span></span><span></span>
  </button>
@@ -707,6 +760,11 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
   <button type="button" class="terms" onclick="openCampusMenuPage('terms')"><span class="menu-title">Terms &amp; Conditions</span></button>
  </nav>
  </header>
+
+<div class="live-notification-overlay" id="liveNotificationOverlay" aria-hidden="true">
+ <button class="live-notification-close" id="liveNotificationClose" type="button" aria-label="Close announcement">&times;</button>
+ <div class="live-notification-content" id="liveNotificationContent" role="dialog" aria-modal="true" aria-label="Latest announcement"></div>
+</div>
 
 <main id="home">
 <div class="availability-notice" id="availabilityNotice"><span class="availability-dot"></span><div><strong>Order Booking Temporarily Paused</strong><p>You're welcome to explore our services. New orders are currently unavailable.</p></div></div>
@@ -1444,6 +1502,73 @@ if ("serviceWorker" in navigator) {
    window.open(destination,"_blank","noopener");
   }
  });
+})();
+</script>
+
+
+<script>
+(function(){
+ const folderApi="https://api.github.com/repos/ayushyt69/ashu-campus/contents/live%20notification?ref=main";
+ const button=document.getElementById("liveNotificationButton");
+ const overlay=document.getElementById("liveNotificationOverlay");
+ const content=document.getElementById("liveNotificationContent");
+ const closeButton=document.getElementById("liveNotificationClose");
+ if(!button||!overlay||!content||!closeButton)return;
+ let announcement=null;
+ let previousFocus=null;
+
+ async function loadAnnouncement(){
+  try{
+   const response=await fetch(folderApi+"&_="+Date.now(),{cache:"no-store",headers:{Accept:"application/vnd.github+json"}});
+   if(!response.ok)throw new Error("Announcement folder unavailable");
+   const files=await response.json();
+   const images=files.filter(file=>file.type==="file"&&/\.(png|jpe?g|webp|gif|avif)$/i.test(file.name));
+   const preferred=images.find(file=>/^announcement\./i.test(file.name));
+   const image=preferred||images[0];
+   if(image){
+    announcement={type:"image",url:image.download_url};
+    return;
+   }
+   const textFile=files.find(file=>file.type==="file"&&file.name.toLowerCase()==="announcement.txt");
+   if(textFile){
+    const textResponse=await fetch(textFile.download_url+"?v="+Date.now(),{cache:"no-store"});
+    const message=(await textResponse.text()).trim();
+    if(message)announcement={type:"text",message};
+   }
+  }catch(error){console.warn("ASHU.CAMPUS announcement could not be loaded:",error)}
+ }
+ function openAnnouncement(){
+  if(!announcement)return;
+  content.replaceChildren();
+  if(announcement.type==="image"){
+   const image=document.createElement("img");
+   image.className="live-notification-image";
+   image.src=announcement.url;
+   image.alt="ASHU.CAMPUS announcement";
+   content.appendChild(image);
+  }else{
+   const message=document.createElement("div");
+   message.className="live-notification-text";
+   message.textContent=announcement.message;
+   content.appendChild(message);
+  }
+  previousFocus=document.activeElement;
+  overlay.classList.add("is-open");
+  overlay.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  closeButton.focus();
+ }
+ function closeAnnouncement(){
+  overlay.classList.remove("is-open");
+  overlay.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+  if(previousFocus&&previousFocus.focus)previousFocus.focus();
+ }
+ button.addEventListener("click",openAnnouncement);
+ closeButton.addEventListener("click",closeAnnouncement);
+ overlay.addEventListener("click",event=>{if(event.target===overlay)closeAnnouncement()});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&overlay.classList.contains("is-open"))closeAnnouncement()});
+ loadAnnouncement();
 })();
 </script>
 
