@@ -16,6 +16,11 @@
   box-sizing: border-box;
 }
 
+a:focus {
+  outline: none;
+  box-shadow: none;
+}
+
 :root {
   --ink: #17213b;
   --muted: #737d92;
@@ -82,9 +87,7 @@ body {
   border-radius: 50%;
   right: -75px;
   top: -155px;
-  box-shadow:
-    0 0 0 35px rgba(255,255,255,.035),
-    0 0 0 75px rgba(255,255,255,.025);
+  box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 75px rgba(255,255,255,.025);
 }
 
 .hero::after {
@@ -260,17 +263,9 @@ body {
   margin-bottom: 22px;
 }
 
-.gallery .card-icon {
-  background: #fff0e6;
-}
-
-.video .card-icon {
-  background: #e9edff;
-}
-
-.about .card-icon {
-  background: #e5f7ef;
-}
+.gallery .card-icon { background: #fff0e6; }
+.video .card-icon { background: #e9edff; }
+.about .card-icon { background: #e5f7ef; }
 
 .card h3 {
   font-size: 17px;
@@ -310,58 +305,34 @@ footer {
   font-size: 11px;
 }
 
-footer strong {
-  color: var(--ink);
-}
+footer strong { color: var(--ink); }
 
 /* MOBILE */
 @media (max-width: 700px) {
-  .page {
-    padding: 22px 17px 35px;
-  }
-
-  .topbar {
-    margin-bottom: 35px;
-  }
-
+  .page { padding: 22px 17px 35px; }
+  .topbar { margin-bottom: 35px; }
   .hero {
     padding: 42px 27px;
     border-radius: 23px;
     margin-bottom: 42px;
   }
-
   .hero::after {
     right: 15px;
     bottom: 5px;
     font-size: 85px;
   }
-
-  .hero p {
-    font-size: 13px;
-  }
-
-  .section-heading h2 {
-    font-size: 26px;
-  }
-
+  .hero p { font-size: 13px; }
+  .section-heading h2 { font-size: 26px; }
   .featured {
     padding: 30px 3px;
     gap: 12px;
   }
-
   .featured-tag {
     font-size: 10px;
     letter-spacing: 2px;
   }
-
-  .featured h3 {
-    font-size: 34px;
-  }
-
-  .featured p {
-    font-size: 14px;
-  }
-
+  .featured h3 { font-size: 34px; }
+  .featured p { font-size: 14px; }
   .featured-action {
     flex-direction: column-reverse;
     gap: 7px;
@@ -369,30 +340,20 @@ footer strong {
     text-align: center;
     letter-spacing: 1px;
   }
-
   .action-arrow {
     width: 38px;
     height: 38px;
   }
-
   .cards {
     grid-template-columns: 1fr;
     gap: 13px;
   }
-
-  .card {
-    min-height: 175px;
-  }
-
-  footer {
-    margin-top: 45px;
-  }
+  .card { min-height: 175px; }
+  footer { margin-top: 45px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition: none !important;
-  }
+  *, *::before, *::after { transition: none !important; }
 }
 </style>
 </head>
@@ -431,7 +392,6 @@ footer strong {
         <h3>A thought worth sharing.</h3>
         <p>Personal thoughts, meaningful quotes and little reminders.</p>
       </div>
-
       <div class="featured-action">
         <span>EXPLORE WORDS</span>
         <span class="action-arrow">↗</span>
@@ -439,7 +399,6 @@ footer strong {
     </a>
 
     <div class="cards">
-
       <a class="card gallery" href="gallery.html">
         <div class="card-icon">▧</div>
         <h3>The Gallery</h3>
@@ -460,7 +419,6 @@ footer strong {
         <p>Learn more about the platform and what it stands for.</p>
         <span class="arrow">↗</span>
       </a>
-
     </div>
   </section>
 
