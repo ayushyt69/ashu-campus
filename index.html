@@ -44,6 +44,18 @@ body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
 .brand{font-size:21px;font-weight:950;letter-spacing:-1.5px}.brand span{color:#a7d42e}
+.campus-menu-toggle{width:42px;height:42px;border:1px solid #e8e8e8;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;transition:.2s}
+.campus-menu-toggle:hover{border-color:#c8ef59;box-shadow:0 5px 14px #0000000d}
+.campus-menu-toggle span{display:block;width:17px;height:2px;border-radius:2px;background:#171717;transition:transform .2s,opacity .2s}
+.campus-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.campus-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.campus-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.campus-menu{position:absolute;right:7%;top:62px;width:min(290px,86vw);padding:9px;background:#fff;border:1px solid #e9e9e9;border-radius:15px;box-shadow:0 18px 45px #17171718;z-index:50}
+.campus-menu[hidden]{display:none}
+.campus-menu button,.campus-menu a{width:100%;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 14px;border:0;border-radius:9px;background:transparent;color:#252525;text-decoration:none;text-align:left;font-size:12px;font-weight:750;cursor:pointer}
+.campus-menu button:hover,.campus-menu a:hover{background:#f7f8f3}
+.campus-menu span{color:#8eaa3d;font-size:17px}
+@media(max-width:650px){header{height:65px;padding:0 5%}.campus-menu{right:5%;top:57px}}
 .header-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 .header-nav button{padding:10px 0;border:0;background:transparent;color:#666;font-size:11px;font-weight:800;letter-spacing:.3px}
 .header-nav button:hover{color:var(--ink)}
@@ -680,10 +692,13 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 
 <header>
  <div class="brand" onclick="goHome()" style="cursor:pointer">Ashu <span>Campus.</span></div>
- <nav class="header-nav" aria-label="Primary navigation">
-  <button type="button" onclick="goHome()">Home</button>
-  <button type="button" onclick="goServices()">Services</button>
-  <button type="button" onclick="openService('custom')">Custom Request</button>
+ <button class="campus-menu-toggle" id="campusMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="campusMenu" onclick="toggleCampusMenu()">
+  <span></span><span></span><span></span>
+ </button>
+ <nav class="campus-menu" id="campusMenu" aria-label="Campus menu" hidden>
+  <button type="button" onclick="openCampusMenuPage('privacy')">Privacy Policy <span>↗</span></button>
+  <button type="button" onclick="openCampusMenuPage('terms')">Terms &amp; Conditions <span>↗</span></button>
+  <a href="campus-journal.html">Campus Journal <span>↗</span></a>
  </nav>
  </header>
 
@@ -887,6 +902,33 @@ function openInfoPage(view){
  pushView(view);
  showView(view);
 }
+function toggleCampusMenu(){
+ const menu=document.getElementById("campusMenu");
+ const toggle=document.getElementById("campusMenuToggle");
+ if(!menu||!toggle)return;
+ const opening=menu.hidden;
+ menu.hidden=!opening;
+ toggle.setAttribute("aria-expanded",String(opening));
+ toggle.setAttribute("aria-label",opening?"Close menu":"Open menu");
+}
+function closeCampusMenu(){
+ const menu=document.getElementById("campusMenu");
+ const toggle=document.getElementById("campusMenuToggle");
+ if(menu)menu.hidden=true;
+ if(toggle){toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open menu");}
+}
+function openCampusMenuPage(view){
+ closeCampusMenu();
+ openInfoPage(view);
+}
+document.addEventListener("click",function(event){
+ const menu=document.getElementById("campusMenu");
+ const toggle=document.getElementById("campusMenuToggle");
+ if(menu&&!menu.hidden&&!menu.contains(event.target)&&!toggle.contains(event.target))closeCampusMenu();
+});
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape")closeCampusMenu();
+});
 function renderInfoPage(view){
  const pages={
   about:{
