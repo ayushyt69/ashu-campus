@@ -624,6 +624,17 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 .certificate-form-heading{margin-bottom:22px}
 .certificate-selected-label{padding:11px 13px;border:1px solid #e0e8d0;border-radius:9px;background:#f9fbf5;color:#60783a;font-size:12px;font-weight:750;margin-bottom:8px}
 .certificate-mode .panel{box-shadow:0 10px 30px #11110808}
+.cv-method-panel{width:min(760px,100%);margin:18px auto 55px}
+.cv-method-heading{margin-bottom:22px}
+.cv-method-heading h3{font-size:clamp(27px,4.5vw,38px);letter-spacing:-1.2px;line-height:1.15;margin:10px 0}
+.cv-method-heading p{max-width:580px;color:#777;font-size:13px;line-height:1.7;margin:0}
+.cv-method-options{display:grid;gap:12px}
+.cv-method-option{display:flex;flex-direction:column;align-items:flex-start;gap:9px;width:100%;padding:20px;border:1px solid #e8e8e8;border-radius:13px;background:#fff;text-align:left;transition:.2s}
+.cv-method-option:hover{border-color:#b6d778;background:#fbfdf7;transform:translateY(-2px)}
+.cv-method-option strong{font-size:15px;color:#222}
+.cv-method-option span{font-size:12px;line-height:1.65;color:#777}
+.cv-method-option b{margin-top:3px;color:#789d2c;font-size:11px}
+@media(prefers-reduced-motion:reduce){.cv-method-option{transition:none}}
 @media(max-width:760px){.certificate-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.certificate-choice-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.certificate-subpage-top{align-items:flex-start}.certificate-subpage-kicker{font-size:8px}.certificate-gallery{gap:10px}.certificate-preview-card{padding:8px}.certificate-form-panel{padding:18px}}
 
@@ -918,6 +929,7 @@ function renderHomeSelector(){
 }
 let currentService="";
 let selectedOption="";
+let cvInputMode="";
 let answers={};
 let selectedFiles=[];
 
@@ -930,7 +942,7 @@ history.replaceState({ashuCampus:true,view:"home"},"",location.pathname+location
 
 function pushView(view){
  currentView=view;
- history.pushState({ashuCampus:true,view,service:currentService,option:selectedOption},"","#"+view);
+ history.pushState({ashuCampus:true,view,service:currentService,option:selectedOption,cvInputMode},"","#"+view);
 }
 function showView(view){
  currentView=view;
@@ -944,6 +956,7 @@ function showView(view){
  else{
   home.style.display="none";page.classList.add("active");
   if(view==="options")renderOptions();
+  else if(view==="cv-method")renderCvMethod();
   else if(view==="form")renderForm();
   else if(view==="summary")document.getElementById("serviceContent").innerHTML=summaryMarkup;
   else if(view==="gallery"&&currentService==="certificate")renderCertificateGallery(false);
@@ -1045,6 +1058,7 @@ window.addEventListener("popstate",function(event){
  if(!state||!state.ashuCampus){currentService="";selectedOption="";showView("home");return;}
  currentService=state.service||currentService;
  selectedOption=state.option||selectedOption;
+ cvInputMode=state.cvInputMode||"";
  showView(state.view||"home");
 });
 function goHome(){
@@ -1067,7 +1081,7 @@ function servicePriceLabel(key){
  return labels[key]||"Contact for pricing";
 }
 function openService(key){
- currentService=key;selectedOption=key==="custom"?"Custom Request":"";answers={};selectedFiles=[];summaryMarkup="";
+ currentService=key;selectedOption=key==="custom"?"Custom Request":"";cvInputMode="";answers={};selectedFiles=[];summaryMarkup="";
  const service=services[key];
  document.getElementById("pageTitle").textContent=key==="custom"?"Custom Request":service.title;
  document.getElementById("pageSubtitle").textContent=key==="custom"?"Describe what you need and share the relevant details.":service.subtitle;
@@ -1157,8 +1171,21 @@ async function renderCertificateGallery(addHistory=true){
 }
 function startManualCertificate(){answers={templateId:"Manual selection"};selectedOption="Enter Details Manually";pushView("form");renderForm();window.scrollTo({top:0,behavior:"smooth"});}
 function selectCertificateTemplate(number){answers={templateId:"CERT-"+String(number).padStart(3,"0")};selectedOption="Gallery Template "+answers.templateId;pushView("form");renderForm();window.scrollTo({top:0,behavior:"smooth"});}
+function renderCvMethod(){
+ const area=document.getElementById("serviceContent");
+ area.innerHTML='<div class="cv-method-panel"><div class="cv-method-heading"><span class="detail-kicker">CV / RESUME</span><h3>How would you like to share your details?</h3><p>Choose the way that is easiest for you. Both options lead to the same CV creation process.</p></div><div class="cv-method-options"><button class="cv-method-option" type="button" onclick="startCvForm(\'manual\')"><strong>Fill in the details manually</strong><span>Answer a few questions about your education, skills, projects and experience.</span><b>Continue →</b></button><button class="cv-method-option" type="button" onclick="startCvForm(\'prepared\')"><strong>I already have my details prepared</strong><span>Paste a prompt written with AI or your ready-made CV content. We will use it to prepare your CV.</span><b>Continue →</b></button></div></div>';
+}
+function startCvForm(mode){
+ cvInputMode=mode;
+ answers={cvInputMethod:mode==="prepared"?"Prepared content / prompt":"Manual details"};
+ selectedFiles=[];summaryMarkup="";
+ pushView("form");renderForm();window.scrollTo({top:0,behavior:"smooth"});
+}
 function selectOption(i){
- selectedOption=services[currentService].options[i];answers={};selectedFiles=[];summaryMarkup="";pushView("form");renderForm();window.scrollTo({top:0,behavior:"smooth"});
+ selectedOption=services[currentService].options[i];answers={};selectedFiles=[];summaryMarkup="";
+ if(currentService==="cv"){cvInputMode="";pushView("cv-method");renderCvMethod();}
+ else{pushView("form");renderForm();}
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 function save(id,value){answers[id]=value}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -1237,6 +1264,10 @@ function renderForm(){
   ]
  }[currentService];
 
+ if(currentService==="cv"&&cvInputMode==="prepared")fields=[
+  ["preparedCvContent","Paste your CV prompt or prepared content","textarea","Paste your AI-written prompt or ready-made CV details here. Include your contact, education, skills, projects and experience where available.","required"]
+ ];
+
  if(cert)fields=[
   ["studentName","Recipient / Student Name","text","Enter the name exactly as it should appear","required"],
   ["certificateTitle","Certificate Title","text","e.g. Certificate of Participation","required"],
@@ -1249,8 +1280,8 @@ function renderForm(){
 
  const page=document.getElementById("servicePage");
  page.classList.toggle("certificate-mode",cert);
- let html=cert?`<div class="certificate-subpage"><div class="certificate-subpage-top"><button class="back" onclick="goBack()">← BACK TO ${answers.templateId==="Manual selection"?"CERTIFICATES":"GALLERY"}</button><span class="certificate-subpage-kicker">CERTIFICATE REQUEST</span></div><div class="panel certificate-form-panel"><div class="certificate-form-heading"><h3>Certificate Details</h3><p class="panel-sub">Enter the information carefully before submitting.</p></div><div class="certificate-selected-label">${esc(answers.templateId==="Manual selection"?"Design selection: Ashu Campus will choose a suitable design.":"Selected template: "+answers.templateId)}</div>`:`<button class="back" onclick="goBack()">← ${custom?"BACK TO HOME":"BACK TO OPTIONS"}</button>
- <div class="panel"><h3>${esc(selectedOption)}</h3><p class="panel-sub">Fill in the details below.</p>`;
+ let html=cert?`<div class="certificate-subpage"><div class="certificate-subpage-top"><button class="back" onclick="goBack()">← BACK TO ${answers.templateId==="Manual selection"?"CERTIFICATES":"GALLERY"}</button><span class="certificate-subpage-kicker">CERTIFICATE REQUEST</span></div><div class="panel certificate-form-panel"><div class="certificate-form-heading"><h3>Certificate Details</h3><p class="panel-sub">Enter the information carefully before submitting.</p></div><div class="certificate-selected-label">${esc(answers.templateId==="Manual selection"?"Design selection: Ashu Campus will choose a suitable design.":"Selected template: "+answers.templateId)}</div>`:`<button class="back" onclick="goBack()">← ${custom?"BACK TO HOME":currentService==="cv"?"BACK TO CHOICES":"BACK TO OPTIONS"}</button>
+ <div class="panel"><h3>${esc(selectedOption)}</h3><p class="panel-sub">${currentService==="cv"?(cvInputMode==="prepared"?"Paste your prepared content below.":"Fill in the details below."):"Fill in the details below."}</p>`;
 
  fields.forEach(([id,label,type,placeholder,required])=>{
   const mark=required?` <span class="required">*</span>`:"";
@@ -1266,8 +1297,8 @@ function renderForm(){
   html+=`<div class="field" id="logoField" style="display:${answers.collegeName?"block":"none"}"><label>College Logo (Optional)</label><input type="file" id="referenceFiles" accept=".png,.jpg,.jpeg,image/png,image/jpeg" onchange="updateFiles(this)"><div class="hint" id="fileNames">Upload your college logo if you want it included.</div></div>`;
  }else if(currentService==="cv"){
   html+=`<div class="field"><label>Preferred Resume Style</label><select id="resumeStyle" onchange="save('resumeStyle',this.value)"><option value="">Select a style (optional)</option><option>Clean & Minimal</option><option>Modern Professional</option><option>ATS-Friendly / Simple</option><option>Academic</option><option>Not sure — recommend one</option></select></div>
-  <div class="field"><label>Upload Existing Resume (Optional)</label><input type="file" id="referenceFiles" accept=".pdf,.doc,.docx" onchange="updateFiles(this)"><div class="hint" id="fileNames">Upload your current resume if you want it redesigned or updated. You can also attach a document containing your details, project information or certificates.</div></div>
-  <div class="hint">Share accurate information only. If you do not have work experience yet, your academic projects, internships, technical skills and relevant activities can be highlighted instead.</div>`;
+  <div class="field"><label>Upload Existing Resume or Supporting Document (Optional)</label><input type="file" id="referenceFiles" accept=".pdf,.doc,.docx" onchange="updateFiles(this)"><div class="hint" id="fileNames">Attach an existing resume or a document with your education, projects, certificates or other details.</div></div>
+  <div class="hint">${cvInputMode==="prepared"?"Please include accurate details in your pasted content. We will review it and ask about any important information that is missing.":"Share accurate information only. If you do not have work experience yet, your academic projects, internships, technical skills and relevant activities can be highlighted instead."}</div>`;
  }else{
   html+=`<div class="field"><label>Additional Details (Optional)</label><div class="hint">${hints[currentService]||hints.custom}</div><textarea id="extraNotes" placeholder="Enter names, roll numbers, college details, instructions or other information..." oninput="save('extraNotes',this.value)">${esc(answers.extraNotes||"")}</textarea></div>
   <div class="field"><label>Upload Reference Files (Optional)</label><input type="file" id="referenceFiles" multiple accept=".png,.jpg,.jpeg,.svg,.pdf,.doc,.docx,.ppt,.pptx,.txt" onchange="updateFiles(this)"><div class="hint" id="fileNames">${selectedFiles.length?selectedFiles.map(f=>esc(f.name)).join(", "):"Upload logos, reference images, screenshots, existing files or other supporting documents."}</div><div class="hint">After submitting your order, please attach all selected files directly in the Telegram chat.</div></div>`;
@@ -1303,7 +1334,7 @@ let currentCalculatedTotal=0,currentReceiptCanvas=null;
 function makeReceiptCanvas(){
  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=1000,p=68;
  const labels={
-  templateId:"Selected Certificate Template",studentName:"Recipient / Student Name",
+  templateId:"Selected Certificate Template",preparedCvContent:"Prepared CV Content / Prompt",cvInputMethod:"CV Details Submission Method",studentName:"Recipient / Student Name",
   certificateTitle:"Certificate Title",achievement:"Achievement / Description",
   date:"Certificate Date",organisation:"Organisation",department:"Department / Branch",
   rollNumber:"Roll Number",collegeName:"College Name",certificateType:"Certificate Type",
