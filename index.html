@@ -69,19 +69,11 @@ header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:
 .live-notification-overlay.is-open{display:flex}
 .live-notification-content{
  position:relative;width:min(90vw,1000px);max-width:100%;max-height:86vh;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
+ display:flex;align-items:center;justify-content:center;
  overflow:hidden;animation:liveNotifyEnter .45s ease both;
 }
-.live-notification-track{width:100%;display:flex;align-items:center;transition:transform .32s ease;touch-action:pan-y}
-.live-notification-slide{flex:0 0 100%;width:100%;min-width:100%;display:flex;align-items:center;justify-content:center}
 .live-notification-image{display:block;width:auto;height:auto;max-width:100%;max-height:78vh;object-fit:contain;border-radius:4px;box-shadow:0 18px 65px #0005}
 .live-notification-text{width:100%;max-width:620px;max-height:78vh;overflow:auto;padding:26px 30px;border:1px solid #ffffff30;border-radius:16px;background:rgba(20,32,17,.72);color:#fff;text-align:center;font-size:clamp(16px,3.5vw,20px);font-weight:650;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 12px 45px #0003}
-.live-notification-controls{display:flex;align-items:center;justify-content:center;gap:16px;min-height:38px;margin-top:10px;color:#fff}
-.live-notification-arrow{width:30px;height:30px;border:1px solid #ffffff55;border-radius:50%;background:#18231699;color:#fff;font-size:18px;line-height:1}
-.live-notification-arrow:disabled{opacity:.35;cursor:default}
-.live-notification-dots{display:flex;align-items:center;gap:7px}
-.live-notification-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#ffffff70}
-.live-notification-dot.is-active{background:#fff;transform:scale(1.25)}
 @media(max-width:650px){.live-notification-overlay{padding:14px}.live-notification-content{width:100%;max-height:82vh}.live-notification-image{max-width:100%;max-height:72vh}.live-notification-text{padding:22px 20px;max-height:72vh}}
 .live-notification-close{
  position:fixed;top:18px;right:18px;z-index:2;
@@ -1523,56 +1515,40 @@ if ("serviceWorker" in navigator) {
    const images=files.filter(file=>file.type==="file"&&/\.(png|jpe?g|webp|gif|avif)$/i.test(file.name));
    const preferred=images.find(file=>/^announcement\./i.test(file.name));
    const image=preferred||images[0];
-   const textFile=files.find(file=>file.type==="file"&&file.name.toLowerCase()==="announcement.txt");
-   let message="";
-   if(textFile){
-    const textResponse=await fetch(textFile.download_url+"?v="+Date.now(),{cache:"no-store"});
-    if(textResponse.ok)message=(await textResponse.text()).trim();
+   if(image){
+    announcement={type:"image",url:image.download_url};
+    return;
    }
-   announcement={type:"combined",url:image?image.download_url:"",message};
-   if(!announcement.url&&!announcement.message)announcement=null;
+   const textFile=files.find(file=>file.type==="file"&&file.name.toLowerCase()==="announcement.txt");
+   if(textFile){
+    const textResponse=await fetch(textFile.download_url,{cache:"no-cache"});
+    if(textResponse.ok){
+     const message=(await textResponse.text()).trim();
+     announcement=message?{type:"text",message}:null;
+    }
+   }
   }catch(error){console.warn("ASHU.CAMPUS announcement could not be loaded:",error)}
- }
- let activeSlide=0,slideCount=0;
- function showSlide(index){
-  if(!slideCount)return;
-  activeSlide=Math.max(0,Math.min(index,slideCount-1));
-  const track=content.querySelector(".live-notification-track");
-  if(track)track.style.transform="translateX(-"+(activeSlide*100)+"%)";
-  content.querySelectorAll(".live-notification-dot").forEach((dot,i)=>dot.classList.toggle("is-active",i===activeSlide));
-  const prev=content.querySelector("[data-slide-prev]"),next=content.querySelector("[data-slide-next]");
-  if(prev)prev.disabled=activeSlide===0;
-  if(next)next.disabled=activeSlide===slideCount-1;
  }
  function openAnnouncement(){
   if(!announcement)return;
   content.replaceChildren();
-  const track=document.createElement("div");track.className="live-notification-track";slideCount=0;
-  if(announcement.url){
-   const slide=document.createElement("div");slide.className="live-notification-slide";
-   const image=document.createElement("img");image.className="live-notification-image";image.src=announcement.url;image.alt="ASHU.CAMPUS announcement";
-   slide.appendChild(image);track.appendChild(slide);slideCount++;
+  if(announcement.type==="image"&&announcement.url){
+   const image=document.createElement("img");
+   image.className="live-notification-image";
+   image.src=announcement.url;
+   image.alt="ASHU.CAMPUS announcement";
+   content.appendChild(image);
+  }else if(announcement.type==="text"&&announcement.message){
+   const message=document.createElement("div");
+   message.className="live-notification-text";
+   message.textContent=announcement.message;
+   content.appendChild(message);
   }
-  if(announcement.message){
-   const slide=document.createElement("div");slide.className="live-notification-slide";
-   const message=document.createElement("div");message.className="live-notification-text";message.textContent=announcement.message;
-   slide.appendChild(message);track.appendChild(slide);slideCount++;
-  }
-  content.appendChild(track);
-  if(slideCount>1){
-   const controls=document.createElement("div");controls.className="live-notification-controls";
-   controls.innerHTML='<button class="live-notification-arrow" type="button" data-slide-prev aria-label="Previous slide">‹</button><div class="live-notification-dots"></div><button class="live-notification-arrow" type="button" data-slide-next aria-label="Next slide">›</button>';
-   const dots=controls.querySelector(".live-notification-dots");
-   for(let i=0;i<slideCount;i++){const dot=document.createElement("button");dot.type="button";dot.className="live-notification-dot";dot.setAttribute("aria-label","Show slide "+(i+1));dot.addEventListener("click",()=>showSlide(i));dots.appendChild(dot)}
-   controls.querySelector("[data-slide-prev]").addEventListener("click",()=>showSlide(activeSlide-1));
-   controls.querySelector("[data-slide-next]").addEventListener("click",()=>showSlide(activeSlide+1));
-   content.appendChild(controls);
-  }
-  let touchStartX=0;
-  content.ontouchstart=event=>{touchStartX=event.changedTouches[0].clientX};
-  content.ontouchend=event=>{const distance=event.changedTouches[0].clientX-touchStartX;if(Math.abs(distance)>45)showSlide(activeSlide+(distance<0?1:-1))};
-  activeSlide=0;showSlide(0);
-  previousFocus=document.activeElement;overlay.classList.add("is-open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";closeButton.focus();
+  previousFocus=document.activeElement;
+  overlay.classList.add("is-open");
+  overlay.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  closeButton.focus();
  }
  function closeAnnouncement(){
   overlay.classList.remove("is-open");
