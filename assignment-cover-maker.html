@@ -51,7 +51,7 @@ canvas{display:block;width:100%;height:auto;background:#fff;box-shadow:0 3px 12p
 <div class="field"><label for="department">Department</label><input id="department" value="ELECTRONICS AND COMMUNICATION ENGINEERING"></div>
 <div class="grid">
 <div class="field"><label for="session">Academic Session</label><input id="session" placeholder="2026–2027"></div>
-<div class="field"><label for="semester">Class / Semester</label><input id="semester" placeholder="3rd Semester"></div>
+<div class="field"><label for="semester">Semester</label><input id="semester" placeholder="3rd Semester"></div>
 </div>
 <div class="section-label">ASSIGNMENT DETAILS</div>
 <div class="field"><label for="heading">Heading</label><input id="heading" value="ASSIGNMENT ON"></div>
@@ -108,6 +108,12 @@ function text(value,x,y,size,weight="600",color="#172b4d",maxWidth=980){
  while(ctx.measureText(str).width>maxWidth&&size>20){size-=2;ctx.font=weight+" "+size+"px Arial"}
  ctx.fillText(str,x,y);
 }
+function wrappedText(value,x,y,maxWidth,lineHeight,size=25,weight="600",color="#394b66"){
+ const words=String(value||"—").trim().split(/\\s+/);ctx.font=weight+" "+size+"px Arial";ctx.fillStyle=color;ctx.textAlign="left";
+ let line="",lineY=y;
+ for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,lineY);line=word;lineY+=lineHeight}else line=test}
+ if(line)ctx.fillText(line,x,lineY);
+}
 function drawLogo(){
  if(!logoImage)return;
  const maxW=210,maxH=155,scale=Math.min(maxW/logoImage.width,maxH/logoImage.height,1);
@@ -127,11 +133,12 @@ function render(){
  // Submission information blocks
  ctx.textAlign="left";ctx.fillStyle="#172b4d";ctx.font="800 26px Arial";
  ctx.fillText("SUBMITTED TO",250,1240);ctx.fillText("SUBMITTED BY",680,1240);
+ wrappedText(fields.teacher.value,250,1290,350,32,25,"600","#394b66");
  ctx.fillStyle="#394b66";ctx.font="600 25px Arial";
- ctx.fillText(fields.teacher.value||"—",250,1290);ctx.fillText(fields.student.value||"—",680,1290);
+ ctx.fillText(fields.student.value||"—",680,1290);
  ctx.font="22px Arial";ctx.fillStyle="#667085";
- ctx.fillText("Class / Semester: "+(fields.semester.value||"—"),680,1340);
- ctx.fillText("Roll Number: "+(fields.roll.value||"—"),680,1380);
+ ctx.fillText("Semester: "+(fields.semester.value||"—"),680,1325);
+ ctx.fillText("Roll Number: "+(fields.roll.value||"—"),680,1360);
  ctx.textAlign="center";text(fields.session.value,620,1500,23,"600","#59677b");
  const dateValue=fields.date.value?new Date(fields.date.value+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"}):"";
  text(dateValue?"Date of Submission: "+dateValue:"",620,1550,21,"600","#59677b");
