@@ -1,9 +1,11 @@
-const CACHE_NAME = "ashu-campus-v3";
+const CACHE_NAME = "ashu-campus-v4";
 const APP_SHELL = [
   "/ashu-campus/",
   "/ashu-campus/index.html",
   "/ashu-campus/maintenance.html",
-  "/ashu-campus/manifest.json"
+  "/ashu-campus/manifest.json",
+  "/ashu-campus/assets/living-themes.css",
+  "/ashu-campus/assets/living-themes.js"
 ];
 
 self.addEventListener("install", event => {
