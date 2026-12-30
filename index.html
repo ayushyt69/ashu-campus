@@ -1614,7 +1614,7 @@ if ("serviceWorker" in navigator) {
    content.appendChild(image);
    showAnnouncementImage(0);
    if(announcement.items.length>1){
-    slideTimer=setInterval(()=>showAnnouncementImage(activeImageIndex+1),4500);
+    slideTimer=setInterval(()=>showAnnouncementImage(activeImageIndex+1),2000);
    }
   }else if(announcement.type==="text"&&announcement.message){
    const message=document.createElement("div");
@@ -1645,7 +1645,7 @@ if ("serviceWorker" in navigator) {
   if(Math.abs(delta)>45){
    showAnnouncementImage(activeImageIndex+(delta<0?1:-1));
    stopAnnouncementSlides();
-   slideTimer=setInterval(()=>showAnnouncementImage(activeImageIndex+1),4500);
+   slideTimer=setInterval(()=>showAnnouncementImage(activeImageIndex+1),2000);
   }
  },{passive:true});
  button.addEventListener("click",openAnnouncement);
