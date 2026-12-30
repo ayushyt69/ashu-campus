@@ -8,7 +8,7 @@
  const dateKey=String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
  const near=(key,range)=>{const target=new Date(year+"-"+key+"T12:00:00");const diff=Math.round((new Date(year+"-"+dateKey+"T12:00:00")-target)/86400000);return Math.abs(diff)<=range};
  let theme=null;
- if((month===12&&day>=20)||(month===12&&day<=26))theme={id:"christmas",accent:"#c83d48",symbols:["❄","✦","❅","❄"],greeting:"🎅",count:25};
+ if(month===12&&day>=20&&day<=26)theme={id:"christmas",accent:"#c83d48",symbols:["❄","✦","❅","❄"],greeting:"🎅",count:25};
  else if((month===12&&day>=30)||(month===1&&day<=2))theme={id:"new-year",accent:"#b78b2d",symbols:["✦","✧","★","✧"],greeting:"✨",count:24};
  else if(month===1&&day===26)theme={id:"republic",accent:"#e58a36",symbols:["✦","✧","✦"],greeting:"🇮🇳",count:16};
  else if(month===2&&day>=13&&day<=14)theme={id:"valentine",accent:"#df6687",symbols:["♥","♡","✦"],greeting:"♥",count:18};
@@ -17,7 +17,7 @@
  else if(month===10&&day===2)theme={id:"gandhi",accent:"#668b70",symbols:["✦","❋","✧"],greeting:"🕊️",count:12};
  else if(diwaliDates[year]&&near(diwaliDates[year],1))theme={id:"diwali",accent:"#c17b20",symbols:["✦","✧","🪔","✦"],greeting:"🪔",count:22};
  else if(month===10&&day===31)theme={id:"halloween",accent:"#a65bdb",symbols:["✦","✧","✦"],greeting:"🎃",count:18};
- if(!theme||localStorage.getItem("ashuLivingThemeDisabled")==="1")return;
+ if(!theme)return;
  const body=document.body;
  body.classList.add("ashu-living-theme","ashu-theme-"+theme.id);
  body.style.setProperty("--ashu-occasion-accent",theme.accent);
@@ -46,10 +46,9 @@
  toggle.className="ashu-theme-toggle";
  toggle.type="button";
  toggle.textContent="✦";
- toggle.title="Turn off occasion effects";
- toggle.setAttribute("aria-label","Turn off occasion effects");
+ toggle.title="Hide occasion effects for this visit";
+ toggle.setAttribute("aria-label","Hide occasion effects for this visit");
  toggle.addEventListener("click",function(){
-  localStorage.setItem("ashuLivingThemeDisabled","1");
   layer.remove();greeting.remove();toggle.remove();
   body.classList.remove("ashu-living-theme","ashu-theme-"+theme.id);
   body.style.removeProperty("--ashu-occasion-accent");
