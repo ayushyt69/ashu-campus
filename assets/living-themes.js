@@ -24,7 +24,10 @@
  const layer=document.createElement("div");
  layer.className="ashu-theme-layer";
  layer.setAttribute("aria-hidden","true");
- for(let i=0;i<theme.count;i++){
+ const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const isSmallScreen=window.matchMedia("(max-width: 650px)").matches;
+ const particleCount=reduceMotion?0:Math.min(theme.count,isSmallScreen?5:9);
+ for(let i=0;i<particleCount;i++){
   const particle=document.createElement("span");
   particle.className="ashu-theme-particle";
   particle.textContent=theme.symbols[i%theme.symbols.length];
@@ -37,6 +40,8 @@
   layer.appendChild(particle);
  }
  body.appendChild(layer);
+ const syncAnimationState=()=>body.classList.toggle("ashu-theme-paused",document.hidden);
+ document.addEventListener("visibilitychange",syncAnimationState,{passive:true});
  const toggle=document.createElement("button");
  toggle.className="ashu-theme-toggle";
  toggle.type="button";
@@ -45,7 +50,8 @@
  toggle.setAttribute("aria-label","Hide occasion effects for this visit");
  toggle.addEventListener("click",function(){
   layer.remove();toggle.remove();
-  body.classList.remove("ashu-living-theme","ashu-theme-"+theme.id);
+  document.removeEventListener("visibilitychange",syncAnimationState);
+  body.classList.remove("ashu-living-theme","ashu-theme-"+theme.id,"ashu-theme-paused");
   body.style.removeProperty("--ashu-occasion-accent");
  });
  body.appendChild(toggle);
