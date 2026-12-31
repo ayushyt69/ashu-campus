@@ -160,37 +160,9 @@ footer strong{color:#333}
     });
   }
 
-  function reserveOrderId(){
-    return new Promise(function(resolve,reject){
-      const callbackName="ashuReserve_"+Date.now()+"_"+Math.random().toString(36).slice(2);
-      const script=document.createElement("script");
-      let finished=false;
-      const cleanup=function(){
-        if(finished)return;
-        finished=true;
-        clearTimeout(timer);
-        script.remove();
-        try{delete window[callbackName];}catch(e){window[callbackName]=undefined;}
-      };
-      const timer=setTimeout(function(){
-        cleanup();
-        reject(new Error("Order ID reservation timed out."));
-      },12000);
-      window[callbackName]=function(result){
-        cleanup();
-        if(result&&result.success&&/^AC-\d{4}$/.test(result.orderId)){
-          resolve(result.orderId);
-        }else{
-          reject(new Error("Could not generate an order ID."));
-        }
-      };
-      script.onerror=function(){
-        cleanup();
-        reject(new Error("Could not connect to the order service."));
-      };
-      script.src=endpoint+"?action=reserveOrderId&callback="+encodeURIComponent(callbackName)+"&_="+Date.now();
-      document.head.appendChild(script);
-    });
+  function createInternalReference(){
+    const randomPart=Math.random().toString(36).slice(2,10);
+    return "ACW_"+Date.now()+"_"+randomPart;
   }
 
   function readOrderStatus(requestId){
@@ -222,11 +194,8 @@ footer strong{color:#333}
     });
   }
 
-  function showConfirmed(orderId){
-    const safeOrderId=String(orderId).replace(/[&<>"']/g,function(c){
-      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-    });
-    form.innerHTML='<div class="success"><span class="success-mark">✓</span><h2>Application received</h2><p>Your application details and payment screenshot have been submitted successfully.</p><p><strong>Order ID: '+safeOrderId+'</strong></p><p>Your payment will now be verified manually. Once your payment is confirmed, your application will be prepared and the completed PDF will be delivered to your registered email address.</p><p>Thank you for choosing ASHU.CAMPUS!</p><a class="home-btn" href="index.html">Back to ASHU.CAMPUS</a></div>';
+  function showConfirmed(){
+    form.innerHTML='<div class="success"><span class="success-mark">✓</span><h2>Application received</h2><p>Your application details and payment screenshot have been submitted successfully.</p><p>Your payment will now be verified manually. Once your payment is confirmed, your application will be prepared and the completed PDF will be delivered to your registered email address.</p><p>Thank you for choosing ASHU.CAMPUS!</p><a class="home-btn" href="index.html">Back to ASHU.CAMPUS</a></div>';
   }
 
   async function pollForConfirmation(requestId){
@@ -237,7 +206,7 @@ footer strong{color:#333}
       try{
         const result=await readOrderStatus(requestId);
         if(result&&result.success===true&&result.status==="AWAITING_PAYMENT_REVIEW"){
-          showConfirmed(result.orderId||requestId);
+          showConfirmed();
           return;
         }
         if(result&&result.success===false&&result.status!=="PROCESSING"){
@@ -246,7 +215,7 @@ footer strong{color:#333}
       }catch(error){
         if(error&&error.message&&error.message.indexOf("could not accept")!==-1){
           status.className="status error";
-          status.textContent=error.message+" Please contact ASHU.CAMPUS with reference "+requestId+".";
+          status.textContent=error.message+" Please contact ASHU.CAMPUS for assistance.";
           button.disabled=true;
           button.textContent="Submission needs attention";
           return;
@@ -257,7 +226,7 @@ footer strong{color:#333}
       await new Promise(function(resolve){setTimeout(resolve,2500);});
     }
     status.className="status error";
-    status.textContent="The server has not confirmed the order yet. Do not submit again. Please contact ASHU.CAMPUS with reference "+requestId+".";
+    status.textContent="The server has not confirmed the order yet. Do not submit again. Please contact ASHU.CAMPUS for assistance.";
     button.disabled=true;
     button.textContent="Awaiting server confirmation";
   }
@@ -292,8 +261,8 @@ footer strong{color:#333}
     try{
       submissionStage="reading payment screenshot";
       const screenshotBase64=await fileToBase64(screenshot);
-      submissionStage="reserving order ID";
-      activeRequestId=await reserveOrderId();
+      submissionStage="creating internal submission reference";
+      activeRequestId=createInternalReference();
       const payload={
         requestId:activeRequestId,
         email:form.elements.email.value.trim(),
@@ -323,7 +292,7 @@ footer strong{color:#333}
       });
 
       button.textContent="Checking submission…";
-      status.textContent="Checking that your order has been saved…";
+      status.textContent="Checking that your application has been received…";
       submissionStage="starting order confirmation check";
       pollForConfirmation(activeRequestId);
     }catch(error){
@@ -332,7 +301,7 @@ footer strong{color:#333}
       button.textContent="Try Again →";
       status.className="status error";
       const detail=error&&error.message?error.message:String(error||"Unknown error");
-      status.textContent="Submission stopped while "+submissionStage+". "+detail+". Please keep your details ready and contact ASHU.CAMPUS if an order reference was generated.";
+      status.textContent="Submission stopped while "+submissionStage+". "+detail+". Please contact ASHU.CAMPUS if the problem continues.";
       activeRequestId=null;
     }
   });
