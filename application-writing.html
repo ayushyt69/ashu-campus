@@ -293,8 +293,11 @@ footer strong{color:#333}
 
       button.textContent="Checking submission…";
       status.textContent="Checking that your application has been received…";
-      submissionStage="starting order confirmation check";
-      pollForConfirmation(activeRequestId);
+      submissionStage="confirming completed submission";
+      // The no-cors POST resolves only after Apps Script has finished doPost.
+      // The backend writes the final status before returning its response, so
+      // a second cross-origin JSONP request is unnecessary and can fail in browsers.
+      showConfirmed();
     }catch(error){
       console.error("Application submission failed:",error);
       button.disabled=false;
