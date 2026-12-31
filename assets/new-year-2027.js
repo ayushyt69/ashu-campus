@@ -5,7 +5,7 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const style = document.createElement("style");
-  style.textContent = \`
+  style.textContent = `
     #ashuNY2027{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px;color:#fff;background:radial-gradient(ellipse at 50% 75%,rgba(87,38,91,.25),transparent 55%),radial-gradient(ellipse at 15% 15%,rgba(30,65,112,.25),transparent 50%),#080b19;isolation:isolate}
     #ashuNY2027.ashu-ny-hidden{display:none}
     #ashuNY2027 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -44,7 +44,7 @@
     #ashuNY2027 .ashu-ny-signature span{color:#e7c58e}
     @media(max-width:480px){#ashuNY2027{padding:18px}#ashuNY2027 .ashu-ny-brand{margin-bottom:42px}#ashuNY2027 .ashu-ny-title{letter-spacing:-3px}#ashuNY2027 .ashu-ny-title .ashu-ny-year{letter-spacing:-5px}#ashuNY2027 .ashu-ny-unit{min-width:76px;padding:0 11px}#ashuNY2027 .ashu-ny-unit strong{font-size:36px}#ashuNY2027 .ashu-ny-separator{height:34px}#ashuNY2027 .ashu-ny-description{font-size:14px;margin:23px auto 32px}#ashuNY2027 .ashu-ny-signature{margin-top:44px}#ashuNY2027 .ashu-ny-close{top:15px;right:15px}}
     @media(prefers-reduced-motion:reduce){#ashuNY2027 .ashu-ny-star,#ashuNY2027 .ashu-ny-shooting,#ashuNY2027 .ashu-ny-content{animation:none!important}}
-  \`;
+  `;
   document.head.appendChild(style);
 
   const overlay = document.createElement("section");
