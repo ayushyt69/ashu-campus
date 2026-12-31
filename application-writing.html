@@ -58,9 +58,7 @@ textarea{min-height:116px;resize:vertical;line-height:1.6}
 .payment-confirmation{display:flex;align-items:center;gap:10px;margin:15px 0 19px;padding:10px 12px;background:#fff;border:1px solid #e8dfe0;border-radius:8px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(198,83,91,.025);transition:background .2s,border-color .2s}
 .payment-confirmation:hover{background:#fffafa;border-color:#e5bfc1}
 .payment-confirmation:has(input:checked){background:#fff8f8;border-color:#e5bfc1}
-.payment-confirmation input{appearance:none;-webkit-appearance:none;width:19px;height:19px;flex:0 0 19px;margin:0;border:1.7px solid #b8a2a3;border-radius:5px;background:#fff;position:relative;cursor:pointer}
-.payment-confirmation input:checked{background:#c6535b;border-color:#c6535b}
-.payment-confirmation input:checked:after{content:"";position:absolute;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;left:6px;top:2px;transform:rotate(45deg)}
+.payment-confirmation input{appearance:auto;-webkit-appearance:checkbox;width:13px;height:13px;flex:0 0 13px;padding:0;margin:2px 0 0;border:initial;border-radius:initial;background:initial;position:static;accent-color:#c6535b;cursor:pointer}
 .confirmation-copy{font-size:11px;line-height:1.55;color:#454545;font-weight:500}
 .confirmation-amount{color:#c6535b;font-weight:800}
 .confirmation-verification{color:#333;font-weight:700}
