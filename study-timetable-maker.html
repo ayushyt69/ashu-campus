@@ -41,9 +41,8 @@ td { height:88px; border-radius:5px; vertical-align:middle; }
 .holiday-cell { background:#fcecf1; color:#a83c61; font-size:19px; font-weight:800; letter-spacing:2px; height:88px; border-radius:5px; }
 .lunch-break-col { padding:5px 2px !important; background:#252a36 !important; border-radius:5px; color:white !important; }
 .lunch-break-label { display:inline-block; writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; font-size:11px; font-weight:800; letter-spacing:1px; }
-.lunch-break-slot { background:transparent !important; padding:0 !important; }
-.lunch-break-pillar { position:absolute; z-index:5; display:flex; align-items:center; justify-content:center; background:#fff1d8; border:2px solid #e0a43b; border-radius:5px; color:#80520b; pointer-events:none; overflow:hidden; }
-.lunch-break-pillar .lunch-break-label { font-size:14px; letter-spacing:1.5px; }
+.lunch-break-pillar { background:#fff1d8 !important; border:2px solid #e0a43b; border-radius:5px; color:#80520b; padding:8px 2px !important; vertical-align:middle; }
+.lunch-break-pillar .lunch-break-label { display:inline-block; writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; font-size:14px; font-weight:800; letter-spacing:1.5px; }
 .legend { display:flex; flex-wrap:wrap; gap:15px; margin-top:18px; color:#555; font-size:11px; }
 .legend span { display:flex; align-items:center; gap:6px; }
 .dot { width:10px; height:10px; border-radius:3px; }
@@ -71,7 +70,8 @@ td { height:88px; border-radius:5px; vertical-align:middle; }
  .table-wrap { overflow:visible; }
  .lunch-break-col { padding:3px 1px !important; }
  .lunch-break-label { font-size:9px; }
- .lunch-break-pillar .lunch-break-label { font-size:11px; }
+ .lunch-break-pillar { padding:3px 1px !important; }
+ .lunch-break-pillar .lunch-break-label { font-size:11px; letter-spacing:1px; }
  .legend { margin-top:10px; font-size:9px; }
  .note { margin-top:10px; font-size:8px; }
  * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
@@ -227,45 +227,28 @@ function renderLunchBreak(){
   const headerRow = document.querySelector("thead tr");
   const headerCell = document.createElement("th");
   headerCell.className = "lunch-break-col";
-  headerCell.innerHTML = '';
   headerRow.insertBefore(headerCell, headerRow.children[lunchBreakAfter + 1] || null);
 
-  [...tbody.rows].forEach(row => {
-    if(row.querySelector(".holiday-cell")) return;
-    const spacer = document.createElement("td");
-    spacer.className = "lunch-break-slot";
-    row.insertBefore(spacer, row.children[lunchBreakAfter + 1] || null);
-  });
-
-  const pillar = document.createElement("div");
-  pillar.className = "lunch-break-pillar";
-  pillar.innerHTML = '<span class="lunch-break-label">LUNCH BREAK</span>';
-  document.querySelector(".table-wrap").appendChild(pillar);
-
-  function positionPillar(){
-    const wrap = document.querySelector(".table-wrap");
-    const headerRect = headerCell.getBoundingClientRect();
-    const firstRow = tbody.rows[0].getBoundingClientRect();
-    const firstHolidayRow = [...tbody.rows].find(row => {
-      const holidayCell = row.querySelector(".holiday-cell");
-      return holidayCell && holidayCell.style.display !== "none";
-    });
-    const endY = firstHolidayRow
-      ? firstHolidayRow.getBoundingClientRect().top
-      : tbody.rows[tbody.rows.length - 1].getBoundingClientRect().bottom;
-    const wrapRect = wrap.getBoundingClientRect();
-    pillar.style.left = (headerRect.left - wrapRect.left + wrap.scrollLeft) + "px";
-    pillar.style.top = (firstRow.top - wrapRect.top + wrap.scrollTop) + "px";
-    pillar.style.width = headerRect.width + "px";
-    pillar.style.height = Math.max(0, endY - firstRow.top) + "px";
-    pillar.style.display = endY > firstRow.top ? "flex" : "none";
+  const rows = [...tbody.rows];
+  let firstSegment = true;
+  let index = 0;
+  while(index < rows.length){
+    if(rows[index].querySelector(".holiday-cell")){
+      index++;
+      continue;
+    }
+    const segmentStart = index;
+    while(index < rows.length && !rows[index].querySelector(".holiday-cell")) index++;
+    const segmentLength = index - segmentStart;
+    const pillarCell = document.createElement("td");
+    pillarCell.className = "lunch-break-pillar";
+    pillarCell.rowSpan = segmentLength;
+    if(firstSegment){
+      pillarCell.innerHTML = '<span class="lunch-break-label">LUNCH BREAK</span>';
+      firstSegment = false;
+    }
+    rows[segmentStart].insertBefore(pillarCell, rows[segmentStart].children[lunchBreakAfter + 1] || null);
   }
-  positionPillar();
-  window.addEventListener("resize",positionPillar);
-  document.querySelector(".table-wrap").addEventListener("scroll",positionPillar);
-  document.querySelectorAll(".holiday-toggle input").forEach(input => {
-    input.addEventListener("change",() => requestAnimationFrame(positionPillar));
-  });
 }
 function resetTable(){
   if(!confirm("Clear the entire timetable?")) return;
