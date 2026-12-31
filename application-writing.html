@@ -114,13 +114,15 @@ footer strong{color:#333}
 <footer>Made with love by <strong>Ashu</strong> for students · © 2026 ASHU.CAMPUS</footer>
 <script>
 (function(){
-  const endpoint="https://script.google.com/macros/s/AKfycbwTzwnyBZOjf121flxbtqd1iGBXci2g67DvErkSkaqHJDBkxyh3gsSFuTxhy-IAD1og-w/exec";
+  const endpoint="https://script.google.com/macros/s/AKfycbxwmRoOxFv0eSSsX-ewnqcgpeYC5KQM3JTAvkBVr8UVpYiRkKuTD0oCwxwUn1jJwHqoxQ/exec";
   const form=document.getElementById("applicationForm");
   const button=document.getElementById("submitButton");
   const status=document.getElementById("status");
   const screenshotInput=document.getElementById("paymentScreenshot");
   const preview=document.getElementById("screenshotPreview");
   const MAX_FILE_SIZE=4*1024*1024;
+  let activeRequestId=null;
+  let pollStarted=false;
 
   screenshotInput.addEventListener("change",function(){
     const file=screenshotInput.files[0];
@@ -157,9 +159,90 @@ footer strong{color:#333}
     });
   }
 
+  function makeRequestId(){
+    if(window.crypto&&typeof window.crypto.randomUUID==="function"){
+      return "ACAW_"+window.crypto.randomUUID().replace(/-/g,"");
+    }
+    const bytes=new Uint8Array(18);
+    if(window.crypto&&window.crypto.getRandomValues)window.crypto.getRandomValues(bytes);
+    else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
+    return "ACAW_"+Array.from(bytes,function(b){return b.toString(16).padStart(2,"0");}).join("");
+  }
+
+  function readOrderStatus(requestId){
+    return new Promise(function(resolve,reject){
+      const callbackName="ashuStatus_"+Date.now()+"_"+Math.random().toString(36).slice(2);
+      const script=document.createElement("script");
+      let finished=false;
+      const cleanup=function(){
+        if(finished)return;
+        finished=true;
+        clearTimeout(timer);
+        script.remove();
+        try{delete window[callbackName];}catch(e){window[callbackName]=undefined;}
+      };
+      const timer=setTimeout(function(){
+        cleanup();
+        reject(new Error("Status check timed out."));
+      },12000);
+      window[callbackName]=function(result){
+        cleanup();
+        resolve(result);
+      };
+      script.onerror=function(){
+        cleanup();
+        reject(new Error("Could not check submission status."));
+      };
+      script.src=endpoint+"?action=status&requestId="+encodeURIComponent(requestId)+"&callback="+encodeURIComponent(callbackName)+"&_="+Date.now();
+      document.head.appendChild(script);
+    });
+  }
+
+  function showConfirmed(orderId){
+    form.innerHTML='<div class="success"><span class="success-mark">✓</span><h2>Application received</h2><p>Your application details and payment screenshot have been saved successfully.</p><p><strong>Order reference: '+String(orderId).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];})+'</strong></p><p>Your ₹10 payment will now be verified manually. We will contact you at your email address regarding the application and PDF delivery.</p><a class="home-btn" href="index.html">Back to ASHU.CAMPUS</a></div>';
+  }
+
+  async function pollForConfirmation(requestId){
+    if(pollStarted)return;
+    pollStarted=true;
+    const deadline=Date.now()+120000;
+    while(Date.now()<deadline){
+      try{
+        const result=await readOrderStatus(requestId);
+        if(result&&result.success===true&&result.status==="AWAITING_PAYMENT_REVIEW"){
+          showConfirmed(result.orderId||requestId);
+          return;
+        }
+        if(result&&result.success===false&&result.status!=="PROCESSING"){
+          throw new Error(result.message||"The server could not accept this submission.");
+        }
+      }catch(error){
+        if(error&&error.message&&error.message.indexOf("could not accept")!==-1){
+          status.className="status error";
+          status.textContent=error.message+" Please contact ASHU.CAMPUS with reference "+requestId+".";
+          button.disabled=true;
+          button.textContent="Submission needs attention";
+          return;
+        }
+      }
+      status.className="status";
+      status.textContent="Your submission is being processed securely. Please keep this page open…";
+      await new Promise(function(resolve){setTimeout(resolve,2500);});
+    }
+    status.className="status error";
+    status.textContent="The server has not confirmed the order yet. Do not submit again. Please contact ASHU.CAMPUS with reference "+requestId+".";
+    button.disabled=true;
+    button.textContent="Awaiting server confirmation";
+  }
+
   form.addEventListener("submit",async function(event){
     event.preventDefault();
     if(!form.reportValidity())return;
+    if(activeRequestId){
+      status.className="status";
+      status.textContent="This submission is already being checked. Please do not submit it again.";
+      return;
+    }
 
     const screenshot=screenshotInput.files[0];
     if(!screenshot){
@@ -181,7 +264,9 @@ footer strong{color:#333}
 
     try{
       const screenshotBase64=await fileToBase64(screenshot);
+      activeRequestId=makeRequestId();
       const payload={
+        requestId:activeRequestId,
         email:form.elements.email.value.trim(),
         fullName:form.elements.fullName.value.trim(),
         department:form.elements.department.value.trim(),
@@ -198,11 +283,8 @@ footer strong{color:#333}
         screenshotMimeType:screenshot.type
       };
 
-      button.textContent="Sending…";
-      status.textContent="Sending your application and screenshot to ASHU.CAMPUS…";
-
-      // Apps Script cross-origin response is opaque in no-cors mode.
-      // This confirms dispatch from the browser, not Telegram delivery.
+      button.textContent="Submitting…";
+      status.textContent="Sending your application and payment screenshot to ASHU.CAMPUS…";
       await fetch(endpoint,{
         method:"POST",
         mode:"no-cors",
@@ -210,16 +292,19 @@ footer strong{color:#333}
         body:JSON.stringify(payload)
       });
 
-      form.innerHTML='<div class="success"><span class="success-mark">✓</span><h2>Submission sent</h2><p>Your application details and payment screenshot have been sent from this page to ASHU.CAMPUS.</p><p>Your ₹10 payment is still subject to manual verification. We will contact you at your email address regarding the application and PDF delivery.</p><p><strong>If you do not receive a confirmation from ASHU.CAMPUS, please contact us before submitting again.</strong></p><a class="home-btn" href="index.html">Back to ASHU.CAMPUS</a></div>';
+      button.textContent="Checking submission…";
+      status.textContent="Checking that your order has been saved…";
+      pollForConfirmation(activeRequestId);
     }catch(error){
       console.error("Application submission failed:",error);
       button.disabled=false;
       button.textContent="Try Again →";
       status.className="status error";
       status.textContent="We couldn't send your submission. Check your internet connection and try again.";
+      activeRequestId=null;
     }
   });
 })();
-</script>>
+</script>
 </body>
 </html>
