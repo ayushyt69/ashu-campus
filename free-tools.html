@@ -59,6 +59,18 @@ main{padding:43px 5% 65px}
 .tool-copy p{font-size:11px}
 }
 @media(max-width:390px){.tool-list{grid-template-columns:1fr}.tool-card{min-height:165px}}
+
+/* Instagram in-app browser gate for downloadable tools */
+#instagramBrowserGate{display:none;position:fixed;inset:0;z-index:100000;background:rgba(18,20,24,.68);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:22px}
+#instagramBrowserGate.is-open{display:flex}
+.instagram-browser-dialog{width:min(100%,390px);background:#fff;border:1px solid #ededed;border-radius:20px;padding:28px 23px;text-align:center;box-shadow:0 22px 65px rgba(0,0,0,.2)}
+.instagram-browser-icon{width:54px;height:54px;margin:0 auto 18px;border-radius:16px;background:#f4f6f0;display:grid;place-items:center;font-size:25px}
+.instagram-browser-dialog h2{font-size:21px;letter-spacing:-.5px;line-height:1.2;margin:0 0 11px}
+.instagram-browser-dialog p{font-size:13px;line-height:1.7;color:#737373;margin:0}
+.instagram-browser-action{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;margin-top:22px;padding:13px 16px;border:0;border-radius:30px;background:#c8ef59;color:#171717;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.35px;cursor:pointer}
+.instagram-browser-action:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){#instagramBrowserGate,.instagram-browser-dialog{transition:none!important}}
+
 </style>
 <link rel="stylesheet" href="assets/living-themes.css">
 </head>
@@ -172,5 +184,45 @@ tabs.forEach(tab=>tab.addEventListener("click",()=>showCategory(tab.dataset.cate
 showCategory("all");
 </script>
 <script src="assets/living-themes.js"></script>
+
+<div id="instagramBrowserGate" aria-hidden="true">
+ <section class="instagram-browser-dialog" role="dialog" aria-modal="true" aria-labelledby="instagramBrowserTitle" aria-describedby="instagramBrowserDescription">
+  <div class="instagram-browser-icon" aria-hidden="true">🌐</div>
+  <h2 id="instagramBrowserTitle">Open in Mobile Browser</h2>
+  <p id="instagramBrowserDescription">Some downloads may not work inside Instagram. Open ASHU.CAMPUS in Chrome or your preferred browser before using the tools.</p>
+  <button class="instagram-browser-action" id="instagramExternalBrowserButton" type="button">Open in External Browser ↗</button>
+ </section>
+</div>
+<script>
+(function(){
+ const gate=document.getElementById("instagramBrowserGate");
+ const button=document.getElementById("instagramExternalBrowserButton");
+ if(!gate||!button||!/instagram/i.test(navigator.userAgent))return;
+ const isAndroid=/android/i.test(navigator.userAgent);
+ function openGate(){
+  gate.classList.add("is-open");
+  gate.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  Array.from(document.body.children).forEach(node=>{
+   if(node!==gate&&!node.matches("script,style"))node.inert=true;
+  });
+  button.focus();
+ }
+ button.addEventListener("click",function(){
+  const destination=window.location.href;
+  if(isAndroid){
+   const intent="intent://"+window.location.host+window.location.pathname+window.location.search+
+    "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url="+
+    encodeURIComponent(destination)+";end";
+   window.location.href=intent;
+  }else{
+   window.open(destination,"_blank","noopener");
+  }
+ });
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",openGate,{once:true});
+ else openGate();
+})();
+</script>
+
 </body>
 </html>
