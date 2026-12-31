@@ -16,6 +16,7 @@ main { max-width:1400px; margin:28px auto; padding:0 18px; }
 .toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
 .toolbar h2 { margin:0; font-size:20px; }
 button { border:0; border-radius:7px; padding:11px 17px; font-weight:700; cursor:pointer; font-size:13px; }
+.lunch-btn { background:#fff1d8; color:#80520b; border:1px solid #f0d49e; }
 .print { background:var(--red); color:white; }
 .reset { background:white; border:1px solid var(--line); color:#444; }
 .paper { background:white; border-radius:12px; padding:26px; box-shadow:0 5px 24px #1820330b; }
@@ -39,6 +40,8 @@ td { height:88px; border-radius:5px; vertical-align:middle; }
 .mon { background:#eaf2ff; } .tue { background:#fff0e8; } .wed { background:#e9f7ef; } .thu { background:#f4edff; } .fri { background:#fff6d9; } .sat { background:#e8f6f7; } .sun { background:#fcecf1; }
 .day.mon { background:#d9e7ff; } .day.tue { background:#ffdfd0; } .day.wed { background:#d5efdf; } .day.thu { background:#e7d9ff; } .day.fri { background:#ffedb5; } .day.sat { background:#cfecee; } .day.sun { background:#f6d7e2; }
 .holiday-cell { background:#fcecf1; color:#a83c61; font-size:19px; font-weight:800; letter-spacing:2px; height:88px; border-radius:5px; }
+.lunch-break-col { width:30px; min-width:30px; max-width:30px; padding:2px !important; background:#fff1d8 !important; border-left:2px solid #e0a43b; border-right:2px solid #e0a43b; color:#80520b !important; }
+.lunch-break-label { display:inline-block; writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; font-size:10px; font-weight:800; letter-spacing:1px; }
 .legend { display:flex; flex-wrap:wrap; gap:15px; margin-top:18px; color:#555; font-size:11px; }
 .legend span { display:flex; align-items:center; gap:6px; }
 .dot { width:10px; height:10px; border-radius:3px; }
@@ -63,6 +66,8 @@ td { height:88px; border-radius:5px; vertical-align:middle; }
  .cell { font-size:12px; font-weight:800; min-height:55px; padding:3px 1px; }
  .cell::placeholder { color:transparent !important; }
  .holiday-cell { height:72px; font-size:17px; }
+ .lunch-break-col { width:22px; min-width:22px; max-width:22px; }
+ .lunch-break-label { font-size:8px; }
  .legend { margin-top:10px; font-size:9px; }
  .note { margin-top:10px; font-size:8px; }
  * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
@@ -77,7 +82,8 @@ td { height:88px; border-radius:5px; vertical-align:middle; }
 <main>
   <div class="toolbar">
     <h2>Weekly timetable preview</h2>
-    <div style="display:flex;gap:9px">
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="lunch-btn" id="lunchButton" onclick="setLunchBreak()">Add Lunch Break</button>
       <button class="reset" onclick="resetTable()">Reset timetable</button>
       <button class="print" onclick="window.print()">Download / Print PDF ↗</button>
     </div>
@@ -121,6 +127,7 @@ const days = [
   ["Sunday","sun"]
 ];
 const tbody = document.getElementById("timetable");
+let lunchBreakAfter = null;
 days.forEach(([day,color]) => {
   const row = document.createElement("tr");
   const heading = document.createElement("th");
@@ -165,6 +172,47 @@ days.forEach(([day,color]) => {
   updateHoliday();
   tbody.appendChild(row);
 });
+function setLunchBreak(){
+  const current = lunchBreakAfter || "";
+  const answer = prompt("Place the lunch break after which period? Enter 1 to 8. Enter 0 to remove it.", current);
+  if(answer === null) return;
+  const value = Number(answer.trim());
+  if(answer.trim() === "0"){
+    lunchBreakAfter = null;
+    renderLunchBreak();
+    return;
+  }
+  if(!Number.isInteger(value) || value < 1 || value > 8){
+    alert("Please enter a period number from 1 to 8, or 0 to remove the lunch break.");
+    return;
+  }
+  lunchBreakAfter = value;
+  renderLunchBreak();
+}
+function renderLunchBreak(){
+  document.querySelectorAll(".lunch-break-col").forEach(el => el.remove());
+  const button = document.getElementById("lunchButton");
+  button.textContent = lunchBreakAfter ? "Change Lunch Break" : "Add Lunch Break";
+  if(!lunchBreakAfter) return;
+
+  const headerRow = document.querySelector("thead tr");
+  const headerCell = document.createElement("th");
+  headerCell.className = "lunch-break-col";
+  headerCell.innerHTML = '<span class="lunch-break-label">LUNCH BREAK</span>';
+  headerRow.insertBefore(headerCell, headerRow.children[lunchBreakAfter + 1] || null);
+
+  [...tbody.rows].forEach(row => {
+    const holidayCell = row.querySelector(".holiday-cell");
+    if(holidayCell){
+      holidayCell.colSpan = 10;
+      return;
+    }
+    const divider = document.createElement("td");
+    divider.className = "lunch-break-col";
+    divider.innerHTML = '<span class="lunch-break-label">LUNCH BREAK</span>';
+    row.insertBefore(divider, row.children[lunchBreakAfter + 1] || null);
+  });
+}
 function resetTable(){
   if(!confirm("Clear the entire timetable?")) return;
   document.querySelectorAll(".cell,.meta input").forEach(el => el.value = "");
