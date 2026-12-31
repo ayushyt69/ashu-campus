@@ -37,17 +37,33 @@ textarea{min-height:116px;resize:vertical;line-height:1.6}
 .submit:hover{background:#ae414a;transform:translateY(-2px)}
 .submit:disabled{opacity:.65;cursor:wait;transform:none}
 .pay-panel{margin:22px 0 18px;padding:19px;border:1px solid #f0d6d8;background:#fffafa;border-radius:13px}
-.pay-panel h3{margin:0 0 7px;font-size:14px}
-.pay-panel p{margin:0;color:#777;font-size:11px;line-height:1.65}
-.pay-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:49px;margin:14px 0 9px;border-radius:9px;background:#c6535b;color:#fff;text-decoration:none;font-size:12px;font-weight:850;letter-spacing:.2px}
+.pay-panel h3{margin:0 0 9px;font-size:15px;font-weight:800;color:#292929}
+.pay-panel .payment-intro{margin:0 0 15px;color:#555;font-size:13px;line-height:1.65}
+.pay-panel .payment-note{margin:13px 0 0;color:#666;font-size:12px;line-height:1.65}
+.pay-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:49px;margin:14px 0 10px;border-radius:9px;background:#c6535b;color:#fff;text-decoration:none;font-size:12px;font-weight:850;letter-spacing:.2px}
 .pay-button:hover{background:#ae414a}
-.upi-id{text-align:center;font-size:11px;color:#666}
-.upload-box{padding:16px;border:1px dashed #d9b7ba;border-radius:10px;background:#fffafa}
-.upload-box input{padding:10px;background:#fff}
-.file-preview{display:none;margin-top:12px;max-width:100%;max-height:220px;border-radius:8px;border:1px solid #eee}
+.upi-id{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:11px 12px;background:#fff;border:1px solid #eee;border-radius:8px;font-size:11px;color:#777}
+.upi-id strong{color:#333;overflow-wrap:anywhere}
+.upload-description{font-size:12px;line-height:1.6;color:#666;margin:-1px 0 11px}
+.upload-box{position:relative;min-height:154px;padding:20px 14px;border:1.5px dashed #d9aeb1;border-radius:11px;background:#fffafa;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;cursor:pointer;transition:background .2s,border-color .2s}
+.upload-box:hover,.upload-box:focus-within{background:#fff4f4;border-color:#c6535b}
+.upload-box input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
+.upload-icon{width:34px;height:34px;margin-bottom:4px;color:#c6535b;pointer-events:none}
+.upload-title{font-size:13px;font-weight:800;color:#333;pointer-events:none}
+.upload-subtitle{font-size:11px;color:#888;pointer-events:none}
+.file-preview{display:none;margin-top:10px;max-width:100%;max-height:180px;border-radius:8px;border:1px solid #eee;object-fit:contain;pointer-events:none}
 .file-help{font-size:10px;color:#888;line-height:1.6;margin:8px 0 0}
-.payment-check{display:flex;gap:9px;align-items:flex-start;margin:15px 0 0;font-size:11px;line-height:1.6;color:#555}
-.payment-check input{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:#c6535b}
+.upload-limits strong{color:#c6535b;font-weight:750}
+.selected-file-name{margin:7px 0 0;font-size:11px;color:#555;overflow-wrap:anywhere}
+.payment-confirmation{display:flex;align-items:center;gap:10px;margin:15px 0 19px;padding:10px 12px;background:#fff;border:1px solid #e8dfe0;border-radius:8px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(198,83,91,.025);transition:background .2s,border-color .2s}
+.payment-confirmation:hover{background:#fffafa;border-color:#e5bfc1}
+.payment-confirmation:has(input:checked){background:#fff8f8;border-color:#e5bfc1}
+.payment-confirmation input{appearance:none;-webkit-appearance:none;width:19px;height:19px;flex:0 0 19px;margin:0;border:1.7px solid #b8a2a3;border-radius:5px;background:#fff;position:relative;cursor:pointer}
+.payment-confirmation input:checked{background:#c6535b;border-color:#c6535b}
+.payment-confirmation input:checked:after{content:"";position:absolute;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;left:6px;top:2px;transform:rotate(45deg)}
+.confirmation-copy{font-size:11px;line-height:1.55;color:#454545;font-weight:500}
+.confirmation-amount{color:#c6535b;font-weight:800}
+.confirmation-verification{color:#333;font-weight:700}
 
 .form-note{display:flex;gap:11px;align-items:flex-start;text-align:left;margin:16px 0 0;padding:14px 15px;border:1px solid #f0d9b4;border-radius:12px;background:linear-gradient(135deg,#fffaf1,#fff5e7);color:#705a3b;font-size:12px;line-height:1.65}
 .form-note:before{content:"i";flex:0 0 23px;width:23px;height:23px;display:grid;place-items:center;border-radius:8px;background:#ffebc9;color:#9a6012;font-size:15px;font-weight:900;font-style:normal}
@@ -219,20 +235,28 @@ body.submission-focus #submissionState.success .success-mark::after{
       <div class="section-title">Payment</div>
       <div class="pay-panel">
         <h3>Pay the application-writing fee</h3>
-        <p>Pay ₹10 using any available UPI app. Your UPI app will open with the amount and payment details prefilled.</p>
+        <p class="payment-intro">Pay ₹10 using any available UPI app. Your UPI app will open with the amount and payment details prefilled.</p>
         <a class="pay-button" id="payButton" href="upi://pay?pa=ayushanand9912%40okicici&pn=ASHU.CAMPUS&am=10&cu=INR&tn=Application%20Writing">Pay ₹10 using UPI</a>
-        <div class="upi-id">UPI ID: <strong>ayushanand9912@okicici</strong></div>
-        <p class="file-help">Complete the payment, return to this page, and upload its screenshot below. Payment will be verified manually before your application is prepared.</p>
+        <div class="upi-id"><span>UPI ID:</span> <strong>ayushanand9912@okicici</strong></div>
+        <p class="payment-note">Complete the payment, return to this page, and upload its screenshot below. Payment will be verified manually before your application is prepared.</p>
       </div>
       <div class="field">
         <label for="paymentScreenshot">Payment screenshot <span class="required">*</span></label>
-        <div class="upload-box">
+        <p class="upload-description">Upload a clear screenshot showing the payment details.</p>
+        <label class="upload-box" for="paymentScreenshot">
+          <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <span class="upload-title">Choose payment screenshot</span>
+          <span class="upload-subtitle">Tap anywhere in this area to browse files</span>
           <input id="paymentScreenshot" name="paymentScreenshot" type="file" accept="image/jpeg,image/png,image/webp" required>
           <img id="screenshotPreview" class="file-preview" alt="Payment screenshot preview">
-          <p class="file-help">Upload a clear screenshot showing the payment details. JPG, PNG or WEBP; maximum 4 MB.</p>
-        </div>
+        </label>
+        <p class="file-help upload-limits">Accepted: JPG, PNG or WEBP <strong>· Maximum file size: 4 MB</strong></p>
+        <p id="selectedFileName" class="selected-file-name" aria-live="polite"></p>
       </div>
-      <label class="confirm"><input id="confirmation" name="confirmation" type="checkbox" required><span>I confirm that the application details are correct and that I have made the ₹10 payment. I understand that payment will be manually verified.</span></label>
+      <label class="payment-confirmation" for="confirmation">
+        <input id="confirmation" name="confirmation" type="checkbox" required>
+        <span class="confirmation-copy">I confirm that the application details are correct and that I have made the <strong class="confirmation-amount">₹10 payment</strong>. I understand that payment will be <strong class="confirmation-verification">manually verified</strong>.</span>
+      </label>
       <button class="submit" id="submitButton" type="submit">Submit Application & Payment Proof →</button>
       <p class="form-note">Your application details and screenshot will be sent to ASHU.CAMPUS for review. Do not submit more than once.</p>
       <div class="status" id="status" role="status" aria-live="polite"></div>
@@ -255,10 +279,12 @@ body.submission-focus #submissionState.success .success-mark::after{
   let pollStarted=false;
   let submissionStage="form validation";
 
+  const selectedFileName=document.getElementById("selectedFileName");
   screenshotInput.addEventListener("change",function(){
     const file=screenshotInput.files[0];
     preview.style.display="none";
     preview.removeAttribute("src");
+    selectedFileName.textContent="";
     if(!file)return;
     if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
       screenshotInput.value="";
@@ -274,6 +300,7 @@ body.submission-focus #submissionState.success .success-mark::after{
     }
     preview.src=URL.createObjectURL(file);
     preview.style.display="block";
+    selectedFileName.textContent="Selected: "+file.name;
     status.className="status";
     status.textContent="Screenshot attached. Complete the form to submit.";
   });
