@@ -788,6 +788,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
       <button class="service-card" data-id="cv" style="--accent:#b8a9ed"><span class="card-top"><i class="service-icon"><i class="icon-cv"></i></i><span class="card-number">07</span><span class="selected-label">SELECTED</span></span><span class="service-title">CV / Resume</span><span class="service-subtitle">Professional first impressions</span><span class="service-price">₹129</span></button>
       <button class="service-card" data-id="poster" style="--accent:#e6a7d7"><span class="card-top"><i class="service-icon"><i class="icon-poster"></i></i><span class="card-number">08</span><span class="selected-label">SELECTED</span></span><span class="service-title">Poster Presentation</span><span class="service-subtitle">Academic posters, made clear</span><span class="service-price">₹159</span></button>
       <button class="service-card" data-id="custom" style="--accent:#a9d9c4"><span class="card-top"><i class="service-icon"><i class="icon-custom"></i></i><span class="card-number">09</span><span class="selected-label">SELECTED</span></span><span class="service-title">Custom Request</span><span class="service-subtitle">Something different in mind?</span><span class="service-price">Contact for pricing</span></button>
+      <button class="service-card" data-id="application" style="--accent:#ef9a9a"><span class="card-top"><i class="service-icon" aria-hidden="true">✉</i><span class="card-number">10</span><span class="selected-label">SELECTED</span></span><span class="service-title">Application Writing</span><span class="service-subtitle">Formal applications, made easy</span><span class="service-price">₹10 / Application</span></button>
     </div>
   </section>
   <div class="action-area"><button class="continue-btn" id="continueBtn" disabled>Choose a service to continue <span class="arrow">→</span></button><div class="cta-caption" id="ctaCaption">Explore our services</div></div>
@@ -866,7 +867,7 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
  function cv(t){ctx.save();ctx.translate(320,210);rr(-105,-130,210,260,9,"#fff","#ddd");rr(-105,-130,210,73,9,"#f1f1f1");dot(-65,-94,20,"#d5d5d5");dot(-65,-101,8,"#fff");rr(-34,-110,105,8,3,"#222");rr(-34,-92,70,5,3,"#c9ed65");for(let i=0;i<3;i++){const y=-37+i*54;rr(-85,y,68,5,3,"#222");ln(-85,y+15,85,y+15,"#ddd",3);ln(-85,y+29,65,y+29,"#ddd",3)}rr(-85,112,170,5,3,"#eee");rr(-85,112,170*(.5+.5*Math.sin(t)),5,3,"#c9ed65");ctx.restore()}
  function custom(t){ctx.save();ctx.translate(320,210);[[Math.cos(t*.8)*85,Math.sin(t*.8)*85,"#c9ed65",19],[Math.cos(-t*.7+2)*90,Math.sin(-t*.7+2)*90,"#a18ae0",17],[Math.cos(t*.6+4)*100,Math.sin(t*.6+4)*100,"#e8a16f",18],[Math.cos(-t*.9+5)*70,Math.sin(-t*.9+5)*70,"#ddd",15]].forEach(p=>dot(p[0],p[1],p[3],p[2]));const s=1+Math.sin(t*2)*.06;ctx.scale(s,s);rr(-38,-38,76,76,17,"#202020");ctx.font="bold 42px Arial";ctx.fillStyle="#c9ed65";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("+",0,1);ctx.restore()}
  function poster(t){ctx.save();ctx.translate(320,210);ctx.rotate(-.025);rr(-112,-135,224,270,10,"#fff","#d9d9d9");rr(-112,-135,224,47,10,"#faedf7");rr(-92,-116,75,7,3,"#bd78ad");rr(-92,-101,125,4,2,"#d8c5d4");rr(-92,-70,118,62,6,"#f7e8f3");dot(-54,-40,18,"#bd78ad");dot(-54,-40,8,"#fff");rr(42,-69,48,7,3,"#bd78ad");rr(42,-53,38,5,3,"#e5d7e2");rr(42,-40,52,5,3,"#e5d7e2");rr(-92,10,184,7,3,"#333");for(let i=0;i<4;i++){rr(-92,29+i*20,105+(i%2)*35,4,2,"#dedede")}rr(32,24,60,72,5,"#faedf7");const heights=[22,39,29,51];for(let i=0;i<4;i++){const h=heights[i]*(.9+.1*Math.sin(t*2+i));rr(39+i*12,88-h,8,h,2,i===3?"#bd78ad":"#d7b4d0")}ln(36,90,88,90,"#d8c5d4",2);ctx.restore();ctx.save();ctx.translate(320+Math.sin(t*1.4)*118,210+Math.cos(t*1.1)*145);dot(0,0,8,"#c9ed65");ctx.restore();ctx.save();ctx.translate(320+Math.cos(t*1.1)*145,210+Math.sin(t*1.4)*105);dot(0,0,5,"#e8a16f");ctx.restore()}
- const drawings={ppt,word,assignment,report,design,certificate,cv,poster,custom};
+ const drawings={ppt,word,assignment,report,design,certificate,cv,poster,custom,application:word};
  window.ashuDrawSelect=function(id){if(!(id in drawings))return;showcaseMode=false;selectedArt=id;transition=performance.now()};
  window.ashuDrawShowcase=function(){showcaseMode=true;showcaseIndex=0;selectedArt=showcaseOrder[showcaseIndex];nextShowcaseAt=performance.now()+3500;transition=performance.now()};
  function animate(now){
@@ -886,7 +887,8 @@ const services={
  design:{title:"Graphic Design",subtitle:"Choose the design you need.",price:99,options:["Event Poster","Banner","Invitation","Social Media Design","Other Design"]},
  certificate:{title:"Certificates",subtitle:"Choose a template from the gallery or submit your requirements manually.",price:49,options:[]},
  cv:{title:"CV / Resume Designing",subtitle:"Choose the resume format that matches your current career stage.",options:["Fresher Resume","Internship Resume","Experienced Professional Resume","Academic CV"]},
- poster:{title:"Poster Presentation",subtitle:"Choose how you would like your academic poster prepared.",price:159,options:["Poster Design Only","Poster + Presentation Script"]}
+ poster:{title:"Poster Presentation",subtitle:"Choose how you would like your academic poster prepared.",price:159,options:["Poster Design Only","Poster + Presentation Script"]},
+ application:{title:"Application Writing",subtitle:"Get a formal, print-ready application prepared from your own explanation.",price:10,options:[]}
 };
 
 const hints={
@@ -901,8 +903,8 @@ const hints={
 
 let homeSelection=null;
 function renderHomeSelector(){
- const names={ppt:"PPT",word:"Word Documents",assignment:"Assignments",report:"Reports",design:"Graphic Design",certificate:"Certificates",cv:"Resume",poster:"Poster Presentation",custom:"Custom Request"};
- const descriptions={ppt:"Presentation design",word:"Clean and structured files",assignment:"Academic work made easier",report:"Research and documentation",design:"Creative visual content",certificate:"Custom certificate layouts",cv:"Professional first impressions",poster:"Academic poster design",custom:"Your idea, your requirements"};
+ const names={ppt:"PPT",word:"Word Documents",assignment:"Assignments",report:"Reports",design:"Graphic Design",certificate:"Certificates",cv:"Resume",poster:"Poster Presentation",custom:"Custom Request",application:"Application Writing"};
+ const descriptions={ppt:"Presentation design",word:"Clean and structured files",assignment:"Academic work made easier",report:"Research and documentation",design:"Creative visual content",certificate:"Custom certificate layouts",cv:"Professional first impressions",poster:"Academic poster design",custom:"Your idea, your requirements",application:"Formal applications, made easy"};
  const buttons=document.querySelectorAll(".service-card");
  buttons.forEach(button=>{
   button.addEventListener("click",()=>{
@@ -1078,10 +1080,11 @@ function goHome(){
 }
 function goServices(){if(homeSelection){openService(homeSelection);return;}document.querySelector(".services-wrap")?.scrollIntoView({behavior:"smooth",block:"center"});}
 function servicePriceLabel(key){
- const labels={ppt:"₹99 / 10 Slides",word:"₹49 / 20 Pages",assignment:"₹99 / 20 Pages",report:"₹99 / 20 Pages",design:"₹99",certificate:"₹49",cv:"₹129",poster:"₹159",custom:"Contact for pricing"};
+ const labels={ppt:"₹99 / 10 Slides",word:"₹49 / 20 Pages",assignment:"₹99 / 20 Pages",report:"₹99 / 20 Pages",design:"₹99",certificate:"₹49",cv:"₹129",poster:"₹159",custom:"Contact for pricing",application:"₹10 / Application"};
  return labels[key]||"Contact for pricing";
 }
 function openService(key){
+ if(key==="application"){window.location.href="application-writing.html";return;}
  currentService=key;selectedOption=key==="custom"?"Custom Request":"";cvInputMode="";answers={};selectedFiles=[];summaryMarkup="";
  const service=services[key];
  document.getElementById("pageTitle").textContent=key==="custom"?"Custom Request":service.title;
@@ -1100,7 +1103,7 @@ function openService(key){
   certificate:["✧","CERTIFICATES","A polished design for genuine achievements.","Certificate title","Recipient details","Seal & signature","✦ Thoughtful details","✓ Print ready"],
   cv:["▤","CV / RESUME","Present your experience with clarity.","Profile & skills","Education","Experience","✦ ATS-aware layout","✓ Career ready"],
   poster:["▧","ACADEMIC POSTER","Turn your topic into a clear visual story.","Research topic","Key findings","Visual layout","✦ Clear information","✓ Ready to present"],
-  custom:["✦","CUSTOM REQUEST","A solution shaped around your needs.","Your idea","Requirements","Next steps","✦ Your brief","✓ Let's discuss"]
+  custom:["✦","CUSTOM REQUEST","A solution shaped around your needs.","Your idea","Requirements","Next steps","✦ Your brief","✓ Let's discuss"],application:["✉","APPLICATION WRITING","Your words, professionally structured.","Student details","Application subject","Print-ready PDF","✦ Clear wording","✓ Ready to print"]
  };
  const d=config[key]||config.custom;
  const art=document.getElementById("serviceSideArt");
