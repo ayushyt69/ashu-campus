@@ -230,15 +230,19 @@ function renderLunchBreak(){
   headerRow.insertBefore(headerCell, headerRow.children[lunchBreakAfter + 1] || null);
 
   const rows = [...tbody.rows];
+  const isHolidayRow = row => {
+    const holidayCell = row.querySelector(".holiday-cell");
+    return holidayCell && holidayCell.style.display !== "none";
+  };
   let firstSegment = true;
   let index = 0;
   while(index < rows.length){
-    if(rows[index].querySelector(".holiday-cell")){
+    if(isHolidayRow(rows[index])){
       index++;
       continue;
     }
     const segmentStart = index;
-    while(index < rows.length && !rows[index].querySelector(".holiday-cell")) index++;
+    while(index < rows.length && !isHolidayRow(rows[index])) index++;
     const segmentLength = index - segmentStart;
     const pillarCell = document.createElement("td");
     pillarCell.className = "lunch-break-pillar";
