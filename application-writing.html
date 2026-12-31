@@ -143,6 +143,7 @@ footer strong{color:#333}
   const button=document.getElementById("submitButton");
   const status=document.getElementById("status");
   const submissionState=document.getElementById("submissionState");
+  const feeLine=document.querySelector(".fee-line");
   const screenshotInput=document.getElementById("paymentScreenshot");
   const preview=document.getElementById("screenshotPreview");
   const MAX_FILE_SIZE=4*1024*1024;
@@ -221,6 +222,7 @@ footer strong{color:#333}
 
   function showProcessing(){
     form.style.display="none";
+    feeLine.style.display="none";
     submissionState.style.display="block";
     submissionState.className="processing";
     submissionState.innerHTML='<div class="state-spinner"></div><div class="state-pill"><span class="state-dot"></span> SUBMISSION IN PROGRESS</div><h2>Sending your application</h2><p>Your application details and payment screenshot are being sent to <strong>ASHU.CAMPUS</strong>...</p><div class="state-progress"><span></span></div><div class="state-wait">Please wait while we complete this step</div>';
@@ -228,6 +230,7 @@ footer strong{color:#333}
 
   function showConfirmed(){
     form.style.display="none";
+    feeLine.style.display="none";
     submissionState.style.display="block";
     submissionState.className="success";
     submissionState.innerHTML='<div class="success-mark">✓</div><h2>Application submitted successfully!</h2><p>Your application details and payment screenshot have been submitted successfully.</p><p>Your payment will now be verified manually. Once your payment is confirmed, your application will be prepared and the completed PDF will be delivered to your registered email address.</p><p><strong>Thank you for choosing ASHU.CAMPUS!</strong></p><a class="home-btn" href="index.html">Back to ASHU.CAMPUS</a>';
@@ -357,6 +360,11 @@ footer strong{color:#333}
       showConfirmed();
     }catch(error){
       console.error("Application submission failed:",error);
+      submissionState.style.display="none";
+      submissionState.className="hidden";
+      submissionState.innerHTML="";
+      form.style.display="block";
+      feeLine.style.display="flex";
       button.disabled=false;
       button.textContent="Try Again →";
       status.className="status error";
