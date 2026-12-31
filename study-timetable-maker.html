@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Timetable Maker | ASHU.CAMPUS</title>
+<style>
+:root{--red:#e53935;--red-dark:#c62828;--light:#fff1f0;--text:#242424;--muted:#777;--border:#eee;--bg:#fafafa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:#fff;padding:17px 6%;border-bottom:1px solid var(--border)}
+.brand{font-size:21px;font-weight:800;color:var(--red)}.brand span{color:#222}
+.container{max-width:1100px;margin:35px auto;padding:0 18px}
+.intro{margin-bottom:25px}.intro h1{font-size:29px;margin:0 0 9px}.intro p{color:var(--muted);margin:0;line-height:1.5}
+.panel{background:#fff;border:1px solid var(--border);border-radius:15px;padding:22px;margin-bottom:22px}
+.panel h2{font-size:19px;margin:0 0 18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;font-size:14px;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--red)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{border:0;border-radius:9px;padding:12px 17px;font-size:14px;font-weight:700;cursor:pointer}
+.primary{background:var(--red);color:#fff}.primary:hover{background:var(--red-dark)}
+.secondary{background:var(--light);color:var(--red-dark)}.neutral{background:#f1f1f1;color:#333}.delete{color:#c62828;background:#fff0ef}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{border:1px solid var(--border);padding:12px;text-align:left;vertical-align:top;font-size:13px}
+th{background:var(--light);color:var(--red-dark)}td.day{font-weight:700;background:#fafafa;width:100px}
+.entry{background:#fff5f4;border-left:3px solid var(--red);border-radius:6px;padding:9px;margin-bottom:7px;min-width:120px}
+.entry strong{display:block;margin-bottom:5px;font-size:13px}.entry small{display:block;color:#666;line-height:1.5}
+.entry-actions{display:flex;gap:5px;margin-top:7px}.entry-actions button{padding:5px 8px;font-size:11px}
+.empty{color:#aaa;font-size:12px}
+.notice{display:none;padding:12px;margin-top:14px;border-radius:8px;font-size:13px;line-height:1.5}
+.notice.error{display:block;background:#fff0ef;color:#b42318}.notice.success{display:block;background:#effaf1;color:#247a35}
+footer{text-align:center;padding:25px 15px;color:#777;font-size:12px;line-height:1.8}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.intro h1{font-size:24px}.panel{padding:16px}.actions button{flex:1}}
+@media print{body{background:#fff}header{padding:10px 0}.container{margin:15px auto;padding:0}.panel.form-panel,.actions,.entry-actions,footer{display:none!important}.panel{border:0;padding:0}table{min-width:0}th,td{font-size:10px;padding:7px}.entry{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="brand">ASHU<span>.CAMPUS</span></div></header>
+<main class="container">
+<section class="intro"><h1>Study Timetable Maker</h1><p>Create and organise your weekly college or study timetable in one place.</p></section>
+<section class="panel form-panel">
+<h2 id="formTitle">Add a timetable entry</h2>
+<form id="timetableForm">
+<div class="form-grid">
+<div class="field"><label for="day">Day</label><select id="day" required><option value="">Select day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+<div class="field"><label for="subject">Subject / Activity</label><input id="subject" type="text" placeholder="e.g. Mathematics" required></div>
+<div class="field"><label for="startTime">Start time</label><input id="startTime" type="time" required></div>
+<div class="field"><label for="endTime">End time</label><input id="endTime" type="time" required></div>
+<div class="field"><label for="teacher">Teacher / Description (optional)</label><input id="teacher" type="text" placeholder="e.g. Prof. Sharma"></div>
+<div class="field"><label for="room">Room / Location (optional)</label><input id="room" type="text" placeholder="e.g. Room 204"></div>
+</div>
+<div id="notice" class="notice"></div>
+<div class="actions"><button type="submit" class="primary" id="submitBtn">Add to timetable</button><button type="button" class="neutral" id="cancelBtn" style="display:none" onclick="resetForm()">Cancel edit</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Weekly timetable</h2>
+<div class="actions" style="margin-top:0;margin-bottom:17px"><button class="secondary" onclick="window.print()">Print / Save PDF</button><button class="neutral" onclick="clearTimetable()">Clear timetable</button></div>
+<div class="table-wrap"><table><thead><tr><th>Day</th><th>Schedule</th></tr></thead><tbody id="timetableBody"></tbody></table></div>
+</section>
+</main>
+<footer>Made with love by Ashu for students.<br>© 2026 ASHU.CAMPUS. All rights reserved.</footer>
+<script>
+const STORAGE_KEY="ashuCampusStudyTimetable";
+const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+let entries=[],editingId=null;
+const form=document.getElementById("timetableForm"),notice=document.getElementById("notice");
+function loadTimetable(){try{const saved=localStorage.getItem(STORAGE_KEY);entries=saved?JSON.parse(saved):[];if(!Array.isArray(entries))entries=[]}catch{entries=[]}renderTimetable()}
+function saveTimetable(){localStorage.setItem(STORAGE_KEY,JSON.stringify(entries))}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]))}
+function formatTime(time){const [hours,minutes]=time.split(":");const date=new Date();date.setHours(Number(hours),Number(minutes));return date.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
+function showNotice(message,type="error"){notice.textContent=message;notice.className="notice "+type}
+function hideNotice(){notice.textContent="";notice.className="notice"}
+form.addEventListener("submit",event=>{
+event.preventDefault();
+const day=document.getElementById("day").value,subject=document.getElementById("subject").value.trim(),start=document.getElementById("startTime").value,end=document.getElementById("endTime").value,teacher=document.getElementById("teacher").value.trim(),room=document.getElementById("room").value.trim();
+hideNotice();
+if(!day||!subject||!start||!end){showNotice("Please fill in all required fields.");return}
+if(start>=end){showNotice("End time must be later than start time.");return}
+const clash=entries.some(item=>item.day===day&&item.id!==editingId&&start<item.end&&end>item.start);
+if(clash){showNotice("Time clash detected! Another activity is already scheduled during this period.");return}
+const entry={id:editingId||(Date.now().toString()+Math.random().toString(16).slice(2)),day,subject,start,end,teacher,room};
+if(editingId){const index=entries.findIndex(item=>item.id===editingId);if(index!==-1)entries[index]=entry}else entries.push(entry);
+saveTimetable();renderTimetable();resetForm();showNotice("Timetable updated successfully!","success");
+});
+function renderTimetable(){
+const body=document.getElementById("timetableBody");
+body.innerHTML=days.map(day=>{
+const dayEntries=entries.filter(item=>item.day===day).sort((a,b)=>a.start.localeCompare(b.start));
+const content=dayEntries.length?dayEntries.map(item=>`<div class="entry"><strong>${escapeHTML(item.subject)}</strong><small>${formatTime(item.start)} – ${formatTime(item.end)}</small>${item.teacher?`<small>${escapeHTML(item.teacher)}</small>`:""}${item.room?`<small>${escapeHTML(item.room)}</small>`:""}<div class="entry-actions"><button class="secondary" onclick="editEntry('${item.id}')">Edit</button><button class="delete" onclick="deleteEntry('${item.id}')">Delete</button></div></div>`).join(""):'<span class="empty">No activities scheduled</span>';
+return `<tr><td class="day">${day}</td><td>${content}</td></tr>`;
+}).join("");
+}
+function editEntry(id){const item=entries.find(entry=>entry.id===id);if(!item)return;editingId=id;document.getElementById("day").value=item.day;document.getElementById("subject").value=item.subject;document.getElementById("startTime").value=item.start;document.getElementById("endTime").value=item.end;document.getElementById("teacher").value=item.teacher;document.getElementById("room").value=item.room;document.getElementById("formTitle").textContent="Edit timetable entry";document.getElementById("submitBtn").textContent="Save changes";document.getElementById("cancelBtn").style.display="inline-block";hideNotice();document.querySelector(".form-panel").scrollIntoView({behavior:"smooth"})}
+function deleteEntry(id){if(!confirm("Delete this timetable entry?"))return;entries=entries.filter(item=>item.id!==id);saveTimetable();renderTimetable();if(editingId===id)resetForm()}
+function resetForm(){form.reset();editingId=null;document.getElementById("formTitle").textContent="Add a timetable entry";document.getElementById("submitBtn").textContent="Add to timetable";document.getElementById("cancelBtn").style.display="none";hideNotice()}
+function clearTimetable(){if(!entries.length){alert("Your timetable is already empty.");return}if(!confirm("Are you sure you want to clear your entire timetable?"))return;entries=[];saveTimetable();renderTimetable();resetForm()}
+loadTimetable();
+</script>
+</body>
+</html>
