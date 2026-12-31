@@ -177,7 +177,7 @@ footer strong{color:#333}
       },12000);
       window[callbackName]=function(result){
         cleanup();
-        if(result&&result.success&&/^AC-\\d{4}$/.test(result.orderId)){
+        if(result&&result.success&&/^AC-\d{4}$/.test(result.orderId)){
           resolve(result.orderId);
         }else{
           reject(new Error("Could not generate an order ID."));
