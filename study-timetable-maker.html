@@ -103,14 +103,14 @@ td { height:88px; border-radius:5px; vertical-align:middle; }
     <div class="table-wrap">
       <table>
         <colgroup id="tableColumns">
-          <col style="width:7%">
-          <col style="width:10.333%"><col style="width:10.333%"><col style="width:10.333%"><col style="width:10.333%"><col style="width:10.333%"><col style="width:10.333%"><col style="width:10.333%"><col style="width:10.333%"><col style="width:10.333%">
+          <col style="width:8%">
+          <col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%">
         </colgroup>
         <thead><tr>
           <th>DAY</th>
           <th>PERIOD 1</th><th>PERIOD 2</th><th>PERIOD 3</th>
           <th>PERIOD 4</th><th>PERIOD 5</th><th>PERIOD 6</th>
-          <th>PERIOD 7</th><th>PERIOD 8</th><th>PERIOD 9</th>
+          <th>PERIOD 7</th><th>PERIOD 8</th>
         </tr></thead>
         <tbody id="timetable"></tbody>
       </table>
@@ -154,7 +154,7 @@ days.forEach(([day,color]) => {
   row.appendChild(heading);
 
   const periodCells = [];
-  for(let i=1;i<=9;i++){
+  for(let i=1;i<=8;i++){
     const td = document.createElement("td");
     td.className = color;
     const input = document.createElement("textarea");
@@ -168,7 +168,7 @@ days.forEach(([day,color]) => {
 
   const holiday = document.createElement("td");
   holiday.className = "holiday-cell";
-  holiday.colSpan = 9;
+  holiday.colSpan = 8;
   holiday.textContent = "HOLIDAY";
   row.appendChild(holiday);
 
@@ -182,7 +182,7 @@ days.forEach(([day,color]) => {
 });
 function setLunchBreak(){
   const current = lunchBreakAfter || "";
-  const answer = prompt("Place the lunch break after which period? Enter 1 to 8. Enter 0 to remove it.", current);
+  const answer = prompt("Place the lunch break after which period? Enter 1 to 7. Enter 0 to remove it.", current);
   if(answer === null) return;
   const value = Number(answer.trim());
   if(answer.trim() === "0"){
@@ -190,8 +190,8 @@ function setLunchBreak(){
     renderLunchBreak();
     return;
   }
-  if(!Number.isInteger(value) || value < 1 || value > 8){
-    alert("Please enter a period number from 1 to 8, or 0 to remove the lunch break.");
+  if(!Number.isInteger(value) || value < 1 || value > 7){
+    alert("Please enter a period number from 1 to 7, or 0 to remove the lunch break.");
     return;
   }
   lunchBreakAfter = value;
@@ -205,22 +205,22 @@ function renderLunchBreak(){
   const columns = document.getElementById("tableColumns");
   columns.replaceChildren();
   const dayCol = document.createElement("col");
-  dayCol.style.width = "7%";
+  dayCol.style.width = lunchBreakAfter ? "8%" : "8%";
   columns.appendChild(dayCol);
-  for(let i=1;i<=9;i++){
+  for(let i=1;i<=8;i++){
     const periodCol = document.createElement("col");
-    periodCol.style.width = lunchBreakAfter ? "9.333%" : "10.333%";
+    periodCol.style.width = lunchBreakAfter ? "10%" : "11.5%";
     columns.appendChild(periodCol);
     if(lunchBreakAfter === i){
       const lunchCol = document.createElement("col");
-      lunchCol.style.width = "9%";
+      lunchCol.style.width = "12%";
       columns.appendChild(lunchCol);
     }
   }
 
   [...tbody.rows].forEach(row => {
     const holidayCell = row.querySelector(".holiday-cell");
-    if(holidayCell) holidayCell.colSpan = lunchBreakAfter ? 10 : 9;
+    if(holidayCell) holidayCell.colSpan = lunchBreakAfter ? 9 : 8;
   });
   if(!lunchBreakAfter) return;
 
@@ -242,6 +242,7 @@ function renderLunchBreak(){
     const segmentLength = index - segmentStart;
     const pillarCell = document.createElement("td");
     pillarCell.className = "lunch-break-pillar";
+    pillarCell.style.display = "table-cell";
     pillarCell.rowSpan = segmentLength;
     if(firstSegment){
       pillarCell.innerHTML = '<span class="lunch-break-label">LUNCH BREAK</span>';
