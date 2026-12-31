@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Image to PDF Converter | ASHU.CAMPUS</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--red:#e53935;--red-dark:#c92d2a;--red-light:#fff0ef;--ink:#202020;--muted:#777;--border:#e8e8e8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fafafa;color:var(--ink)}
+header{background:#fff;padding:17px 6%;border-bottom:1px solid var(--border);font-weight:900;font-size:20px}
+header span{color:var(--red)}
+.container{max-width:900px;margin:35px auto;padding:0 18px}
+h1{font-size:30px;letter-spacing:-1px;margin:0 0 8px}
+.subtitle{color:var(--muted);line-height:1.6;margin:0 0 25px;font-size:14px}
+.upload-box{background:#fff;border:2px dashed #e2b6b4;border-radius:16px;padding:35px 20px;text-align:center;cursor:pointer;transition:.2s}
+.upload-box:hover,.upload-box.dragover{background:var(--red-light);border-color:var(--red)}
+.upload-icon{font-size:38px;margin-bottom:10px}
+.upload-box h3{margin:5px 0}
+.upload-box p{color:var(--muted);font-size:13px}
+button,select{font:inherit}
+.primary-btn{background:var(--red);color:#fff;border:0;padding:12px 22px;border-radius:9px;font-weight:700;cursor:pointer}
+.primary-btn:hover{background:var(--red-dark)}
+.primary-btn:disabled{opacity:.6;cursor:wait}
+.secondary-btn{background:#fff;border:1px solid var(--border);padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:600}
+.section{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:20px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.section-title h3{margin:0}
+.image-count{color:var(--muted);font-size:13px}
+.image-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}
+.image-card{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;min-width:0}
+.image-card img{width:100%;height:125px;object-fit:contain;background:#f5f5f5;display:block}
+.image-info{padding:9px}
+.image-name{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px}
+.image-actions{display:flex;gap:5px}
+.image-actions button{flex:1;padding:6px 3px;font-size:12px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer}
+.image-actions button:disabled{opacity:.35;cursor:not-allowed}
+.image-actions .delete{color:var(--red)}
+.settings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field select{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:#fff;outline:none}
+.field select:focus{border-color:var(--red)}
+.convert-area{margin-top:20px;text-align:center}
+.convert-btn{width:100%;padding:15px;font-size:16px}
+.status{margin-top:12px;color:var(--muted);font-size:13px;min-height:18px}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:12px;line-height:1.8}
+@media(max-width:550px){h1{font-size:25px}.settings-grid{grid-template-columns:1fr}.section{padding:15px}.container{margin-top:25px}}
+</style>
+</head>
+<body>
+<header>ASHU<span>.</span>CAMPUS</header>
+<main class="container">
+<h1>Image to PDF Converter</h1>
+<p class="subtitle">Convert your photos and images into one PDF document. Upload, arrange and download — all in one place.</p>
+<div class="upload-box" id="dropZone" role="button" tabindex="0" aria-label="Choose images to convert">
+<div class="upload-icon" aria-hidden="true">▧</div>
+<h3>Upload your images</h3>
+<p>Choose JPG, JPEG or PNG files</p>
+<button class="primary-btn" type="button" id="browseBtn">Choose Images</button>
+<input type="file" id="fileInput" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple hidden>
+</div>
+<section class="section">
+<div class="section-title"><h3>Your Images</h3><span class="image-count" id="imageCount">0 images</span></div>
+<div id="imageList" class="image-list"><div class="empty">No images added yet.</div></div>
+<div style="margin-top:15px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="secondary-btn" id="addMoreBtn" type="button">+ Add More Images</button>
+<button class="secondary-btn" id="clearBtn" type="button">Clear All</button>
+</div>
+</section>
+<section class="section">
+<h3 style="margin-top:0;margin-bottom:18px">PDF Settings</h3>
+<div class="settings-grid">
+<div class="field"><label for="pageSize">Page Size</label><select id="pageSize"><option value="a4">A4</option><option value="letter">Letter</option></select></div>
+<div class="field"><label for="orientation">Orientation</label><select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+<div class="field"><label for="margin">Page Margins</label><select id="margin"><option value="0">No Margin</option><option value="5" selected>Small (5 mm)</option><option value="10">Medium (10 mm)</option><option value="15">Large (15 mm)</option></select></div>
+<div class="field"><label for="fitMode">Image Fit</label><select id="fitMode"><option value="contain">Fit Entire Image</option><option value="cover">Fill Page Area</option></select></div>
+</div>
+</section>
+<div class="convert-area">
+<button class="primary-btn convert-btn" id="convertBtn" type="button">Convert to PDF</button>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</div>
+</main>
+<footer>Made with love by Ashu for students.<br>© <span id="year"></span> ASHU.CAMPUS. All rights reserved.</footer>
+<script>
+const fileInput=document.getElementById("fileInput");
+const dropZone=document.getElementById("dropZone");
+const imageList=document.getElementById("imageList");
+const imageCount=document.getElementById("imageCount");
+const statusBox=document.getElementById("status");
+let images=[];
+let nextId=1;
+document.getElementById("year").textContent=new Date().getFullYear();
+function openPicker(){fileInput.click()}
+document.getElementById("browseBtn").addEventListener("click",e=>{e.stopPropagation();openPicker()});
+document.getElementById("addMoreBtn").addEventListener("click",openPicker);
+dropZone.addEventListener("click",e=>{if(e.target!==document.getElementById("browseBtn"))openPicker()});
+dropZone.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPicker()}});
+fileInput.addEventListener("change",e=>{addFiles(e.target.files);fileInput.value=""});
+["dragenter","dragover"].forEach(type=>dropZone.addEventListener(type,e=>{e.preventDefault();dropZone.classList.add("dragover")}));
+["dragleave","drop"].forEach(type=>dropZone.addEventListener(type,e=>{e.preventDefault();dropZone.classList.remove("dragover")}));
+dropZone.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+function addFiles(files){
+ const selected=Array.from(files);
+ if(!selected.length)return;
+ let rejected=0;
+ selected.forEach(file=>{
+  if(!["image/jpeg","image/png"].includes(file.type)){rejected++;return}
+  const reader=new FileReader();
+  reader.onload=event=>{
+   const img=new Image();
+   img.onload=()=>{
+    images.push({id:nextId++,name:file.name,data:event.target.result,width:img.naturalWidth,height:img.naturalHeight});
+    renderImages();
+   };
+   img.onerror=()=>{statusBox.textContent="Could not load: "+file.name};
+   img.src=event.target.result;
+  };
+  reader.onerror=()=>{statusBox.textContent="Could not read: "+file.name};
+  reader.readAsDataURL(file);
+ });
+ statusBox.textContent=rejected?rejected+" unsupported file(s) skipped. Use JPG or PNG.":"";
+}
+function renderImages(){
+ imageCount.textContent=images.length+(images.length===1?" image":" images");
+ imageList.innerHTML="";
+ if(!images.length){imageList.innerHTML='<div class="empty">No images added yet.</div>';return}
+ images.forEach((item,index)=>{
+  const card=document.createElement("div");card.className="image-card";
+  const img=document.createElement("img");img.src=item.data;img.alt=item.name;
+  const info=document.createElement("div");info.className="image-info";
+  const name=document.createElement("div");name.className="image-name";name.title=item.name;name.textContent=(index+1)+". "+item.name;
+  const actions=document.createElement("div");actions.className="image-actions";
+  const up=document.createElement("button");up.type="button";up.textContent="↑";up.title="Move up";up.disabled=index===0;up.addEventListener("click",()=>moveImage(index,-1));
+  const down=document.createElement("button");down.type="button";down.textContent="↓";down.title="Move down";down.disabled=index===images.length-1;down.addEventListener("click",()=>moveImage(index,1));
+  const remove=document.createElement("button");remove.type="button";remove.textContent="✕";remove.title="Remove image";remove.className="delete";remove.addEventListener("click",()=>{images.splice(index,1);renderImages()});
+  actions.append(up,down,remove);info.append(name,actions);card.append(img,info);imageList.appendChild(card);
+ });
+}
+function moveImage(index,direction){const next=index+direction;if(next<0||next>=images.length)return;[images[index],images[next]]=[images[next],images[index]];renderImages()}
+document.getElementById("clearBtn").addEventListener("click",()=>{images=[];renderImages();statusBox.textContent=""});
+function loadImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("Image loading failed"));img.src=src})}
+function imageToJpeg(img,fitMode,boxWidth,boxHeight){
+ const canvas=document.createElement("canvas");
+ if(fitMode==="cover"){
+  const scale=Math.max(boxWidth/img.naturalWidth,boxHeight/img.naturalHeight);
+  const sourceWidth=boxWidth/scale,sourceHeight=boxHeight/scale;
+  const sourceX=(img.naturalWidth-sourceWidth)/2,sourceY=(img.naturalHeight-sourceHeight)/2;
+  canvas.width=Math.max(1,Math.round(sourceWidth));canvas.height=Math.max(1,Math.round(sourceHeight));
+  canvas.getContext("2d").drawImage(img,sourceX,sourceY,sourceWidth,sourceHeight,0,0,canvas.width,canvas.height);
+ }else{
+  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+  const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);
+ }
+ return canvas.toDataURL("image/jpeg",.92);
+}
+document.getElementById("convertBtn").addEventListener("click",async()=>{
+ if(!images.length){statusBox.textContent="Please upload at least one image.";return}
+ if(!window.jspdf||!window.jspdf.jsPDF){statusBox.textContent="PDF library could not load. Check your internet connection.";return}
+ const button=document.getElementById("convertBtn");button.disabled=true;button.textContent="Creating PDF...";
+ try{
+  const size=document.getElementById("pageSize").value;
+  const orientation=document.getElementById("orientation").value;
+  const margin=Number(document.getElementById("margin").value);
+  const fitMode=document.getElementById("fitMode").value;
+  const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({orientation,unit:"mm",format:size,compress:true});
+  const pageWidth=pdf.internal.pageSize.getWidth(),pageHeight=pdf.internal.pageSize.getHeight();
+  const maxWidth=pageWidth-margin*2,maxHeight=pageHeight-margin*2;
+  for(let i=0;i<images.length;i++){
+   statusBox.textContent="Processing image "+(i+1)+" of "+images.length+"...";
+   if(i>0)pdf.addPage();
+   const img=await loadImage(images[i].data);
+   let x,y,width,height;
+   if(fitMode==="cover"){x=margin;y=margin;width=maxWidth;height=maxHeight}
+   else{
+    const scale=Math.min(maxWidth/img.naturalWidth,maxHeight/img.naturalHeight);
+    width=img.naturalWidth*scale;height=img.naturalHeight*scale;
+    x=(pageWidth-width)/2;y=(pageHeight-height)/2;
+   }
+   const data=imageToJpeg(img,fitMode,maxWidth,maxHeight);
+   pdf.addImage(data,"JPEG",x,y,width,height,undefined,"FAST");
+  }
+  pdf.save("ASHU-CAMPUS-Images.pdf");
+  statusBox.textContent="Your PDF is ready!";
+ }catch(error){console.error(error);statusBox.textContent="Something went wrong while creating the PDF. Try fewer or smaller images."}
+ finally{button.disabled=false;button.textContent="Convert to PDF"}
+});
+</script>
+</body>
+</html>
