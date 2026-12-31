@@ -36,6 +36,18 @@ textarea{min-height:116px;resize:vertical;line-height:1.6}
 .submit{width:100%;min-height:53px;border:0;border-radius:10px;background:#c6535b;color:#fff;font-size:12px;font-weight:850;letter-spacing:.3px;cursor:pointer;transition:transform .2s,background .2s}
 .submit:hover{background:#ae414a;transform:translateY(-2px)}
 .submit:disabled{opacity:.65;cursor:wait;transform:none}
+.pay-panel{margin:22px 0 18px;padding:19px;border:1px solid #f0d6d8;background:#fffafa;border-radius:13px}
+.pay-panel h3{margin:0 0 7px;font-size:14px}
+.pay-panel p{margin:0;color:#777;font-size:11px;line-height:1.65}
+.pay-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:49px;margin:14px 0 9px;border-radius:9px;background:#c6535b;color:#fff;text-decoration:none;font-size:12px;font-weight:850;letter-spacing:.2px}
+.pay-button:hover{background:#ae414a}
+.upi-id{text-align:center;font-size:11px;color:#666}
+.upload-box{padding:16px;border:1px dashed #d9b7ba;border-radius:10px;background:#fffafa}
+.upload-box input{padding:10px;background:#fff}
+.file-preview{display:none;margin-top:12px;max-width:100%;max-height:220px;border-radius:8px;border:1px solid #eee}
+.file-help{font-size:10px;color:#888;line-height:1.6;margin:8px 0 0}
+.payment-check{display:flex;gap:9px;align-items:flex-start;margin:15px 0 0;font-size:11px;line-height:1.6;color:#555}
+.payment-check input{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:#c6535b}
 .form-note{text-align:center;font-size:11px;line-height:1.65;color:#888;margin:13px 0 0}
 .status{text-align:center;font-size:12px;color:#777;margin-top:12px;line-height:1.6}
 .status.error{color:#b8323c}
@@ -76,9 +88,25 @@ footer strong{color:#333}
       <div class="field"><label for="subject">Subject of the Application <span class="required">*</span></label><input id="subject" name="subject" type="text" placeholder="Enter the application subject" required></div>
       <div class="field"><label for="applicationDetails">What do you want to request or explain? <span class="required">*</span></label><textarea id="applicationDetails" name="applicationDetails" placeholder="Explain your situation in your own words. Don't worry about formal English or formatting." required></textarea><p class="hint">Share the important facts clearly. We will convert your explanation into a properly structured formal application without changing its meaning.</p></div>
       <div class="field"><label for="additionalInstructions">Additional instructions <span class="optional">(Optional)</span></label><textarea id="additionalInstructions" name="additionalInstructions" placeholder="Add any other details or instructions, if needed."></textarea></div>
-      <label class="confirm"><input id="confirmation" name="confirmation" type="checkbox" required><span>I confirm that the information provided above is correct and agree to the ₹10 application-writing fee.</span></label>
-      <button class="submit" id="submitButton" type="submit">Submit Application Request →</button>
-      <p class="form-note">After submission, ASHU.CAMPUS will review your request and share the next steps for payment and delivery.</p>
+      <div class="section-title">Payment</div>
+      <div class="pay-panel">
+        <h3>Pay the application-writing fee</h3>
+        <p>Pay ₹10 using any available UPI app. Your UPI app will open with the amount and payment details prefilled.</p>
+        <a class="pay-button" id="payButton" href="upi://pay?pa=ayushanand9912%40okicici&pn=ASHU.CAMPUS&am=10&cu=INR&tn=Application%20Writing">Pay ₹10 using UPI</a>
+        <div class="upi-id">UPI ID: <strong>ayushanand9912@okicici</strong></div>
+        <p class="file-help">Complete the payment, return to this page, and upload its screenshot below. Payment will be verified manually before your application is prepared.</p>
+      </div>
+      <div class="field">
+        <label for="paymentScreenshot">Payment screenshot <span class="required">*</span></label>
+        <div class="upload-box">
+          <input id="paymentScreenshot" name="paymentScreenshot" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <img id="screenshotPreview" class="file-preview" alt="Payment screenshot preview">
+          <p class="file-help">Upload a clear screenshot showing the payment details. JPG, PNG or WEBP; maximum 4 MB.</p>
+        </div>
+      </div>
+      <label class="confirm"><input id="confirmation" name="confirmation" type="checkbox" required><span>I confirm that the application details are correct and that I have made the ₹10 payment. I understand that payment will be manually verified.</span></label>
+      <button class="submit" id="submitButton" type="submit">Submit Application & Payment Proof →</button>
+      <p class="form-note">Your application details and screenshot will be sent to ASHU.CAMPUS for review. Do not submit more than once.</p>
       <div class="status" id="status" role="status" aria-live="polite"></div>
     </form>
   </section>
@@ -90,44 +118,108 @@ footer strong{color:#333}
   const form=document.getElementById("applicationForm");
   const button=document.getElementById("submitButton");
   const status=document.getElementById("status");
+  const screenshotInput=document.getElementById("paymentScreenshot");
+  const preview=document.getElementById("screenshotPreview");
+  const MAX_FILE_SIZE=4*1024*1024;
+
+  screenshotInput.addEventListener("change",function(){
+    const file=screenshotInput.files[0];
+    preview.style.display="none";
+    preview.removeAttribute("src");
+    if(!file)return;
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+      screenshotInput.value="";
+      status.className="status error";
+      status.textContent="Please choose a JPG, PNG or WEBP image.";
+      return;
+    }
+    if(file.size>MAX_FILE_SIZE){
+      screenshotInput.value="";
+      status.className="status error";
+      status.textContent="The screenshot must be 4 MB or smaller.";
+      return;
+    }
+    preview.src=URL.createObjectURL(file);
+    preview.style.display="block";
+    status.className="status";
+    status.textContent="Screenshot attached. Complete the form to submit.";
+  });
+
+  function fileToBase64(file){
+    return new Promise(function(resolve,reject){
+      const reader=new FileReader();
+      reader.onload=function(){
+        const result=String(reader.result||"");
+        resolve(result.substring(result.indexOf(",")+1));
+      };
+      reader.onerror=function(){reject(new Error("Could not read the screenshot."));};
+      reader.readAsDataURL(file);
+    });
+  }
+
   form.addEventListener("submit",async function(event){
     event.preventDefault();
     if(!form.reportValidity())return;
-    const payload={
-      email:form.email.value.trim(),
-      fullName:form.fullName.value.trim(),
-      department:form.department.value.trim(),
-      year:form.year.value.trim(),
-      semester:form.semester.value.trim(),
-      rollNumber:form.rollNumber.value.trim(),
-      section:form.section.value.trim(),
-      recipient:form.recipient.value.trim(),
-      subject:form.subject.value.trim(),
-      applicationDetails:form.applicationDetails.value.trim(),
-      additionalInstructions:form.additionalInstructions.value.trim(),
-      confirmation:form.confirmation.checked
-    };
+
+    const screenshot=screenshotInput.files[0];
+    if(!screenshot){
+      status.className="status error";
+      status.textContent="Please upload your payment screenshot.";
+      screenshotInput.focus();
+      return;
+    }
+    if(screenshot.size>MAX_FILE_SIZE){
+      status.className="status error";
+      status.textContent="The screenshot must be 4 MB or smaller.";
+      return;
+    }
+
     button.disabled=true;
-    button.textContent="Submitting…";
+    button.textContent="Preparing submission…";
     status.className="status";
-    status.textContent="Sending your application request…";
+    status.textContent="Preparing your application and payment screenshot…";
+
     try{
+      const screenshotBase64=await fileToBase64(screenshot);
+      const payload={
+        email:form.elements.email.value.trim(),
+        fullName:form.elements.fullName.value.trim(),
+        department:form.elements.department.value.trim(),
+        year:form.elements.year.value.trim(),
+        semester:form.elements.semester.value.trim(),
+        rollNumber:form.elements.rollNumber.value.trim(),
+        section:form.elements.section.value.trim(),
+        recipient:form.elements.recipient.value.trim(),
+        subject:form.elements.subject.value.trim(),
+        applicationDetails:form.elements.applicationDetails.value.trim(),
+        additionalInstructions:form.elements.additionalInstructions.value.trim(),
+        confirmation:form.elements.confirmation.checked,
+        screenshotBase64:screenshotBase64,
+        screenshotMimeType:screenshot.type
+      };
+
+      button.textContent="Sending…";
+      status.textContent="Sending your application and screenshot to ASHU.CAMPUS…";
+
+      // Apps Script cross-origin response is opaque in no-cors mode.
+      // This confirms dispatch from the browser, not Telegram delivery.
       await fetch(endpoint,{
         method:"POST",
         mode:"no-cors",
         headers:{"Content-Type":"text/plain;charset=utf-8"},
         body:JSON.stringify(payload)
       });
-      form.innerHTML='<div class="success"><span class="success-mark">✓</span><h2>Request submitted</h2><p>Your Application Writing request has been sent to ASHU.CAMPUS.</p><p>We will review the details and share the next steps for the ₹10 payment and PDF delivery.</p><a class="home-btn" href="index.html">Back to ASHU.CAMPUS</a></div>';
+
+      form.innerHTML='<div class="success"><span class="success-mark">✓</span><h2>Submission sent</h2><p>Your application details and payment screenshot have been sent from this page to ASHU.CAMPUS.</p><p>Your ₹10 payment is still subject to manual verification. We will contact you at your email address regarding the application and PDF delivery.</p><p><strong>If you do not receive a confirmation from ASHU.CAMPUS, please contact us before submitting again.</strong></p><a class="home-btn" href="index.html">Back to ASHU.CAMPUS</a></div>';
     }catch(error){
-      console.error("Application request failed:",error);
+      console.error("Application submission failed:",error);
       button.disabled=false;
       button.textContent="Try Again →";
       status.className="status error";
-      status.textContent="We couldn't send your request. Check your internet connection and try again.";
+      status.textContent="We couldn't send your submission. Check your internet connection and try again.";
     }
   });
 })();
-</script>
+</script>>
 </body>
 </html>
