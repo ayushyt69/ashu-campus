@@ -294,9 +294,31 @@ footer strong{color:#333}
       button.textContent="Checking submission…";
       status.textContent="Checking that your application has been received…";
       submissionStage="confirming completed submission";
-      // The no-cors POST resolves only after Apps Script has finished doPost.
-      // The backend writes the final status before returning its response, so
-      // a second cross-origin JSONP request is unnecessary and can fail in browsers.
+      // Send the Telegram receipt separately so its delivery time never delays the customer.
+      const notificationPayload={
+        action:"notify",
+        requestId:activeRequestId,
+        email:payload.email,
+        fullName:payload.fullName,
+        department:payload.department,
+        year:payload.year,
+        semester:payload.semester,
+        rollNumber:payload.rollNumber,
+        section:payload.section,
+        recipient:payload.recipient,
+        subject:payload.subject,
+        applicationDetails:payload.applicationDetails,
+        additionalInstructions:payload.additionalInstructions
+      };
+      fetch(endpoint,{
+        method:"POST",
+        mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify(notificationPayload)
+      }).catch(function(error){
+        console.error("Telegram receipt delivery request failed:",error);
+      });
+
       showConfirmed();
     }catch(error){
       console.error("Application submission failed:",error);
