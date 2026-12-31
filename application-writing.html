@@ -159,14 +159,37 @@ footer strong{color:#333}
     });
   }
 
-  function makeRequestId(){
-    if(window.crypto&&typeof window.crypto.randomUUID==="function"){
-      return "ACAW_"+window.crypto.randomUUID().replace(/-/g,"");
-    }
-    const bytes=new Uint8Array(18);
-    if(window.crypto&&window.crypto.getRandomValues)window.crypto.getRandomValues(bytes);
-    else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
-    return "ACAW_"+Array.from(bytes,function(b){return b.toString(16).padStart(2,"0");}).join("");
+  function reserveOrderId(){
+    return new Promise(function(resolve,reject){
+      const callbackName="ashuReserve_"+Date.now()+"_"+Math.random().toString(36).slice(2);
+      const script=document.createElement("script");
+      let finished=false;
+      const cleanup=function(){
+        if(finished)return;
+        finished=true;
+        clearTimeout(timer);
+        script.remove();
+        try{delete window[callbackName];}catch(e){window[callbackName]=undefined;}
+      };
+      const timer=setTimeout(function(){
+        cleanup();
+        reject(new Error("Order ID reservation timed out."));
+      },12000);
+      window[callbackName]=function(result){
+        cleanup();
+        if(result&&result.success&&/^AC-\\d{4}$/.test(result.orderId)){
+          resolve(result.orderId);
+        }else{
+          reject(new Error("Could not generate an order ID."));
+        }
+      };
+      script.onerror=function(){
+        cleanup();
+        reject(new Error("Could not connect to the order service."));
+      };
+      script.src=endpoint+"?action=reserveOrderId&callback="+encodeURIComponent(callbackName)+"&_="+Date.now();
+      document.head.appendChild(script);
+    });
   }
 
   function readOrderStatus(requestId){
@@ -199,7 +222,10 @@ footer strong{color:#333}
   }
 
   function showConfirmed(orderId){
-    form.innerHTML='<div class="success"><span class="success-mark">✓</span><h2>Application received</h2><p>Your application details and payment screenshot have been saved successfully.</p><p><strong>Order reference: '+String(orderId).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];})+'</strong></p><p>Your ₹10 payment will now be verified manually. We will contact you at your email address regarding the application and PDF delivery.</p><a class="home-btn" href="index.html">Back to ASHU.CAMPUS</a></div>';
+    const safeOrderId=String(orderId).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+    form.innerHTML='<div class="success"><span class="success-mark">✓</span><h2>Application received</h2><p>Your application details and payment screenshot have been submitted successfully.</p><p><strong>Order ID: '+safeOrderId+'</strong></p><p>Your payment will now be verified manually. Once your payment is confirmed, your application will be prepared and the completed PDF will be delivered to your registered email address.</p><p>Thank you for choosing ASHU.CAMPUS!</p><a class="home-btn" href="index.html">Back to ASHU.CAMPUS</a></div>';
   }
 
   async function pollForConfirmation(requestId){
@@ -264,7 +290,7 @@ footer strong{color:#333}
 
     try{
       const screenshotBase64=await fileToBase64(screenshot);
-      activeRequestId=makeRequestId();
+      activeRequestId=await reserveOrderId();
       const payload={
         requestId:activeRequestId,
         email:form.elements.email.value.trim(),
