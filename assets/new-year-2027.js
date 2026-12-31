@@ -6,7 +6,7 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    #ashuNY2027{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px;color:#fff;background:radial-gradient(ellipse at 50% 75%,rgba(87,38,91,.25),transparent 55%),radial-gradient(ellipse at 15% 15%,rgba(30,65,112,.25),transparent 50%),#080b19;isolation:isolate}
+    #ashuNY2027{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:100%;z-index:999999;display:flex;align-items:center;justify-content:center;overflow:hidden;overscroll-behavior:none;touch-action:none;padding:24px;color:#fff;background:radial-gradient(ellipse at 50% 75%,rgba(87,38,91,.25),transparent 55%),radial-gradient(ellipse at 15% 15%,rgba(30,65,112,.25),transparent 50%),#080b19;isolation:isolate}
     #ashuNY2027.ashu-ny-hidden{display:none}
     #ashuNY2027 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
     #ashuNY2027 .ashu-ny-ambient{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 15%,rgba(0,0,0,.25) 100%)}
@@ -52,6 +52,7 @@
   overlay.setAttribute("aria-label", "ASHU.CAMPUS New Year celebration");
   overlay.innerHTML = '<canvas aria-hidden="true"></canvas><div class="ashu-ny-ambient"></div><button class="ashu-ny-close" type="button" aria-label="Close celebration">×</button><div class="ashu-ny-shooting"></div><div class="ashu-ny-shooting"></div><div class="ashu-ny-shooting"></div><main class="ashu-ny-content"><div class="ashu-ny-brand">ASHU.CAMPUS</div><div class="ashu-ny-eyebrow">One last countdown</div><h1 class="ashu-ny-title">Bye-bye,<span class="ashu-ny-year">2026</span></h1><p class="ashu-ny-description">One last countdown to a brand-new beginning. Make every moment count.</p><div class="ashu-ny-count-label">COUNTING DOWN TO MIDNIGHT</div><div class="ashu-ny-countdown"><div class="ashu-ny-unit"><strong data-hours>00</strong><span>HOURS</span></div><div class="ashu-ny-separator"></div><div class="ashu-ny-unit"><strong data-minutes>00</strong><span>MINUTES</span></div><div class="ashu-ny-separator"></div><div class="ashu-ny-unit"><strong data-seconds>00</strong><span>SECONDS</span></div></div><div class="ashu-ny-celebration"><div class="ashu-ny-happy">Happy New</div><span class="ashu-ny-year-text">2027</span><p>May this year bring you happiness, new opportunities and countless reasons to be proud of yourself.</p></div><div class="ashu-ny-signature">MADE WITH <span>LOVE</span> BY ASHU FOR STUDENTS</div></main>';
   document.body.appendChild(overlay);
+  lockPageBehindOverlay();
 
   const canvas = overlay.querySelector("canvas");
   const ctx = canvas.getContext("2d");
@@ -63,6 +64,32 @@
   let particles = [], rockets = [], stars = [];
   let animationId = null, lastFrame = 0, lastLaunch = 0;
   let celebrating = false, closed = false, timer = null;
+  const pageScrollY = window.scrollY || window.pageYOffset || 0;
+  const previousBodyStyles = {
+    position: document.body.style.position,
+    top: document.body.style.top,
+    left: document.body.style.left,
+    right: document.body.style.right,
+    width: document.body.style.width,
+    overflow: document.body.style.overflow
+  };
+  const previousHtmlOverflow = document.documentElement.style.overflow;
+  function lockPageBehindOverlay() {
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = "-" + pageScrollY + "px";
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
+  }
+  function unlockPageBehindOverlay() {
+    document.documentElement.style.overflow = previousHtmlOverflow;
+    Object.entries(previousBodyStyles).forEach(([key, value]) => {
+      document.body.style[key] = value;
+    });
+    window.scrollTo(0, pageScrollY);
+  }
   const random = (min, max) => Math.random() * (max - min) + min;
 
   function resize() {
@@ -151,6 +178,7 @@
     const now = Date.now();
     if (now >= EXPIRES_AT) {
       closed = true; overlay.remove(); style.remove(); stopAnimation();
+      unlockPageBehindOverlay();
       if (timer) clearInterval(timer);
       return;
     }
@@ -174,6 +202,7 @@
 
   overlay.querySelector(".ashu-ny-close").addEventListener("click", () => {
     closed = true; overlay.remove(); style.remove(); stopAnimation();
+    unlockPageBehindOverlay();
     if (timer) clearInterval(timer);
   });
 
