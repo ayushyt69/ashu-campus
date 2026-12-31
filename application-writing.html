@@ -123,6 +123,7 @@ footer strong{color:#333}
   const MAX_FILE_SIZE=4*1024*1024;
   let activeRequestId=null;
   let pollStarted=false;
+  let submissionStage="form validation";
 
   screenshotInput.addEventListener("change",function(){
     const file=screenshotInput.files[0];
@@ -289,7 +290,9 @@ footer strong{color:#333}
     status.textContent="Preparing your application and payment screenshot…";
 
     try{
+      submissionStage="reading payment screenshot";
       const screenshotBase64=await fileToBase64(screenshot);
+      submissionStage="reserving order ID";
       activeRequestId=await reserveOrderId();
       const payload={
         requestId:activeRequestId,
@@ -311,6 +314,7 @@ footer strong{color:#333}
 
       button.textContent="Submitting…";
       status.textContent="Sending your application and payment screenshot to ASHU.CAMPUS…";
+      submissionStage="sending application to Apps Script";
       await fetch(endpoint,{
         method:"POST",
         mode:"no-cors",
@@ -320,13 +324,15 @@ footer strong{color:#333}
 
       button.textContent="Checking submission…";
       status.textContent="Checking that your order has been saved…";
+      submissionStage="starting order confirmation check";
       pollForConfirmation(activeRequestId);
     }catch(error){
       console.error("Application submission failed:",error);
       button.disabled=false;
       button.textContent="Try Again →";
       status.className="status error";
-      status.textContent="We couldn't send your submission. Check your internet connection and try again.";
+      const detail=error&&error.message?error.message:String(error||"Unknown error");
+      status.textContent="Submission stopped while "+submissionStage+". "+detail+". Please keep your details ready and contact ASHU.CAMPUS if an order reference was generated.";
       activeRequestId=null;
     }
   });
