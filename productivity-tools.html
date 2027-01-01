@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Productivity Tools | ASHU.CAMPUS</title>
+<style>
+:root{--ink:#171717;--muted:#777;--line:#e9e9e9;--blue:#3978e8;--purple:#8057d9;--orange:#df812b}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{height:68px;flex-shrink:0;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:950;letter-spacing:-1.5px;color:var(--ink);text-decoration:none}.brand span{color:#a7d42e}
+.back{font-size:11px;font-weight:850;color:#777;text-decoration:none}
+main{width:100%;max-width:1120px;margin:0 auto;padding:45px 22px 55px;flex:1}
+.kicker{font-size:10px;letter-spacing:3px;color:#8b8b8b;font-weight:850;margin-bottom:12px}
+h1{font-size:clamp(35px,7vw,54px);letter-spacing:-2.5px;line-height:1.05;margin:0 0 12px}
+.intro{font-size:13px;color:var(--muted);line-height:1.8;max-width:620px;margin:0 0 28px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px}
+.tab{border:1px solid var(--line);background:#fff;color:#555;padding:11px 15px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer}
+.tab.active[data-panel="tasks"]{background:#edf3ff;border-color:#b8d0fa;color:var(--blue)}
+.tab.active[data-panel="timer"]{background:#f3efff;border-color:#d5c7fa;color:var(--purple)}
+.tab.active[data-panel="habits"]{background:#fff3e8;border-color:#f5d0ac;color:var(--orange)}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:21px;margin-bottom:15px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+h2{font-size:19px;letter-spacing:-.4px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:15px}
+.stat strong{display:block;font-size:23px;margin-bottom:4px}.stat span{font-size:11px;color:var(--muted)}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+input,select{border:1px solid #e2e5eb;border-radius:9px;padding:12px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+input:focus,select:focus{outline:2px solid #dce8ff;border-color:var(--blue)}
+.field{flex:1;min-width:145px}
+.btn{border:0;border-radius:9px;padding:11px 16px;color:#fff;font-weight:800;font-size:12px;cursor:pointer}
+.blue{background:var(--blue)}.purple{background:var(--purple)}.orange{background:var(--orange)}
+.light-btn{background:#f1f3f6;color:#525b69;border:0;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer}
+.list{display:grid;gap:9px}
+.item{border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;align-items:center;gap:11px}
+.item.done .task-name{text-decoration:line-through;color:#9ba1aa}
+.item-content{flex:1;min-width:0}.task-name{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.meta{font-size:11px;color:var(--muted);margin-top:5px}
+.check{width:18px;height:18px;accent-color:var(--blue)}
+.delete{border:0;background:none;color:#a0a5ae;font-size:20px;padding:2px;cursor:pointer}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:28px 10px}
+.small{font-size:12px;color:var(--muted)}
+.timer-wrap{text-align:center;padding:25px 10px}
+.mode-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px}
+.mode{border:0;background:#f1eff8;color:#6b5a90;padding:9px 14px;border-radius:20px;font-size:12px;cursor:pointer}
+.mode.active{background:var(--purple);color:#fff}
+.clock{font-size:clamp(65px,13vw,100px);font-weight:800;letter-spacing:-4px;margin:23px 0 8px;font-variant-numeric:tabular-nums}
+.timer-label{font-size:13px;color:var(--muted)}
+.timer-actions{display:flex;justify-content:center;gap:10px;margin:22px 0}
+.timer-actions button{min-width:105px}
+.progress-track{height:7px;background:#eeeaf6;border-radius:20px;max-width:360px;margin:20px auto;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--purple);transition:width .3s}
+.session-count{font-size:12px;color:var(--muted)}
+.habit-progress{height:6px;background:#f4eee7;border-radius:20px;margin-top:9px;overflow:hidden}
+.habit-progress div{height:100%;background:var(--orange);border-radius:20px}
+.days{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap}
+.day{width:31px;height:31px;border-radius:8px;border:1px solid #eceef2;background:#fff;color:#858b96;font-size:10px;cursor:pointer}
+.day.done{background:#fff0e3;border-color:#f6c99e;color:#b86a24;font-weight:800}
+.habit-title{font-size:14px;font-weight:700}
+footer{flex-shrink:0;text-align:center;color:#999;font-size:11px;padding:22px 15px;border-top:1px solid #eee;line-height:1.8}
+@media(max-width:760px){header{height:62px;padding:0 5%}main{padding:35px 14px 42px}.card{padding:17px}.tabs{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 9px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex-shrink:0}}
+@media(max-width:420px){.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:20px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Ashu <span>Campus.</span></a><a class="back" href="free-tools.html">← FREE TOOLS</a></header>
+<main>
+<div class="kicker">ASHU.CAMPUS / STUDENT UTILITIES</div>
+<h1>Productivity <span style="color:#8057d9">Tools.</span></h1>
+<p class="intro">Plan your day, stay focused and build better habits with simple tools that work right in your browser.</p>
+<nav class="tabs" aria-label="Productivity tools">
+<button class="tab active" data-panel="tasks" type="button">✓ Task Manager</button>
+<button class="tab" data-panel="timer" type="button">◷ Pomodoro Timer</button>
+<button class="tab" data-panel="habits" type="button">▦ Habit Tracker</button>
+</nav>
+
+<section class="panel active" id="tasks">
+<div class="stats">
+<div class="stat"><strong id="totalTasks">0</strong><span>Total tasks</span></div>
+<div class="stat"><strong id="pendingTasks">0</strong><span>Pending</span></div>
+<div class="stat"><strong id="completedTasks">0</strong><span>Completed</span></div>
+</div>
+<div class="card">
+<div class="section-head"><h2>Daily Task Manager</h2></div>
+<form id="taskForm" class="row">
+<input class="field" id="taskInput" placeholder="What do you need to do?" required maxlength="120">
+<select id="taskPriority" aria-label="Task priority"><option value="Normal">Normal priority</option><option value="High">High priority</option><option value="Low">Low priority</option></select>
+<input type="date" id="taskDate" aria-label="Task date">
+<button class="btn blue" type="submit">Add Task</button>
+</form>
+</div>
+<div class="card">
+<div class="section-head"><h2>Your Tasks</h2><select id="taskFilter" aria-label="Filter tasks"><option value="all">All tasks</option><option value="pending">Pending</option><option value="done">Completed</option></select></div>
+<div class="list" id="taskList"></div>
+</div>
+</section>
+
+<section class="panel" id="timer">
+<div class="card timer-wrap">
+<h2>Focus Timer</h2><p class="small">Work with focus. Take breaks. Repeat.</p>
+<div class="mode-row">
+<button class="mode active" data-minutes="25" data-label="Focus time" type="button">Focus · 25 min</button>
+<button class="mode" data-minutes="5" data-label="Short break" type="button">Short break · 5 min</button>
+<button class="mode" data-minutes="15" data-label="Long break" type="button">Long break · 15 min</button>
+</div>
+<div class="clock" id="clock">25:00</div><div class="timer-label" id="timerLabel">Focus time</div>
+<div class="progress-track"><div class="progress-fill" id="timerProgress"></div></div>
+<div class="timer-actions"><button class="btn purple" id="startTimer" type="button">Start</button><button class="light-btn" id="resetTimer" type="button">Reset</button></div>
+<div class="session-count">Completed focus sessions: <strong id="sessions">0</strong></div>
+</div>
+<div class="card"><h2 style="font-size:15px;margin-bottom:12px">How to use</h2><p class="small" style="line-height:1.8;margin:0">1. Choose Focus and start working.<br>2. Take a short break after your session.<br>3. After several sessions, take a longer break.</p></div>
+</section>
+
+<section class="panel" id="habits">
+<div class="card">
+<div class="section-head"><h2>Habit Tracker</h2></div>
+<form id="habitForm" class="row"><input class="field" id="habitInput" placeholder="e.g. Read for 20 minutes" required maxlength="80"><button class="btn orange" type="submit">Add Habit</button></form>
+</div>
+<div class="card"><div class="section-head"><h2>Your Habits</h2><span class="small">Last 7 days</span></div><div class="list" id="habitList"></div></div>
+</section>
+</main>
+<footer>Made with love by Ashu for students.<br>© 2026 ASHU.CAMPUS. All rights reserved.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const getData=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const saveData=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+
+document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{
+document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===button));
+document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===button.dataset.panel));
+}));
+
+let tasks=getData("ashu_productivity_tasks",[]);
+$("taskDate").value=new Date().toISOString().slice(0,10);
+function renderTasks(){
+const filter=$("taskFilter").value;
+const visible=tasks.filter(t=>filter==="all"||(filter==="done"?t.done:!t.done));
+$("totalTasks").textContent=tasks.length;
+$("pendingTasks").textContent=tasks.filter(t=>!t.done).length;
+$("completedTasks").textContent=tasks.filter(t=>t.done).length;
+$("taskList").replaceChildren();
+if(!visible.length){const e=document.createElement("div");e.className="empty";e.textContent="No tasks here yet. Add a task to get started."; $("taskList").append(e);return}
+visible.forEach(task=>{
+const item=document.createElement("div");item.className="item"+(task.done?" done":"");
+const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.className="check";checkbox.checked=task.done;checkbox.setAttribute("aria-label","Mark task complete");
+checkbox.addEventListener("change",()=>{task.done=checkbox.checked;saveData("ashu_productivity_tasks",tasks);renderTasks()});
+const content=document.createElement("div");content.className="item-content";
+const name=document.createElement("div");name.className="task-name";name.textContent=task.name;
+const meta=document.createElement("div");meta.className="meta";meta.textContent=task.priority+" priority"+(task.date?" · "+task.date:"");content.append(name,meta);
+const del=document.createElement("button");del.className="delete";del.type="button";del.textContent="×";del.setAttribute("aria-label","Delete task");del.addEventListener("click",()=>{tasks=tasks.filter(t=>t.id!==task.id);saveData("ashu_productivity_tasks",tasks);renderTasks()});
+item.append(checkbox,content,del);$("taskList").append(item);
+});
+}
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();const name=$("taskInput").value.trim();if(!name)return;tasks.unshift({id:Date.now(),name,priority:$("taskPriority").value,date:$("taskDate").value,done:false});saveData("ashu_productivity_tasks",tasks);$("taskInput").value="";renderTasks()});
+$("taskFilter").addEventListener("change",renderTasks);renderTasks();
+
+let duration=1500,remaining=1500,interval=null,sessions=Number(localStorage.getItem("ashu_focus_sessions")||0);
+function showTimer(){const m=Math.floor(remaining/60),s=remaining%60;$("clock").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("timerProgress").style.width=((duration-remaining)/duration*100)+"%";$("sessions").textContent=sessions}
+function stopTimer(){clearInterval(interval);interval=null;$("startTimer").textContent="Start"}
+function resetTimer(){stopTimer();remaining=duration;showTimer()}
+document.querySelectorAll(".mode").forEach(button=>button.addEventListener("click",()=>{stopTimer();document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b===button));duration=Number(button.dataset.minutes)*60;remaining=duration;$("timerLabel").textContent=button.dataset.label;showTimer()}));
+$("startTimer").addEventListener("click",()=>{
+if(interval){stopTimer();return}
+if(remaining===0)remaining=duration;
+$("startTimer").textContent="Pause";
+interval=setInterval(()=>{
+remaining--;
+if(remaining<=0){remaining=0;stopTimer();if(duration===1500){sessions++;localStorage.setItem("ashu_focus_sessions",String(sessions))}showTimer();alert("Session complete! Time for a break.");return}
+showTimer();
+},1000);showTimer();
+});
+$("resetTimer").addEventListener("click",resetTimer);showTimer();
+
+let habits=getData("ashu_productivity_habits",[]);
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function lastSevenDays(){return Array.from({length:7},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(6-i));return d})}
+function renderHabits(){
+$("habitList").replaceChildren();
+if(!habits.length){const e=document.createElement("div");e.className="empty";e.textContent="No habits added yet. Start with one small habit.";$("habitList").append(e);return}
+const days=lastSevenDays();
+habits.forEach(habit=>{
+const completed=days.filter(d=>habit.completed.includes(dateKey(d))).length;
+const item=document.createElement("div");item.className="item";item.style.display="block";
+const top=document.createElement("div");top.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:10px";
+const title=document.createElement("div");title.className="habit-title";title.textContent=habit.name;
+const del=document.createElement("button");del.className="delete";del.type="button";del.textContent="×";del.setAttribute("aria-label","Delete habit");del.addEventListener("click",()=>{habits=habits.filter(h=>h.id!==habit.id);saveData("ashu_productivity_habits",habits);renderHabits()});top.append(title,del);
+const meta=document.createElement("div");meta.className="meta";meta.textContent=completed+" of 7 days completed";
+const progress=document.createElement("div");progress.className="habit-progress";const fill=document.createElement("div");fill.style.width=(completed/7*100)+"%";progress.append(fill);
+const dayRow=document.createElement("div");dayRow.className="days";
+days.forEach(d=>{const key=dateKey(d),day=document.createElement("button");day.type="button";day.className="day"+(habit.completed.includes(key)?" done":"");day.textContent=d.toLocaleDateString("en",{weekday:"short"}).slice(0,2);day.title=d.toLocaleDateString();day.setAttribute("aria-label",d.toLocaleDateString());day.addEventListener("click",()=>{if(habit.completed.includes(key))habit.completed=habit.completed.filter(x=>x!==key);else habit.completed.push(key);saveData("ashu_productivity_habits",habits);renderHabits()});dayRow.append(day)});
+item.append(top,meta,progress,dayRow);$("habitList").append(item);
+});
+}
+$("habitForm").addEventListener("submit",e=>{e.preventDefault();const name=$("habitInput").value.trim();if(!name)return;habits.push({id:Date.now(),name,completed:[]});saveData("ashu_productivity_habits",habits);$("habitInput").value="";renderHabits()});
+renderHabits();
+</script>
+</body>
+</html>
