@@ -90,7 +90,7 @@ body.scientific-active .panel-head{display:none}
 .sci-formula strong{font:15px "Cambria Math",Georgia,serif;color:#6172a8}
 .sci-type{border:1px solid #e2e5ec;background:#fff;border-radius:7px;padding:7px 10px;color:#526174;font-size:9px;font-weight:850}
 .sci-type.active{background:#fff0f1;border-color:#ffd7db;color:#d63c4b}
-.sci-key:focus-visible,.sci-type:focus-visible,.sci-angle button:focus-visible{outline:2px solid #e43d4d;outline-offset:2px}
+.sci-key,.sci-angle button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.sci-key:focus-visible,.sci-type:focus-visible,.sci-angle button:focus-visible{outline:2px solid #e43d4d;outline-offset:2px}
 @media(max-width:850px){.sci-workspace{grid-template-columns:1fr}.sci-side{display:grid;grid-template-columns:1fr 1fr;gap:24px}.sci-formulas{margin-top:0;border-top:0}}
 @media(max-width:560px){.sci-launch-card{grid-template-columns:1fr;padding:24px 20px}.sci-launch-preview{display:none}.sci-launch-copy h3{font-size:22px}body.scientific-active header{height:57px;padding:0 16px}body.scientific-active main{padding:20px 12px}.sci-heading h2{font-size:21px}.sci-icon{width:40px;height:40px}.sci-display{min-height:174px}.sci-expression{font-size:22px!important}.sci-result{font-size:36px}.sci-display-art{right:-80px}.sci-keypad{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.sci-key{height:51px;font-size:13px}.sci-key.science{font-size:11px}.sci-key.number{font-size:18px}.sci-key.zero{grid-column:span 2}.sci-side{display:block}.sci-formulas{margin-top:25px;border-top:1px solid #e8eaf0;padding-top:17px}}
 </style></head><body>
@@ -177,7 +177,6 @@ function initScientific(){
  const keypad=$('sciKeypad');
  keypad.querySelectorAll('button[data-v]').forEach(btn=>{
   btn.type='button';
-  btn.addEventListener('pointerdown',e=>{e.preventDefault();});
   btn.addEventListener('click',e=>{e.preventDefault();sciKey(btn);});
  });
  document.querySelectorAll('[data-memory]').forEach(b=>b.onclick=()=>{const m=b.dataset.memory;if(m==='clear'){sciMemory=0;$('sciHint').textContent='Memory cleared'}else if(m==='store'){try{sciMemory=evaluateScientific(input.value);$('sciHint').textContent='Value stored in memory'}catch(e){$('sciHint').textContent='Enter a valid expression first'}}else sciInsert(String(sciMemory))});
