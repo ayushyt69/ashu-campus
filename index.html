@@ -85,7 +85,7 @@ header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:
 }
 @keyframes liveNotifyEnter{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:650px){.taza-khabar-btn{font-size:10px;letter-spacing:.35px;padding:8px 1px}}
-@media(prefers-reduced-motion:reduce){.taza-khabar-btn{animation:none}.taza-khabar-btn:after{animation:none;transform:scaleX(1)}.live-notification-content{animation:none}}
+@media(prefers-reduced-motion:reduce){.taza-khabar-btn{animation:none}.taza-khabar-btn:after{animation:none;transform:scaleX(1)}.live-notification-content{animation:none}.campus-menu .menu-title{animation:none}}
 
 .campus-menu-toggle{width:42px;height:42px;border:1px solid #e8e8e8;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;transition:.2s}
 .campus-menu-toggle:hover{border-color:#c8ef59;box-shadow:0 5px 14px #0000000d}
@@ -99,9 +99,13 @@ header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:
 .campus-menu a+a,.campus-menu a+button,.campus-menu button+a,.campus-menu button+button{border-top:1px solid #e9e9e9}
 .campus-menu a:hover,.campus-menu button:hover{background:#fff}
 .campus-menu .menu-title{position:relative;z-index:2;font-size:12px;font-weight:750;letter-spacing:0}
-.campus-menu .free{background:#fff;color:#171717}
-.campus-menu .free .menu-title{background:linear-gradient(90deg,#171717 0%,#171717 30%,#91b92d 45%,#c8ef59 50%,#91b92d 55%,#171717 70%,#171717 100%);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:campusMenuText 2.2s linear infinite}
-.campus-menu .campus,.campus-menu .privacy,.campus-menu .terms{background:#fff;color:#252525}
+.campus-menu .free,.campus-menu .campus,.campus-menu .student-club,.campus-menu .privacy,.campus-menu .terms{background:#fff}
+.campus-menu .free{--menu-base:#171717;--menu-accent:#c8ef59}
+.campus-menu .campus{--menu-base:#244c7e;--menu-accent:#4f9dff}
+.campus-menu .student-club{--menu-base:#53308a;--menu-accent:#a78bfa}
+.campus-menu .privacy{--menu-base:#914323;--menu-accent:#ff9b65}
+.campus-menu .terms{--menu-base:#17665f;--menu-accent:#43c7b5}
+.campus-menu .menu-title{background:linear-gradient(90deg,var(--menu-base) 0%,var(--menu-base) 30%,var(--menu-accent) 45%,#fff 50%,var(--menu-accent) 55%,var(--menu-base) 70%,var(--menu-base) 100%);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:campusMenuText 2.2s linear infinite}
 @keyframes campusMenuText{from{background-position:100% 0}to{background-position:-150% 0}}
 @media(max-width:650px){header{height:65px;padding:0 5%}.campus-menu{right:5%;top:57px;padding:9px;border-radius:15px}.campus-menu a,.campus-menu button{min-height:44px;padding:15px 14px}.campus-menu .menu-title{font-size:12px}}
 .header-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
@@ -830,7 +834,7 @@ body.gravity-active #gravityStage{pointer-events:none}
  <nav class="campus-menu" id="campusMenu" aria-label="Campus menu" hidden>
   <a href="free-tools.html" class="free"><span class="menu-title">Free Tools</span></a>
   <a href="campus-journal.html" class="campus"><span class="menu-title">Campus General</span></a>
-  <a href="coming-soon.html" class="campus"><span class="menu-title">Student Club</span></a>
+  <a href="coming-soon.html" class="campus student-club"><span class="menu-title">Student Club</span></a>
   <button type="button" class="privacy" onclick="openCampusMenuPage('privacy')"><span class="menu-title">Privacy Policy</span></button>
   <button type="button" class="terms" onclick="openCampusMenuPage('terms')"><span class="menu-title">Terms &amp; Conditions</span></button>
  </nav>
