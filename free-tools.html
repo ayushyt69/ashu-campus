@@ -92,6 +92,7 @@ main{padding:43px 5% 65px}
 <button class="tab" type="button" data-category="images" aria-selected="false">Image Tools</button>
 <button class="tab" type="button" data-category="productivity" aria-selected="false">Productivity</button>
 <button class="tab" type="button" data-category="programming" aria-selected="false">Programming</button>
+<button class="tab" type="button" data-category="mathematics" aria-selected="false">Mathematics</button>
 </nav>
 
 <section aria-live="polite">
@@ -141,6 +142,12 @@ main{padding:43px 5% 65px}
 <span class="arrow" aria-hidden="true">↗</span><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span class="tool-copy"><h3>Programming Tools</h3><p>Code playground, JSON formatter, regex tester, Base64 and URL converters, Markdown preview and code-to-image generator.</p><span class="free">7 TOOLS · 100% FREE</span></span>
 </a>
 
+<a class="tool-card" style="--accent:#168b82;--soft:#e8f7f5" href="mathematics-tools.html" data-category="mathematics">
+<span class="arrow" aria-hidden="true">↗</span>
+<span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19 10 5l6 14M6.5 13h7M17 7h4M19 5v4M17 17h4M19 15v4"/></svg></span>
+<span class="tool-copy"><h3>Mathematics Tools</h3><p>Scientific calculator, matrix operations, equation solver, calculus, complex numbers, statistics and graph plotting.</p><span class="free">7 TOOLS · 100% FREE</span></span>
+</a>
+
 <a class="tool-card engineering" href="engineering-tools.html" data-category="engineering">
 <span class="arrow" aria-hidden="true">↗</span>
 <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
@@ -166,7 +173,8 @@ engineering:{title:"Engineering Tools",description:"Useful utilities for enginee
 documents:{title:"PDF & Documents",description:"Work with your documents and PDF files."},
 images:{title:"Image Tools",description:"Simple tools for your image-related tasks."},
 productivity:{title:"Productivity Tools",description:"Organise your time and get more done."},
-programming:{title:"Programming Tools",description:"Useful tools for writing, testing and presenting code."}
+programming:{title:"Programming Tools",description:"Useful tools for writing, testing and presenting code."},
+mathematics:{title:"Mathematics Tools",description:"Calculators and visual tools for mathematics and calculus."}
 };
 
 function showCategory(category){
