@@ -686,6 +686,48 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 @media(max-width:650px){.ashu-discovery-ribbon{height:42px}.ashu-discovery-label{padding:0 12px;font-size:8px}.ashu-discovery-item{gap:6px;padding:0 17px;font-size:9px}.ashu-discovery-item strong{font-size:8px}.ashu-discovery-track{animation-duration:32s}}
 @media(prefers-reduced-motion:reduce){.ashu-discovery-label i{animation:none}.ashu-discovery-track{animation:none;transform:none}.ashu-discovery-group[aria-hidden="true"]{display:none}}
 
+
+/* DON'T CLICK HERE — homepage gravity experiment */
+.live-notification-btn.gravity-trigger{
+ width:auto;min-width:128px;height:38px;padding:0 13px;
+ border:1px solid #efc7c7;border-radius:11px;
+ display:flex;align-items:center;justify-content:center;
+ background:#fff5f5;color:#d83b3b;
+ box-shadow:0 3px 10px #e5393510;
+ animation:none;transition:background .18s,border-color .18s,transform .18s;
+}
+.live-notification-btn.gravity-trigger span{
+ font-size:9px;font-weight:950;letter-spacing:.55px;white-space:nowrap;
+}
+.live-notification-btn.gravity-trigger:hover{
+ background:#e53939;border-color:#e53939;color:#fff;transform:translateY(-1px);
+}
+#gravityReset{
+ position:fixed;left:50%;bottom:22px;z-index:2147483646;
+ transform:translateX(-50%);display:none;padding:13px 22px;
+ border:0;border-radius:30px;background:#171717;color:#fff;
+ font-size:11px;font-weight:950;letter-spacing:.45px;
+ box-shadow:0 8px 28px #0003;cursor:pointer;
+}
+#gravityStage{
+ position:absolute;inset:0 0 auto;z-index:2147483000;
+ width:100%;pointer-events:none;overflow:visible;
+}
+.gravity-piece{
+ position:absolute!important;left:0!important;top:0!important;
+ margin:0!important;will-change:transform;
+ transform-origin:center center;pointer-events:none!important;
+}
+body.gravity-active{overflow:hidden!important;overscroll-behavior:none}
+body.gravity-active #gravityStage{pointer-events:none}
+@media(max-width:650px){
+ .live-notification-btn.gravity-trigger{min-width:112px;height:36px;padding:0 9px;border-radius:10px}
+ .live-notification-btn.gravity-trigger span{font-size:8px;letter-spacing:.35px}
+}
+@media(prefers-reduced-motion:reduce){
+ .live-notification-btn.gravity-trigger{animation:none}
+}
+
 </style>
 <script defer
   src="https://cdn.brekkymetrics.com/v1/brekky.js"
@@ -789,8 +831,8 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 
 <header>
  <div class="brand" onclick="goHome()" style="cursor:pointer">Ashu <span>Campus.</span></div>
- <button class="live-notification-btn" id="liveNotificationButton" type="button" aria-label="Open latest announcement" aria-haspopup="dialog" aria-controls="liveNotificationOverlay">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="live-notification-dot"></span>
+ <button class="live-notification-btn gravity-trigger" id="gravityTrigger" type="button" aria-label="Don't click here">
+  <span>DON'T CLICK HERE</span>
  </button>
  <button class="campus-menu-toggle" id="campusMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="campusMenu" onclick="toggleCampusMenu()">
   <span></span><span></span><span></span>
@@ -1706,5 +1748,125 @@ if ("serviceWorker" in navigator) {
 
 
 <script src="assets/new-year-2027.js?v=20261231-4" defer></script>
+
+<script>
+/* ASHU.CAMPUS homepage gravity — one run per page load */
+(function(){
+ const trigger=document.getElementById("gravityTrigger");
+ if(!trigger)return;
+ let active=false,raf=0,last=0,started=0,stage=null,reset=null,pieces=[];
+ const selectors=[
+  "header",
+  "#availabilityNotice",
+  "#home > .home > .eyebrow",
+  "#home > .home > .hero-title",
+  "#home > .home > .subtitle",
+  "#home > .home > .stage",
+  "#home > .home > .service-name",
+  "#home > .home > .service-description",
+  "#home > .home > .services-wrap > .services-heading",
+  "#home .service-card",
+  "#home > .home > .action-area",
+  "#home > .home > .footnote",
+  "#home > .home > .suggest",
+  "#home > .home > .gravity-trigger",
+  ".ashunex-promo",
+  ".site-credit"
+ ];
+ function makePiece(el,index){
+  const rect=el.getBoundingClientRect();
+  const width=rect.width,height=rect.height;
+  if(!width||!height)return null;
+  const x=rect.left+window.scrollX;
+  let y=rect.top+window.scrollY;
+  // Keep below-the-fold content visible in the gravity scene instead of
+  // leaving it stranded outside the viewport.
+  const visibleTop=window.scrollY+Math.max(12,window.innerHeight*.12);
+  const visibleBottom=window.scrollY+window.innerHeight-height-8;
+  if(y>visibleBottom)y=visibleBottom-(index%3)*Math.min(18,height*.12);
+  y=Math.max(window.scrollY+5,y);
+  return {el,x,y,w:width,h:height,vx:(Math.random()-.5)*7.5,
+   vy:-2-Math.random()*5,angle:0,spin:(Math.random()-.5)*13,
+   mass:Math.max(1,Math.sqrt(width*height)/35)};
+ }
+ function start(){
+  if(active)return;
+  active=true;
+  document.body.classList.add("gravity-active");
+  window.scrollTo({top:0,behavior:"instant"});
+  stage=document.createElement("div");
+  stage.id="gravityStage";
+  stage.style.height=Math.max(document.documentElement.scrollHeight,window.innerHeight)+"px";
+  document.body.appendChild(stage);
+  const found=[];
+  selectors.forEach(sel=>document.querySelectorAll(sel).forEach(el=>{
+   if(!found.includes(el)&&!el.closest("#gravityStage"))found.push(el);
+  }));
+  pieces=found.map(makePiece).filter(Boolean);
+  pieces.forEach(p=>{
+   const r=p.el.getBoundingClientRect();
+   p.x=r.left+window.scrollX;
+   p.y=r.top+window.scrollY;
+   stage.appendChild(p.el);
+   p.el.classList.add("gravity-piece");
+   p.el.style.width=p.w+"px";
+   p.el.style.transform="translate3d("+p.x+"px,"+p.y+"px,0)";
+  });
+  trigger.disabled=true;
+  reset=document.createElement("button");
+  reset.id="gravityReset";
+  reset.type="button";
+  reset.textContent="↻ REBUILD WEBSITE";
+  reset.addEventListener("click",()=>window.location.reload());
+  document.body.appendChild(reset);
+  started=last=performance.now();
+  raf=requestAnimationFrame(tick);
+ }
+ function tick(now){
+  const dt=Math.min(2,(now-last)/16.667||1);
+  last=now;
+  const floor=window.scrollY+window.innerHeight-5;
+  for(let i=0;i<pieces.length;i++){
+   const a=pieces[i];
+   a.vy+=.48*dt;
+   a.x+=a.vx*dt;
+   a.y+=a.vy*dt;
+   a.angle+=a.spin*dt;
+   if(a.x<0){a.x=0;a.vx=Math.abs(a.vx)*.68}
+   if(a.x+a.w>innerWidth){a.x=innerWidth-a.w;a.vx=-Math.abs(a.vx)*.68}
+   if(a.y+a.h>floor){
+    a.y=floor-a.h;a.vy*=-.38;a.vx*=.91;a.spin*=.82;
+    if(Math.abs(a.vy)<1.15)a.vy=0;
+   }
+   // Lightweight pair collisions make the pieces bounce off one another.
+   for(let j=i+1;j<pieces.length;j++){
+    const b=pieces[j],ax=a.x+a.w/2,ay=a.y+a.h/2,bx=b.x+b.w/2,by=b.y+b.h/2;
+    const dx=bx-ax,dy=by-ay;
+    const min=(Math.min(a.w,a.h)+Math.min(b.w,b.h))*.19;
+    const d2=dx*dx+dy*dy;
+    if(d2>0&&d2<min*min){
+     const d=Math.sqrt(d2),nx=dx/d,ny=dy/d;
+     const overlap=(min-d)*.48;
+     a.x-=nx*overlap;a.y-=ny*overlap;
+     b.x+=nx*overlap;b.y+=ny*overlap;
+     const av=a.vx*nx+a.vy*ny,bv=b.vx*nx+b.vy*ny;
+     if(av>bv){
+      const impulse=(av-bv)*.48;
+      a.vx-=impulse*nx;a.vy-=impulse*ny;
+      b.vx+=impulse*nx;b.vy+=impulse*ny;
+      a.spin+=(Math.random()-.5)*2.5;
+      b.spin+=(Math.random()-.5)*2.5;
+     }
+    }
+   }
+   a.el.style.transform="translate3d("+a.x+"px,"+a.y+"px,0) rotate("+a.angle+"deg)";
+  }
+  if(now-started<14000)raf=requestAnimationFrame(tick);
+  else reset.style.display="block";
+ }
+ trigger.addEventListener("click",start);
+})();
+</script>
+
 </body>
 </html>
