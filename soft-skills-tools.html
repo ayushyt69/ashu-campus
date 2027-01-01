@@ -131,8 +131,54 @@ function toggleClock(k){const c=clocks[k];if(c.run){clearInterval(c.run);c.run=n
 function resetClock(k){const c=clocks[k];clearInterval(c.run);c.run=null;c.total=Number($('spTime').value);c.left=c.total;$('spClock').textContent=clockText(c.left)}
 $('spTime').addEventListener('change',resetClock.bind(null,'sp'));
 function buildSpeech(){const a=$('spOpening').value.trim(),b=$('spPoints').value.trim(),c=$('spClosing').value.trim();if(!a&&!b&&!c){$('spResult').textContent='Add at least one part of your speech first.';}else{$('spResult').textContent='YOUR SPEECH OUTLINE\n\nOPENING\n'+(a||'Not added')+'\n\nMAIN POINTS\n'+(b||'Not added')+'\n\nCLOSING\n'+(c||'Not added');}$('spResult').classList.add('show');resetClock('sp')}
-let recognition=null;
-function startSpeechRecognition(target,status){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$(status).textContent='Speech recognition is not supported in this browser. Type your practice response in the text area instead.';return}try{recognition=new SR();recognition.lang='en-IN';recognition.continuous=true;recognition.interimResults=true;$(status).textContent='Listening… speak clearly. Tap the microphone button again or stop the browser permission to finish.';recognition.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript+' ';$(target).value=s.trim()};recognition.onerror=e=>$(status).textContent='Microphone issue: '+e.error+'. You can type your response instead.';recognition.onend=()=>$(status).textContent='Speech capture ended. Review or edit the recognised text.';recognition.start()}catch(e){$(status).textContent='Could not start speech recognition. Check microphone permission.'}}
+let recognition=null,recognitionActive=false,recognitionStatus=null;
+async function startSpeechRecognition(target,status){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const statusEl=$(status);
+ if(recognitionActive&&recognition){
+  try{recognition.stop();}catch(e){}
+  statusEl.textContent='Stopping microphone…';
+  return;
+ }
+ if(!SR){
+  statusEl.textContent='Speech recognition is not supported in this browser. Try Chrome, or type your response instead.';
+  return;
+ }
+ statusEl.textContent='Requesting microphone access… If the browser prompt was accidentally dismissed, tap this button again to retry.';
+ try{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   throw new Error('Microphone access is unavailable in this browser. Check site permissions and try again.');
+  }
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  stream.getTracks().forEach(track=>track.stop());
+  recognition=new SR();
+  recognition.lang='en-IN';
+  recognition.continuous=true;
+  recognition.interimResults=true;
+  recognitionStatus=status;
+  recognition.onstart=()=>{recognitionActive=true;$(status).textContent='Listening… speak clearly. Tap the microphone button again to stop.'};
+  recognition.onresult=e=>{let text='';for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+' ';$(target).value=text.trim()};
+  recognition.onerror=e=>{
+   recognitionActive=false;
+   let message='Microphone issue: '+e.error+'. ';
+   if(e.error==='not-allowed'||e.error==='service-not-allowed')message+='Allow microphone access for this website in your browser settings, then tap the button to retry.';
+   else if(e.error==='audio-capture')message+='No usable microphone was found. Check your device microphone.';
+   else message+='You can tap the microphone button to try again, or type your response.';
+   $(status).textContent=message;
+  };
+  recognition.onend=()=>{recognitionActive=false;if(recognitionStatus)$(recognitionStatus).textContent='Speech capture ended. Tap the microphone button to start again, or review your recognised text.'};
+  recognition.start();
+ }catch(e){
+  const name=e&&e.name?e.name:'';
+  if(name==='NotAllowedError'||name==='PermissionDeniedError'){
+   statusEl.textContent='Microphone permission was not granted or the prompt was dismissed. Tap the microphone button again to retry. If access was blocked by the browser, allow Microphone for this site in browser settings.';
+  }else if(name==='NotFoundError'||name==='DevicesNotFoundError'){
+   statusEl.textContent='No microphone was found. Connect or enable a microphone, then tap to retry.';
+  }else{
+   statusEl.textContent=(e&&e.message?e.message:'Could not access the microphone.')+' Tap the microphone button to try again.';
+  }
+ }
+}
 document.querySelectorAll('#prChecks input').forEach(x=>x.addEventListener('change',()=>{const n=[...document.querySelectorAll('#prChecks input')].filter(a=>a.checked).length;$('prScore').textContent=n+' of 6 skills practised';$('prBar').style.width=(n/6*100)+'%'}));
 function previewPresentation(){const t=$('prTopic').value.trim();if(!t){alert('Enter a presentation topic first.');return}const text='PRESENTATION: '+t+'\nAUDIENCE: '+$('prAudience').value+'\n\nOPENING\n'+($('prIntro').value||'Not added')+'\n\nKEY EXPLANATION\n'+($('prBody').value||'Not added')+'\n\nCONCLUSION\n'+($('prEnd').value||'Not added');$('prPreview').textContent=text;$('prPreview').classList.add('show')}
 function paceCheck(){const w=Number($('prWords').value),m=Number($('prMinutes').value);if(!w||!m||m<=0){alert('Enter valid words and minutes.');return}const p=Math.round(w/m);$('prPace').textContent=p+' words per minute. '+(p<100?'Consider a slightly quicker, more connected delivery.':p<=160?'This is a commonly comfortable presentation pace.':'Slow down, pause between ideas and make technical terms clear.');$('prPace').classList.add('show')}
