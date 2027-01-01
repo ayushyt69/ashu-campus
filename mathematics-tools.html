@@ -15,10 +15,83 @@ input,select,textarea{width:100%;border:1.5px solid #e6e8e1;border-radius:10px;p
 footer{text-align:center;padding:20px 10px;color:#999;font-size:10px;line-height:1.8;border-top:1px solid #eee}
 @media(max-width:760px){header{padding:0 5%}.layout{grid-template-columns:1fr}.tool-nav{display:flex;overflow-x:auto;padding-bottom:4px}.tool-select{width:auto;white-space:nowrap;flex:0 0 auto}.nav-icon{display:none}.panel{padding:17px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
 
-/* Full-width scientific calculator */
-body.scientific-active main{max-width:none;padding:28px clamp(14px,4vw,64px) 42px}body.scientific-active main>.kicker,body.scientific-active main>h1,body.scientific-active main>.intro{display:none}body.scientific-active .layout{display:block}body.scientific-active .tool-nav{display:none}body.scientific-active .panel{padding:0;border:0;border-radius:0;box-shadow:none;min-height:0;background:transparent}body.scientific-active .panel-head{display:none}
-.sci-shell{width:100%;max-width:1180px;margin:0 auto}.sci-display{position:relative;overflow:hidden;min-height:235px;padding:25px clamp(18px,4vw,42px) 24px;border-bottom:1px solid #e9edf0;background:linear-gradient(115deg,#fff 45%,#f5f9ff 100%)}.sci-topline,.sci-controls,.sci-result-line,.sci-history-head{display:flex;align-items:center;justify-content:space-between}.sci-live,.sci-section-label,.sci-expression-wrap label,.sci-result-line>span,.sci-history-head>span{font-size:10px;letter-spacing:1.8px;font-weight:850;color:#7b8794}.sci-live{display:flex;align-items:center;gap:8px}.sci-live i{width:7px;height:7px;background:#168b82;border-radius:50%}.sci-controls{gap:9px}.sci-controls select{width:auto;padding:8px 10px;border-radius:8px;font-size:10px;font-weight:850}.sci-type{border:1px solid #dce3e9;background:#fff;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:850;color:#344054}.sci-expression-wrap{position:relative;margin-top:32px;max-width:850px}.sci-expression-wrap label{display:block;margin-bottom:9px}.sci-expression-wrap input{border:0!important;box-shadow:none!important;border-radius:0;background:transparent;padding:0;width:100%;font-size:clamp(22px,4vw,36px);font-weight:800;color:#111827;letter-spacing:-.8px;outline:none}.sci-expression-wrap input::placeholder{color:#a0a8b2;font-weight:600}.sci-hint{font-size:10px;color:#9aa3ad;margin-top:8px}.sci-result-line{justify-content:flex-start;gap:18px;margin-top:25px}.sci-result-line strong{font-size:clamp(22px,3vw,30px);color:#168b82;letter-spacing:-.7px}.sci-display-art{position:absolute;right:7%;top:35px;width:210px;height:160px;pointer-events:none;opacity:.12}.sci-display-art span{position:absolute;font-family:Georgia,serif;font-weight:700;color:#168b82}.sci-display-art span:nth-child(1){font-size:92px;right:20px;top:0}.sci-display-art span:nth-child(2){font-size:43px;left:5px;top:5px}.sci-display-art span:nth-child(3){font-size:56px;left:25px;bottom:0}.sci-display-art span:nth-child(4){font-size:46px;right:0;bottom:0}.sci-workspace{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,48px);padding:26px clamp(18px,4vw,42px)}.sci-section-label{margin-bottom:14px}.sci-grid{display:grid;gap:9px}.sci-functions{grid-template-columns:repeat(6,minmax(0,1fr))}.sci-numbers{grid-template-columns:repeat(5,minmax(0,1fr))}.sci-grid button{min-height:49px;border:1px solid #e5e9ed;border-radius:10px;background:#fff;color:#202833;font-size:14px;font-weight:750;box-shadow:0 2px 0 #edf0f2;transition:transform .12s,border-color .12s,background .12s}.sci-grid button:active{transform:translateY(1px);box-shadow:none}.sci-grid button:hover{border-color:#168b82;background:#f5fbfa}.sci-grid .sci-soft{background:#f4f7f9;color:#465363}.sci-grid .sci-danger{background:#fff2f1;border-color:#ffe1de;color:#c24136}.sci-grid .sci-operator{background:#edf7f6;color:#147e77;border-color:#d7eeeb;font-size:17px}.sci-grid .sci-zero{grid-column:span 1}.sci-grid .sci-equals{background:#168b82;color:#fff;border-color:#168b82;font-size:20px;box-shadow:0 3px 0 #0d7069}.sci-grid .sci-equals:hover{background:#117c75}.sci-bottom{padding:0 clamp(18px,4vw,42px) 18px}.sci-history-head{border-top:1px solid #edf0f2;padding-top:17px}.sci-history-head button{border:0;background:none;color:#168b82;font-size:10px;font-weight:850;letter-spacing:1px}.sci-history{display:flex;gap:9px;overflow-x:auto;padding:12px 0 4px}.sci-history-item{flex:0 0 auto;min-width:150px;padding:10px 13px;border:1px solid #edf0f2;border-radius:9px;background:#fff;text-align:left}.sci-history-item small{display:block;color:#929ba5;font-size:10px;margin-bottom:5px}.sci-history-item strong{color:#26313c;font-size:13px}.sci-empty{font-size:11px;color:#a0a8b2;padding:8px 0}.sci-shell .note{margin:8px clamp(18px,4vw,42px) 0}.sci-shell .output{margin:12px clamp(18px,4vw,42px)}
-@media(max-width:760px){body.scientific-active main{padding:14px 0 30px}.sci-display{padding:18px 17px 20px;min-height:215px}.sci-display-art{right:0;top:48px;transform:scale(.72);transform-origin:top right}.sci-expression-wrap{margin-top:27px}.sci-expression-wrap input{font-size:24px}.sci-workspace{grid-template-columns:1fr;gap:22px;padding:20px 14px}.sci-functions{gap:7px}.sci-numbers{gap:8px}.sci-grid button{min-height:48px;border-radius:9px}.sci-bottom{padding:0 16px 16px}.sci-shell .note{margin:8px 16px 0}}
+
+/* Scientific calculator — faithful standalone layout */
+body.scientific-active{background:radial-gradient(ellipse at 90% 10%,#fce9ed 0,transparent 27%),radial-gradient(ellipse at 5% 90%,#e9efff 0,transparent 30%),#fafbfe;color:#202638}
+body.scientific-active main{max-width:1450px;padding:27px 4.5% 30px}
+body.scientific-active main>.kicker,body.scientific-active main>h1,body.scientific-active main>.intro{display:none}
+body.scientific-active header{height:65px;padding:0 4.5%;background:#ffffffc9;backdrop-filter:blur(14px)}
+body.scientific-active .brand{font-size:17px;letter-spacing:1px}
+body.scientific-active .brand span{color:#e43d4d}
+body.scientific-active .layout{display:block}
+body.scientific-active .tool-nav{display:none}
+body.scientific-active .panel{padding:0;border:0;border-radius:0;box-shadow:none;min-height:0;background:transparent}
+body.scientific-active .panel-head{display:none}
+.sci-shell{width:100%;max-width:1450px;margin:0 auto;color:#202638;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.sci-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.sci-heading-left{display:flex;align-items:center;gap:15px}
+.sci-icon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:24px;background:linear-gradient(145deg,#f15c6a,#cb3046);box-shadow:0 8px 18px #e3445638}
+.sci-eyebrow{font-size:9px;font-weight:850;letter-spacing:2px;color:#e43d4d}
+.sci-heading h2{font-size:24px;letter-spacing:-.7px;margin:4px 0;color:#202638}
+.sci-sub{font-size:11px;color:#929aaa}
+.sci-angle{display:flex;gap:3px;background:#eef0f5;padding:3px;border-radius:9px}
+.sci-angle button{border:0;background:transparent;color:#929aaa;padding:8px 14px;border-radius:7px;font-size:10px;font-weight:850}
+.sci-angle button.active{background:#fff;color:#e43d4d;box-shadow:0 2px 6px #25304b12}
+.sci-workspace{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:35px}
+.sci-calculator{min-width:0}
+.sci-display{position:relative;min-height:205px;padding:17px 3px 19px;border-bottom:1px solid #e8eaf0;overflow:hidden}
+.sci-display-art{position:absolute;right:6%;top:-45px;width:225px;opacity:.35;pointer-events:none}
+.sci-display-top,.sci-display-bottom{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.sci-display-label{font-size:9px;letter-spacing:2px;font-weight:850;color:#9aa2b1}
+.sci-display-label span{color:#e43d4d}
+.sci-display-state{font-size:10px;color:#a0a6b2}
+.sci-expression{width:100%;display:block;position:relative;z-index:1;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:22px 0 9px!important;text-align:right;font:700 26px "Cambria Math",Georgia,serif!important;color:#111827!important;caret-color:#e43d4d}
+.sci-expression::placeholder{color:#c1c5cf;font-weight:400}
+.sci-result{position:relative;z-index:1;min-height:59px;text-align:right;font:600 clamp(36px,5vw,49px) "Cambria Math",Georgia,serif;letter-spacing:-1.5px;overflow-wrap:anywhere;color:#273047}
+.sci-result small{font:11px Inter,sans-serif;color:#a1a8b5;letter-spacing:0}
+.sci-display-bottom{margin-top:8px}
+.sci-hint{font-size:10px;color:#a1a8b5}
+.sci-memory{display:flex;gap:16px}
+.sci-memory button{border:0;background:none;font-size:10px;font-weight:800;color:#929aaa;padding:2px}
+.sci-memory button:hover{color:#e43d4d}
+.sci-key-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 13px}
+.sci-key-label{font-size:10px;letter-spacing:2px;font-weight:850;color:#929aaa}
+.sci-shift{border:1px solid #eddfbe;background:#fff7e7;color:#a4772d;border-radius:7px;padding:7px 13px;font-size:10px;font-weight:850}
+.sci-shift.on{background:#f6dfad}
+.sci-keypad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.sci-key{position:relative;height:57px;border:1px solid #e7e9ef;border-radius:10px;background:linear-gradient(145deg,#fff,#f7f8fb);box-shadow:0 3px 0 #e9ebf1,0 5px 10px #27334d09;color:#30394d;font-size:15px;font-weight:700;transition:.12s;overflow:hidden}
+.sci-key:hover{transform:translateY(-2px);border-color:#d1d6e1}
+.sci-key:active{transform:translateY(2px);box-shadow:0 1px 0 #e9ebf1}
+.sci-key small{position:absolute;right:6px;top:4px;font-size:8px;color:#a5aabc;font-weight:700}
+.sci-key.science{background:linear-gradient(145deg,#f1f4ff,#e8edff);border-color:#dfe5fa;color:#5369a6;box-shadow:0 3px 0 #dce2f5;font-size:13px}
+.sci-key.constant{background:linear-gradient(145deg,#f8f1ff,#f0e8ff);border-color:#e9ddf8;color:#8868b9;box-shadow:0 3px 0 #e6daf4}
+.sci-key.utility{background:linear-gradient(145deg,#edf8f6,#e4f3f0);border-color:#dceeea;color:#398e83;box-shadow:0 3px 0 #d9ebe7}
+.sci-key.number{font-size:20px;color:#222c42}
+.sci-key.operator{background:linear-gradient(145deg,#fff2f3,#ffe8eb);border-color:#ffdcdf;color:#d94353;box-shadow:0 3px 0 #f7dadd;font-size:19px}
+.sci-key.clear{background:linear-gradient(145deg,#fff0f0,#ffe3e6);border-color:#ffd7db;color:#d63c4b;box-shadow:0 3px 0 #f5d1d6}
+.sci-key.equals{background:linear-gradient(135deg,#f15c6b,#d82e48);border:0;color:white;font-size:22px;box-shadow:0 4px 0 #bd293e,0 7px 15px #d9364b30}
+.sci-key.equals:hover{box-shadow:0 5px 0 #bd293e,0 9px 18px #d9364b40}
+.sci-key.zero{grid-column:span 2}
+.sci-side{padding-top:12px}
+.sci-side-heading{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8eaf0;padding-bottom:14px}
+.sci-side-heading h3{font-size:13px;margin:0;color:#202638}
+.sci-clear-history{border:0;background:none;color:#e43d4d;font-size:9px;font-weight:850}
+.sci-history{display:flex;flex-direction:column;padding-top:9px}
+.sci-history-item{padding:12px 9px;border-bottom:1px solid #eceef2;cursor:pointer;background:transparent;text-align:left;width:100%}
+.sci-history-item:hover{background:#fff0f1}
+.sci-hist-expression{font:12px "Cambria Math",Georgia,serif;color:#929aaa;overflow-wrap:anywhere}
+.sci-hist-result{font:600 19px "Cambria Math",Georgia,serif;margin-top:5px;color:#202638}
+.sci-empty{font-size:11px;line-height:1.8;color:#9ca3b0;padding:19px 5px}
+.sci-formulas{margin-top:27px;border-top:1px solid #e8eaf0;padding-top:17px}
+.sci-formula-label{font-size:9px;letter-spacing:1.7px;font-weight:850;color:#9da4b2}
+.sci-formula{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #e8eaf0}
+.sci-formula span{font-size:11px;color:#8d96a6}
+.sci-formula strong{font:15px "Cambria Math",Georgia,serif;color:#6172a8}
+.sci-type{border:1px solid #e2e5ec;background:#fff;border-radius:7px;padding:7px 10px;color:#526174;font-size:9px;font-weight:850}
+.sci-type.active{background:#fff0f1;border-color:#ffd7db;color:#d63c4b}
+.sci-key:focus-visible,.sci-type:focus-visible,.sci-angle button:focus-visible{outline:2px solid #e43d4d;outline-offset:2px}
+@media(max-width:850px){.sci-workspace{grid-template-columns:1fr}.sci-side{display:grid;grid-template-columns:1fr 1fr;gap:24px}.sci-formulas{margin-top:0;border-top:0}}
+@media(max-width:560px){body.scientific-active header{height:57px;padding:0 16px}body.scientific-active main{padding:20px 12px}.sci-heading h2{font-size:21px}.sci-icon{width:40px;height:40px}.sci-display{min-height:174px}.sci-expression{font-size:22px!important}.sci-result{font-size:36px}.sci-display-art{right:-80px}.sci-keypad{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.sci-key{height:51px;font-size:13px}.sci-key.science{font-size:11px}.sci-key.number{font-size:18px}.sci-key.zero{grid-column:span 2}.sci-side{display:block}.sci-formulas{margin-top:25px;border-top:1px solid #e8eaf0;padding-top:17px}}
 </style></head><body>
 <header><a class="brand" href="index.html">Ashu <span>Campus.</span></a><a class="back" href="free-tools.html">← FREE TOOLS</a></header>
 <main><div class="kicker">ASHU.CAMPUS / STUDENT UTILITIES</div><h1>Mathematics <span>Tools.</span></h1><p class="intro">Calculators and visual tools for algebra, calculus, matrices, complex numbers and statistics. Free to use directly in your browser.</p>
@@ -35,35 +108,29 @@ body.scientific-active main{max-width:none;padding:28px clamp(14px,4vw,64px) 42p
 <script>
 const $=id=>document.getElementById(id),panel=$('panel');
 const toolData={
-scientific:{title:'Scientific Calculator',desc:'Evaluate mathematical expressions with common scientific functions and constants.',icon:'∑',body:`
+scientific:{title:'Scientific Calculator',desc:'Calculate beyond the ordinary.',icon:'∑',body:`
 <div class="sci-shell">
+<section class="sci-heading"><div class="sci-heading-left"><div class="sci-icon">∑</div><div><div class="sci-eyebrow">MATHEMATICS / ADVANCED TOOLS</div><h2>Scientific Calculator</h2><div class="sci-sub">Calculate beyond the ordinary.</div></div></div><div class="sci-angle"><button id="deg" class="active" type="button">DEG</button><button id="rad" type="button">RAD</button></div></section>
+<div class="sci-workspace"><section class="sci-calculator">
 <div class="sci-display">
-  <div class="sci-topline"><span class="sci-live"><i></i> SCIENTIFIC MODE</span><div class="sci-controls"><select id="angleMode" aria-label="Angle mode"><option value="deg">DEG</option><option value="rad">RAD</option></select><button type="button" id="typeToggle" class="sci-type">⌨ TYPE</button></div></div>
-  <div class="sci-expression-wrap"><label for="calcExpr">EXPRESSION</label><input id="calcExpr" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your mathematical expression..." aria-label="Mathematical expression"><div class="sci-hint">Use the keypad or tap TYPE to enter text manually</div></div>
-  <div class="sci-result-line"><span>RESULT</span><strong id="sciResult">0</strong></div>
-  <div class="sci-display-art" aria-hidden="true"><span>∑</span><span>π</span><span>√</span><span>∫</span></div>
+<svg class="sci-display-art" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="91" stroke="#e7a8b3"/><circle cx="120" cy="120" r="67" stroke="#b7bde0" stroke-dasharray="4 5"/><ellipse cx="120" cy="120" rx="104" ry="37" stroke="#c9b5df" transform="rotate(-35 120 120)"/><ellipse cx="120" cy="120" rx="104" ry="37" stroke="#9eb4dc" transform="rotate(45 120 120)"/><path d="M25 120H215M120 25V215" stroke="#d9dce8" stroke-dasharray="3 5"/><circle cx="120" cy="120" r="5" fill="#e65b6b"/><circle cx="193" cy="60" r="5" fill="#8a72c7"/><text x="132" y="21" fill="#b4a4ca" font-size="13">π</text><text x="215" y="134" fill="#d99aa4" font-size="12">x²</text><text x="9" y="100" fill="#8e9fc8" font-size="15">∫</text></svg>
+<div class="sci-display-top"><span class="sci-display-label"><span>●</span> MATHEMATICAL EXPRESSION</span><span class="sci-display-state" id="displayState">LIVE PREVIEW</span></div>
+<input id="calcExpr" class="sci-expression" inputmode="none" placeholder="Enter your mathematical expression..." autocomplete="off" spellcheck="false" aria-label="Mathematical expression">
+<div class="sci-result" id="sciResult"><small>0</small></div>
+<div class="sci-display-bottom"><span class="sci-hint" id="sciHint">Ready for calculation</span><div class="sci-memory"><button type="button" data-memory="clear">MC</button><button type="button" data-memory="recall">MR</button><button type="button" data-memory="store">MS</button><button type="button" class="sci-type" id="typeToggle">⌨ TYPE</button></div></div>
 </div>
-<div class="sci-workspace">
- <div class="sci-key-section"><div class="sci-section-label">SCIENTIFIC FUNCTIONS</div>
-  <div class="sci-grid sci-functions">
-   <button data-insert="sin(">sin</button><button data-insert="cos(">cos</button><button data-insert="tan(">tan</button><button data-insert="log(">log</button><button data-insert="ln(">ln</button><button data-action="backspace" class="sci-soft">⌫</button>
-   <button data-insert="asin(">sin⁻¹</button><button data-insert="acos(">cos⁻¹</button><button data-insert="atan(">tan⁻¹</button><button data-insert="sqrt(">√</button><button data-insert="abs(">|x|</button><button data-action="clear" class="sci-danger">AC</button>
-   <button data-insert="pi">π</button><button data-insert="e">e</button><button data-insert="^2">x²</button><button data-insert="^">xʸ</button><button data-insert="(">(</button><button data-insert=")">)</button>
-  </div>
- </div>
- <div class="sci-key-section"><div class="sci-section-label">KEYPAD</div>
-  <div class="sci-grid sci-numbers">
-   <button data-insert="7">7</button><button data-insert="8">8</button><button data-insert="9">9</button><button data-insert="/" class="sci-operator">÷</button><button data-action="ans" class="sci-soft">Ans</button>
-   <button data-insert="4">4</button><button data-insert="5">5</button><button data-insert="6">6</button><button data-insert="*" class="sci-operator">×</button><button data-insert="^" class="sci-soft">^</button>
-   <button data-insert="1">1</button><button data-insert="2">2</button><button data-insert="3">3</button><button data-insert="-" class="sci-operator">−</button><button data-insert="00" class="sci-soft">00</button>
-   <button data-insert="0" class="sci-zero">0</button><button data-insert=".">.</button><button data-insert="+" class="sci-operator">+</button><button data-action="calculate" class="sci-equals">=</button>
-  </div>
- </div>
-</div>
-<div class="sci-bottom"><div class="sci-history-head"><span>RECENT CALCULATIONS</span><button type="button" id="clearHistory">CLEAR</button></div><div id="sciHistory" class="sci-history"><span class="sci-empty">Your calculations will appear here.</span></div></div>
-<div class="output" id="calcOut"></div>
-<p class="note">Supports trigonometry, inverse trigonometry, logarithms, roots, powers, absolute value and constants. Trigonometric angle mode can be switched between degrees and radians.</p>
-</div>`},
+<div class="sci-key-head"><span class="sci-key-label">SCIENTIFIC KEYPAD</span><button type="button" class="sci-shift" id="shift">⇧ SHIFT OFF</button></div>
+<div class="sci-keypad" id="sciKeypad">
+<button class="sci-key science" data-v="sin(" data-alt="asin(">sin<small>sin⁻¹</small></button><button class="sci-key science" data-v="cos(" data-alt="acos(">cos<small>cos⁻¹</small></button><button class="sci-key science" data-v="tan(" data-alt="atan(">tan<small>tan⁻¹</small></button><button class="sci-key science" data-v="log(" data-alt="10^(">log<small>10ˣ</small></button><button class="sci-key science" data-v="ln(" data-alt="exp(">ln<small>eˣ</small></button><button class="sci-key clear" data-v="back">⌫</button>
+<button class="sci-key science" data-v="asin(">sin⁻¹</button><button class="sci-key science" data-v="acos(">cos⁻¹</button><button class="sci-key science" data-v="atan(">tan⁻¹</button><button class="sci-key science" data-v="sqrt(">√x</button><button class="sci-key science" data-v="cbrt(">∛x</button><button class="sci-key clear" data-v="clear">AC</button>
+<button class="sci-key constant" data-v="pi">π</button><button class="sci-key constant" data-v="e">e</button><button class="sci-key science" data-v="^2">x²</button><button class="sci-key science" data-v="^">xʸ</button><button class="sci-key science" data-v="fact(">x!</button><button class="sci-key utility" data-v="(">(</button>
+<button class="sci-key utility" data-v=")">)</button><button class="sci-key utility" data-v="Ans">Ans</button><button class="sci-key utility" data-v="abs(">|x|</button><button class="sci-key utility" data-v="1/(">1/x</button><button class="sci-key operator" data-v="/">÷</button><button class="sci-key number" data-v="7">7</button>
+<button class="sci-key number" data-v="8">8</button><button class="sci-key number" data-v="9">9</button><button class="sci-key operator" data-v="*">×</button><button class="sci-key number" data-v="4">4</button><button class="sci-key number" data-v="5">5</button><button class="sci-key number" data-v="6">6</button>
+<button class="sci-key operator" data-v="-">−</button><button class="sci-key number" data-v="1">1</button><button class="sci-key number" data-v="2">2</button><button class="sci-key number" data-v="3">3</button><button class="sci-key operator" data-v="+">+</button><button class="sci-key number zero" data-v="0">0</button>
+<button class="sci-key number" data-v=".">.</button><button class="sci-key utility" data-v="00">00</button><button class="sci-key equals" data-v="=">=</button>
+</div></section>
+<aside class="sci-side"><div><div class="sci-side-heading"><h3>Calculation History</h3><button type="button" class="sci-clear-history" id="clearSciHistory">CLEAR</button></div><div class="sci-history" id="sciHistory"><div class="sci-empty">Your calculations will appear here. Select a previous calculation to reuse it.</div></div></div>
+<div class="sci-formulas"><div class="sci-formula-label">MATHEMATICAL CONSTANTS</div><div class="sci-formula"><span>Pi</span><strong>π ≈ 3.14159</strong></div><div class="sci-formula"><span>Euler's number</span><strong>e ≈ 2.71828</strong></div><div class="sci-formula"><span>Golden ratio</span><strong>φ ≈ 1.61803</strong></div><div class="sci-formula"><span>Square root of 2</span><strong>√2 ≈ 1.41421</strong></div></div></aside></div></div>`},
 matrix:{title:'Matrix Calculator',desc:'Add, subtract, multiply, find the determinant or calculate the inverse of square matrices.',icon:'▦',body:`
 <div class="fields"><div class="field"><label for="matrixSize">Matrix size</label><select id="matrixSize"><option value="2">2 × 2</option><option value="3">3 × 3</option></select></div><div class="field"><label for="matrixOp">Operation</label><select id="matrixOp"><option value="add">A + B</option><option value="subtract">A − B</option><option value="multiply">A × B</option><option value="detA">Determinant of A</option><option value="inverseA">Inverse of A</option></select></div><div class="field full"><label for="matrixA">Matrix A (one row per line, comma-separated)</label><textarea id="matrixA" placeholder="1, 2\n3, 4">1, 2&#10;3, 4</textarea></div><div class="field full" id="matrixBField"><label for="matrixB">Matrix B</label><textarea id="matrixB" placeholder="5, 6\n7, 8">5, 6\n7, 8</textarea></div></div>
 <div class="actions"><button class="primary" onclick="calculateMatrix()">Calculate</button><button class="secondary" onclick="resetMatrix()">Reset</button></div><div class="output" id="matrixOut"></div><p class="note">Enter exactly 2 or 3 rows with the selected number of numeric values in each row.</p>`},
@@ -92,15 +159,32 @@ function term(){let v=unary();while(true){if(eat('*'))v*=unary();else if(eat('/'
 function unary(){if(eat('+'))return unary();if(eat('-'))return -unary();return power()}
 function power(){let v=primary();if(eat('^'))v=Math.pow(v,unary());return v}
 function primary(){if(eat('(')){let v=expression();if(!eat(')'))throw Error('Missing closing parenthesis');return v}if(/[0-9.]/.test(peek()||'')){let start=pos;while(/[0-9.]/.test(peek()||''))pos++;let n=Number(s.slice(start,pos));if(!Number.isFinite(n))throw Error('Invalid number');return n}
-if(/[a-z]/.test(peek()||'')){let start=pos;while(/[a-z]/.test(peek()||''))pos++;let name=s.slice(start,pos);if(name==='x')return xValue;if(name==='pi')return Math.PI;if(name==='e')return Math.E;if(!eat('('))throw Error('Function '+name+' needs parentheses');let a=expression();let b;if(eat(','))b=expression();if(!eat(')'))throw Error('Missing ) after '+name);let angle=mode==='deg'?Math.PI/180:1;const f={sin:v=>Math.sin(v*angle),cos:v=>Math.cos(v*angle),tan:v=>Math.tan(v*angle),asin:v=>Math.asin(v)/angle,acos:v=>Math.acos(v)/angle,atan:v=>Math.atan(v)/angle,sqrt:Math.sqrt,abs:Math.abs,log:v=>Math.log10(v),ln:Math.log,exp:Math.exp,floor:Math.floor,ceil:Math.ceil,round:Math.round,min:(v,w)=>Math.min(v,w),max:(v,w)=>Math.max(v,w)};if(!f[name])throw Error('Unknown function: '+name);return f[name](a,b)}
+if(/[a-z]/.test(peek()||'')){let start=pos;while(/[a-z]/.test(peek()||''))pos++;let name=s.slice(start,pos);if(name==='x')return xValue;if(name==='pi')return Math.PI;if(name==='e')return Math.E;if(!eat('('))throw Error('Function '+name+' needs parentheses');let a=expression();let b;if(eat(','))b=expression();if(!eat(')'))throw Error('Missing ) after '+name);let angle=mode==='deg'?Math.PI/180:1;const f={sin:v=>Math.sin(v*angle),cos:v=>Math.cos(v*angle),tan:v=>Math.tan(v*angle),asin:v=>Math.asin(v)/angle,acos:v=>Math.acos(v)/angle,atan:v=>Math.atan(v)/angle,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,fact:v=>{if(v<0||!Number.isInteger(v)||v>170)throw Error('Factorial requires an integer from 0 to 170');let r=1;for(let i=2;i<=v;i++)r*=i;return r},log:v=>Math.log10(v),ln:Math.log,exp:Math.exp,floor:Math.floor,ceil:Math.ceil,round:Math.round,min:(v,w)=>Math.min(v,w),max:(v,w)=>Math.max(v,w)};if(!f[name])throw Error('Unknown function: '+name);return f[name](a,b)}
 throw Error('Unexpected character: '+(peek()||'end'))}
 if(!s)throw Error('Enter an expression');let result=expression();if(pos!==s.length)throw Error('Unexpected input near '+s.slice(pos));if(!Number.isFinite(result))throw Error('Result is not a finite real number');return result}
-let sciAnswer=0,sciCaret=0,sciHistory=[];
-function initScientific(){const input=$('calcExpr');input.setAttribute('inputmode','none');input.addEventListener('input',()=>{sciCaret=input.selectionStart??input.value.length});input.addEventListener('click',()=>{if(input.dataset.typing==='yes')sciCaret=input.selectionStart??input.value.length});$('typeToggle').onclick=()=>{const typing=input.dataset.typing!=='yes';input.dataset.typing=typing?'yes':'no';input.setAttribute('inputmode',typing?'text':'none');$('typeToggle').textContent=typing?'✓ DONE':'⌨ TYPE';if(typing){input.focus();input.setSelectionRange(input.value.length,input.value.length);sciCaret=input.value.length}else input.blur()};document.querySelectorAll('.sci-grid button').forEach(btn=>btn.onclick=()=>sciKey(btn));$('clearHistory').onclick=()=>{sciHistory=[];renderSciHistory()};renderSciHistory();$('sciResult').textContent='0'}
-function sciKey(btn){const input=$('calcExpr');if(input.dataset.typing==='yes'){input.dataset.typing='no';input.setAttribute('inputmode','none');$('typeToggle').textContent='⌨ TYPE';input.blur()}const action=btn.dataset.action;if(action==='calculate'){calculateExpression();return}if(action==='clear'){input.value='';sciCaret=0;$('sciResult').textContent='0';hideOutput('calcOut');return}if(action==='ans'){sciInsert(String(sciAnswer));return}if(action==='backspace'){const a=Math.max(0,sciCaret-1),b=sciCaret;input.value=input.value.slice(0,a)+input.value.slice(b);sciCaret=a;return}if(btn.dataset.insert)sciInsert(btn.dataset.insert)}
-function sciInsert(value){const input=$('calcExpr'),a=Math.max(0,Math.min(sciCaret,input.value.length));input.value=input.value.slice(0,a)+value+input.value.slice(a);sciCaret=a+value.length;input.setSelectionRange(sciCaret,sciCaret)}
-function calculateExpression(){try{const expression=$('calcExpr').value.trim();const v=parseMath(expression,0,$('angleMode').value);sciAnswer=v;$('sciResult').textContent=fmt(v);showOutput('calcOut','<strong>Result</strong><div class="formula">'+fmt(v)+'</div>');sciHistory.unshift({expression,result:fmt(v)});sciHistory=sciHistory.slice(0,8);renderSciHistory()}catch(e){$('sciResult').textContent='—';showOutput('calcOut','<strong>Check your expression:</strong> '+e.message)}}
-function renderSciHistory(){const host=$('sciHistory');if(!host)return;host.innerHTML=sciHistory.length?sciHistory.map((item,i)=>'<button class="sci-history-item" type="button" data-history="'+i+'"><small>'+item.expression.replace(/</g,'&lt;')+'</small><strong>'+item.result+'</strong></button>').join(''):'<span class="sci-empty">Your calculations will appear here.</span>';host.querySelectorAll('[data-history]').forEach(b=>b.onclick=()=>{const item=sciHistory[+b.dataset.history];$('calcExpr').value=item.expression;sciCaret=item.expression.length;$('sciResult').textContent=item.result})}
+
+let sciAnswer=0,sciMemory=0,sciHistory=[],sciAngle='deg',sciShift=false,sciCaret=0;
+function initScientific(){
+ const input=$('calcExpr');
+ input.value='';input.dataset.typing='no';input.setAttribute('inputmode','none');
+ input.addEventListener('input',()=>{sciCaret=input.selectionStart??input.value.length;previewScientific()});
+ input.addEventListener('click',()=>{if(input.dataset.typing==='yes')sciCaret=input.selectionStart??input.value.length});
+ $('typeToggle').onclick=()=>{const typing=input.dataset.typing!=='yes';input.dataset.typing=typing?'yes':'no';input.setAttribute('inputmode',typing?'text':'none');$('typeToggle').textContent=typing?'✓ DONE':'⌨ TYPE';$('typeToggle').classList.toggle('active',typing);if(typing){input.focus();const p=input.value.length;input.setSelectionRange(p,p);sciCaret=p;$('sciHint').textContent='Typing enabled — enter your expression'}else{input.blur();$('sciHint').textContent='Keypad mode enabled'}};
+ $('deg').onclick=()=>setSciAngle('deg');$('rad').onclick=()=>setSciAngle('rad');
+ $('shift').onclick=()=>{sciShift=!sciShift;$('shift').textContent=sciShift?'⇧ SHIFT ON':'⇧ SHIFT OFF';$('shift').classList.toggle('on',sciShift)};
+ $('sciKeypad').onclick=e=>{const b=e.target.closest('[data-v]');if(b)sciKey(b)};
+ document.querySelectorAll('[data-memory]').forEach(b=>b.onclick=()=>{const m=b.dataset.memory;if(m==='clear'){sciMemory=0;$('sciHint').textContent='Memory cleared'}else if(m==='store'){try{sciMemory=evaluateScientific(input.value);$('sciHint').textContent='Value stored in memory'}catch(e){$('sciHint').textContent='Enter a valid expression first'}}else sciInsert(String(sciMemory))});
+ $('clearSciHistory').onclick=()=>{sciHistory=[];renderSciHistory()};
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calculateScientific()}if(e.key==='Escape'){input.value='';sciCaret=0;previewScientific()}});
+ renderSciHistory();previewScientific();
+}
+function setSciAngle(v){sciAngle=v;$('deg').classList.toggle('active',v==='deg');$('rad').classList.toggle('active',v==='rad');previewScientific()}
+function sciKey(btn){const input=$('calcExpr');if(input.dataset.typing==='yes'){input.dataset.typing='no';input.setAttribute('inputmode','none');$('typeToggle').textContent='⌨ TYPE';$('typeToggle').classList.remove('active');input.blur()}let v=btn.dataset.v;if(sciShift&&btn.dataset.alt)v=btn.dataset.alt;sciShift=false;$('shift').textContent='⇧ SHIFT OFF';$('shift').classList.remove('on');if(v==='='){calculateScientific();return}if(v==='clear'){input.value='';sciCaret=0;previewScientific();return}if(v==='back'){const a=input.selectionStart??sciCaret,b=input.selectionEnd??sciCaret;if(a===b&&a>0){input.value=input.value.slice(0,a-1)+input.value.slice(b);sciCaret=a-1}else{input.value=input.value.slice(0,a)+input.value.slice(b);sciCaret=a}previewScientific();return}sciInsert(v)}
+function sciInsert(v){const input=$('calcExpr');let a=input.dataset.typing==='yes'?(input.selectionStart??input.value.length):sciCaret,b=input.dataset.typing==='yes'?(input.selectionEnd??a):a;a=Math.max(0,Math.min(a,input.value.length));b=Math.max(a,Math.min(b,input.value.length));input.value=input.value.slice(0,a)+v+input.value.slice(b);sciCaret=a+v.length;if(input.dataset.typing==='yes'){input.focus();input.setSelectionRange(sciCaret,sciCaret)}previewScientific()}
+function evaluateScientific(expr){if(!expr.trim())throw Error('Enter an expression');const expanded=expr.replace(/\bAns\b/g,String(sciAnswer));return parseMath(expanded,0,sciAngle)}
+function previewScientific(){const input=$('calcExpr'),v=input.value.trim();if(!v){$('sciResult').innerHTML='<small>0</small>';$('sciHint').textContent='Ready for calculation';$('displayState').textContent='LIVE PREVIEW';return}try{$('sciResult').textContent=fmt(evaluateScientific(v));$('sciHint').textContent='Live calculation';$('displayState').textContent='LIVE PREVIEW'}catch(e){$('sciResult').innerHTML='<small>Complete your expression</small>';$('sciHint').textContent='Waiting for valid expression'}}
+function calculateScientific(){const expr=$('calcExpr').value.trim();if(!expr)return;try{const v=evaluateScientific(expr);sciAnswer=v;$('sciResult').textContent=fmt(v);$('sciHint').textContent='Calculation completed';$('displayState').textContent='CALCULATED';sciHistory.unshift({expr,value:fmt(v)});sciHistory=sciHistory.slice(0,15);renderSciHistory()}catch(e){$('sciResult').textContent='Math error';$('sciHint').textContent=e.message||'Check expression'}}
+function renderSciHistory(){const box=$('sciHistory');if(!box)return;box.innerHTML='';if(!sciHistory.length){box.innerHTML='<div class="sci-empty">Your calculations will appear here. Select a previous calculation to reuse it.</div>';return}sciHistory.forEach((item,i)=>{const el=document.createElement('button');el.type='button';el.className='sci-history-item';const ex=document.createElement('div');ex.className='sci-hist-expression';ex.textContent=item.expr;const val=document.createElement('div');val.className='sci-hist-result';val.textContent='= '+item.value;el.append(ex,val);el.onclick=()=>{$('calcExpr').value=item.expr;sciCaret=item.expr.length;previewScientific()};box.append(el)})}
 function readMatrix(id,n){let rows=$(id).value.trim().split(/\n+/).map(r=>r.trim().split(/[\s,;]+/).filter(Boolean).map(Number));if(rows.length!==n||rows.some(r=>r.length!==n||r.some(v=>!Number.isFinite(v))))throw Error('Matrix '+id.slice(-1).toUpperCase()+' must contain '+n+' rows and '+n+' valid numbers per row.');return rows}
 function determinant(a){if(a.length===2)return a[0][0]*a[1][1]-a[0][1]*a[1][0];return a[0][0]*(a[1][1]*a[2][2]-a[1][2]*a[2][1])-a[0][1]*(a[1][0]*a[2][2]-a[1][2]*a[2][0])+a[0][2]*(a[1][0]*a[2][1]-a[1][1]*a[2][0])}
 function calculateMatrix(){try{let n=+$('matrixSize').value,A=readMatrix('matrixA',n),op=$('matrixOp').value,res;if(op==='detA'){showOutput('matrixOut','<strong>det(A)</strong><div class="formula">'+fmt(determinant(A))+'</div>');return}if(op==='inverseA'){let d=determinant(A);if(Math.abs(d)<1e-12)throw Error('Matrix A is singular and has no inverse.');if(n===2)res=[[A[1][1]/d,-A[0][1]/d],[-A[1][0]/d,A[0][0]/d]];else{res=Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>{let rows=[0,1,2].filter(x=>x!==j),cols=[0,1,2].filter(x=>x!==i),minor=A[rows[0]][cols[0]]*A[rows[1]][cols[1]]-A[rows[0]][cols[1]]*A[rows[1]][cols[0]];return ((i+j)%2?-1:1)*minor/d}))}}else{let B=readMatrix('matrixB',n);res=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>op==='add'?A[i][j]+B[i][j]:op==='subtract'?A[i][j]-B[i][j]:A[i].reduce((sum,v,k)=>sum+v*B[k][j],0)))}showOutput('matrixOut','<strong>Result</strong><pre class="formula">'+res.map(r=>r.map(fmt).join('   ')).join('\n')+'</pre>')}catch(e){showOutput('matrixOut','<strong>Cannot calculate:</strong> '+e.message)}}
