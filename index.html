@@ -1804,9 +1804,6 @@ if ("serviceWorker" in navigator) {
   }));
   pieces=found.map(makePiece).filter(Boolean);
   pieces.forEach(p=>{
-   const r=p.el.getBoundingClientRect();
-   p.x=r.left+window.scrollX;
-   p.y=r.top+window.scrollY;
    stage.appendChild(p.el);
    p.el.classList.add("gravity-piece");
    p.el.style.width=p.w+"px";
