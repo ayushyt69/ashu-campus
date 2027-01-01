@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Soft Skills & Communication | ASHU.CAMPUS</title>
+<style>
+:root{--red:#e43d4d;--ink:#202638;--muted:#858d9d;--line:#e9ebf0;--bg:#f8f9fc;--green:#16845b;--blue:#4778d5;--purple:#8560c9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{height:68px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:950;letter-spacing:-1px;color:var(--ink);text-decoration:none}.brand span{color:#a7d42e}.back{font-size:11px;font-weight:800;color:#777;text-decoration:none}
+main{max-width:1120px;margin:auto;padding:36px 22px 65px}
+.hero{position:relative;overflow:hidden;padding:34px;border:1px solid #f2dfe1;border-radius:22px;background:linear-gradient(120deg,#fff 45%,#fff1f2)}
+.hero:after{content:"Aa";position:absolute;right:35px;top:-4px;font-size:150px;font-weight:900;color:#e43d4d0d;pointer-events:none}
+.kicker{font-size:10px;font-weight:850;letter-spacing:2px;color:var(--red);text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,43px);letter-spacing:-1.5px;margin:12px 0 9px}.hero p{max-width:610px;color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+.stats{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}.stat strong{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:32px 0 15px}.section-head h2{font-size:19px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.card{min-height:150px;padding:16px 13px;border:1px solid var(--line);border-radius:15px;background:#fff;text-align:left;transition:.2s}
+.card:hover,.card.active{border-color:var(--red);transform:translateY(-2px);box-shadow:0 7px 22px #2026380d}
+.icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;margin-bottom:12px}
+.card strong{display:block;font-size:12px;line-height:1.4}.card small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:6px}
+.panel{display:none;margin-top:22px;padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff;scroll-margin-top:15px}.panel.active{display:block}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.panel-head h2{font-size:19px;margin:0}.panel-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.close{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;color:var(--muted);font-size:11px}
+label{display:block;font-size:12px;font-weight:750;margin-bottom:7px}.field{margin:14px 0}
+input,textarea,select{width:100%;border:1px solid #dfe2e9;border-radius:10px;padding:11px 12px;color:var(--ink);background:#fff;outline:none;font-size:13px}
+textarea{min-height:105px;resize:vertical;line-height:1.6}input:focus,textarea:focus,select:focus{border-color:var(--red)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.btn{border:0;border-radius:9px;background:var(--red);color:#fff;padding:11px 15px;font-size:12px;font-weight:800}.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.green{background:var(--green)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.box{padding:16px;border:1px solid var(--line);border-radius:12px;background:#f8f9fc;margin:13px 0;font-size:13px;line-height:1.65}
+.timerbox{padding:17px;text-align:center;border:1px solid #f5dfe1;border-radius:13px;background:#fff7f7;margin:14px 0}
+.timer{font-size:38px;font-weight:850;font-variant-numeric:tabular-nums}.muted{font-size:11px;color:var(--muted);line-height:1.6}
+.result{display:none;margin-top:14px;padding:14px;border-radius:11px;background:#f2f8f4;border:1px solid #dceee2;font-size:13px;line-height:1.65;white-space:pre-wrap}.result.show{display:block}
+.prompt{font-size:16px;font-weight:750;line-height:1.5}.pill{display:inline-block;border-radius:30px;background:#fff0f1;color:var(--red);padding:5px 9px;font-size:10px;font-weight:800}
+.choice{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;font-size:12px;color:var(--ink)}.choice:hover{border-color:var(--red)}.choice.selected{border-color:var(--red);background:#fff4f4}
+.progress{height:7px;border-radius:20px;background:#eceef3;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;width:0;background:var(--red)}
+.check{display:flex;align-items:flex-start;gap:9px;margin:10px 0;font-size:12px;line-height:1.5}.check input{width:auto;margin-top:2px;accent-color:var(--red)}
+.transcript{display:none;white-space:pre-wrap;padding:14px;background:#f8f9fc;border-radius:10px;font-size:13px;line-height:1.7;margin-top:12px}.transcript.show{display:block}
+footer{text-align:center;padding:24px 15px;background:#fff;border-top:1px solid var(--line);font-size:11px;color:#999;line-height:1.8}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){header{height:62px;padding:0 17px}main{padding:20px 14px 45px}.hero{padding:24px 19px}.hero:after{right:8px;font-size:100px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:13px 11px;min-height:140px}.panel{padding:16px}.row{grid-template-columns:1fr}.timer{font-size:32px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">ASHU<span>.CAMPUS</span></a><a class="back" href="free-tools.html">← FREE TOOLS</a></header>
+<main>
+<section class="hero">
+<div class="kicker">Communication Skills Workspace</div>
+<h1>Communicate with confidence.</h1>
+<p>Build real communication skills through speaking exercises, presentation feedback, group discussion scenarios, interview simulations and an interactive listening lab.</p>
+<div class="stats"><div class="stat"><strong>05</strong><span>Interactive tools</span></div><div class="stat"><strong>Practice</strong><span>Learn by doing</span></div><div class="stat"><strong>Free</strong><span>No account required</span></div></div>
+</section>
+<div class="section-head"><div><h2>Choose a practice lab</h2><p>Each tool gives you something to do, respond to or improve.</p></div></div>
+<div class="grid">
+<button class="card" onclick="openLab('speaking',this)"><span class="icon" style="background:#fff0f1">🎤</span><strong>Public Speaking Practice</strong><small>Build a speech, practise aloud and review your delivery.</small></button>
+<button class="card" onclick="openLab('presentation',this)"><span class="icon" style="background:#eff4ff">📊</span><strong>Presentation Skills Trainer</strong><small>Structure a presentation and assess your delivery.</small></button>
+<button class="card" onclick="openLab('discussion',this)"><span class="icon" style="background:#f3efff">👥</span><strong>Group Discussion Practice</strong><small>Respond to scenarios and practise discussion skills.</small></button>
+<button class="card" onclick="openLab('interview',this)"><span class="icon" style="background:#eaf8f1">💬</span><strong>Interview Communication</strong><small>Answer interview questions and review your response.</small></button>
+<button class="card" onclick="openLab('listening',this)"><span class="icon" style="background:#fff5e8">🎧</span><strong>English Listening Lab</strong><small>Listen to passages and test your comprehension.</small></button>
+</div>
+
+<section class="panel" id="speaking">
+<div class="panel-head"><div><h2>🎤 Public Speaking Practice</h2><p>Build a short speech and practise delivering it.</p></div><button class="close" onclick="closeLabs()">Close</button></div>
+<div class="row"><div class="field"><label>Choose a speech prompt</label><select id="spPrompt"><option>Why practical learning matters</option><option>How technology is changing education</option><option>The importance of communication skills</option><option>A problem I would like to solve</option><option>What makes a good leader?</option></select></div><div class="field"><label>Practice time</label><select id="spTime"><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="180">3 minutes</option></select></div></div>
+<div class="box"><b>Build your speech</b><div class="field"><label>Opening – capture attention</label><textarea id="spOpening" placeholder="Start with a question, fact or short story..."></textarea></div><div class="field"><label>Two key points</label><textarea id="spPoints" placeholder="Explain your main ideas and examples..."></textarea></div><div class="field"><label>Closing – leave a clear message</label><textarea id="spClosing" placeholder="Summarise your message..."></textarea></div></div>
+<div class="actions"><button class="btn" onclick="buildSpeech()">Build my speech outline</button><button class="btn alt" onclick="startSpeechRecognition('spTranscript','spMicStatus')">🎙 Practise with microphone</button></div>
+<div class="muted" id="spMicStatus">Microphone practice uses browser speech recognition when supported. You can also type your practice transcript below.</div>
+<div class="field"><label>Your spoken transcript / self-review</label><textarea id="spTranscript" placeholder="Your recognised speech will appear here, or type what you practised..."></textarea></div>
+<div class="timerbox"><div class="timer" id="spClock">02:00</div><div class="muted">Speech practice timer</div><div class="actions" style="justify-content:center"><button class="btn" onclick="toggleClock('sp')">Start / Pause</button><button class="btn alt" onclick="resetClock('sp')">Reset</button></div></div>
+<div class="result" id="spResult"></div>
+</section>
+
+<section class="panel" id="presentation">
+<div class="panel-head"><div><h2>📊 Presentation Skills Trainer</h2><p>Plan your presentation and evaluate your readiness.</p></div><button class="close" onclick="closeLabs()">Close</button></div>
+<div class="row"><div class="field"><label>Presentation topic</label><input id="prTopic" placeholder="e.g. Semiconductor devices"></div><div class="field"><label>Audience</label><select id="prAudience"><option>Classmates</option><option>Faculty members</option><option>Technical panel</option><option>General audience</option></select></div></div>
+<div class="field"><label>Opening statement</label><textarea id="prIntro" placeholder="What will you say in the first 20 seconds?"></textarea></div>
+<div class="field"><label>Key explanation / demonstration</label><textarea id="prBody" placeholder="What are the 2–3 most important points?"></textarea></div>
+<div class="field"><label>Conclusion</label><textarea id="prEnd" placeholder="What should the audience remember?"></textarea></div>
+<button class="btn" onclick="previewPresentation()">Preview presentation structure</button><div class="result" id="prPreview"></div>
+<div class="box"><b>Delivery self-assessment</b><p class="muted">Tick each skill after practising it. Your readiness score updates automatically.</p><div id="prChecks">
+<label class="check"><input type="checkbox"> I can explain the topic without reading every slide.</label>
+<label class="check"><input type="checkbox"> I use examples to explain technical ideas.</label>
+<label class="check"><input type="checkbox"> My pace is clear and not rushed.</label>
+<label class="check"><input type="checkbox"> I make eye contact and use natural gestures.</label>
+<label class="check"><input type="checkbox"> My slides are readable and uncluttered.</label>
+<label class="check"><input type="checkbox"> I can answer likely audience questions.</label>
+</div><div id="prScore" class="muted">0 of 6 skills practised</div><div class="progress"><i id="prBar"></i></div></div>
+<div class="field"><label>Speaking pace check (words and minutes)</label><div class="row"><input id="prWords" type="number" placeholder="Words spoken"><input id="prMinutes" type="number" placeholder="Minutes taken"></div><button class="btn alt" style="margin-top:9px" onclick="paceCheck()">Check my pace</button><div class="result" id="prPace"></div></div>
+</section>
+
+<section class="panel" id="discussion">
+<div class="panel-head"><div><h2>👥 Group Discussion Practice</h2><p>Work through a realistic discussion scenario.</p></div><button class="close" onclick="closeLabs()">Close</button></div>
+<div class="row"><div class="field"><label>Discussion theme</label><select id="gdTheme" onchange="loadGD()"><option value="campus">Campus life</option><option value="technology">Technology</option><option value="workplace">Workplace</option><option value="society">Society</option></select></div><div class="field"><label>Practice role</label><select id="gdRole"><option>Start the discussion</option><option>Support an idea</option><option>Disagree respectfully</option><option>Bring the group back on topic</option><option>Summarise the discussion</option></select></div></div>
+<div class="box"><span class="pill">DISCUSSION SCENARIO</span><p class="prompt" id="gdScenario"></p><p class="muted" id="gdContext"></p></div>
+<div class="box"><b>Your task</b><p id="gdTask" class="muted"></p><div class="field"><label>Write what you would say</label><textarea id="gdResponse" placeholder="Give a clear point, explain your reasoning and support it with an example..."></textarea></div><div class="actions"><button class="btn" onclick="reviewGD()">Review my contribution</button><button class="btn alt" onclick="nextGD()">New scenario</button></div><div class="result" id="gdReview"></div></div>
+</section>
+
+<section class="panel" id="interview">
+<div class="panel-head"><div><h2>💬 Interview Communication Practice</h2><p>Answer a question and check how clearly you communicate.</p></div><button class="close" onclick="closeLabs()">Close</button></div>
+<div class="row"><div class="field"><label>Question category</label><select id="ivType" onchange="newInterview()"><option value="general">General</option><option value="technical">Technical</option><option value="behavioural">Behavioural</option><option value="career">Career</option></select></div><div class="field"><label>Answer format</label><select id="ivFormat"><option value="star">STAR method</option><option value="direct">Direct answer + example</option><option value="technical">Concept + explanation + application</option></select></div></div>
+<div class="box"><span class="pill">INTERVIEW QUESTION</span><p class="prompt" id="ivQuestion">Tell me about yourself.</p><button class="btn alt" onclick="newInterview()">Next question ↻</button></div>
+<div class="field"><label>Your answer</label><textarea id="ivAnswer" style="min-height:150px" placeholder="Write your answer or use the microphone practice..."></textarea></div>
+<div class="actions"><button class="btn alt" onclick="startSpeechRecognition('ivAnswer','ivMicStatus')">🎙 Answer aloud</button><button class="btn" onclick="reviewInterview()">Review my answer</button></div><p class="muted" id="ivMicStatus">Speech recognition availability depends on your browser and device.</p>
+<div class="result" id="ivReview"></div>
+<div class="box"><b>Answer structure guide</b><p class="muted" id="ivGuide">Introduce your background, relevant experience and what you are looking for.</p></div>
+</section>
+
+<section class="panel" id="listening">
+<div class="panel-head"><div><h2>🎧 English Listening & Comprehension Lab</h2><p>Listen to a passage, understand the message and test your comprehension.</p></div><button class="close" onclick="closeLabs()">Close</button></div>
+<div class="row"><div class="field"><label>Difficulty</label><select id="lsLevel" onchange="loadPassage()"><option value="beginner">Beginner</option><option value="intermediate" selected>Intermediate</option><option value="advanced">Advanced</option></select></div><div class="field"><label>Listening speed</label><select id="lsSpeed"><option value=".75">0.75×</option><option value="1" selected>1× Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div></div>
+<div class="box"><span class="pill" id="lsTag">INTERMEDIATE LISTENING</span><h3 id="lsTitle">The value of practical learning</h3><p class="muted">Listen carefully. The transcript stays hidden until you finish the questions.</p><div class="actions"><button class="btn" onclick="playPassage()">▶ Listen</button><button class="btn alt" onclick="pausePassage()">Pause</button><button class="btn alt" onclick="stopPassage()">Stop</button></div><div class="muted" id="lsStatus" style="margin-top:9px">Press Listen to hear the passage.</div></div>
+<div id="lsQuiz"></div>
+<div class="actions"><button class="btn" onclick="checkListening()">Submit answers</button><button class="btn alt" onclick="showTranscript()">Reveal transcript</button><button class="btn alt" onclick="loadPassage()">New passage</button></div>
+<div class="result" id="lsResult"></div><div class="transcript" id="lsTranscript"></div>
+<p class="muted">Audio is generated by your browser's built-in text-to-speech voice. Available voices vary by device and browser.</p>
+</section>
+</main>
+<footer><strong>Made with love by Ashu for students</strong><br>© 2026 ASHU.CAMPUS. All rights reserved.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function openLab(id,card){closeLabs();$(id).classList.add('active');document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));card.classList.add('active');$(id).scrollIntoView({behavior:'smooth',block:'start'});}
+function closeLabs(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));}
+const clocks={sp:{left:120,total:120,run:null}};
+function clockText(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function toggleClock(k){const c=clocks[k];if(c.run){clearInterval(c.run);c.run=null;return}if(c.left<=0)return;c.run=setInterval(()=>{c.left--; $('spClock').textContent=clockText(c.left);if(c.left<=0){clearInterval(c.run);c.run=null;}},1000)}
+function resetClock(k){const c=clocks[k];clearInterval(c.run);c.run=null;c.total=Number($('spTime').value);c.left=c.total;$('spClock').textContent=clockText(c.left)}
+$('spTime').addEventListener('change',resetClock.bind(null,'sp'));
+function buildSpeech(){const a=$('spOpening').value.trim(),b=$('spPoints').value.trim(),c=$('spClosing').value.trim();if(!a&&!b&&!c){$('spResult').textContent='Add at least one part of your speech first.';}else{$('spResult').textContent='YOUR SPEECH OUTLINE\n\nOPENING\n'+(a||'Not added')+'\n\nMAIN POINTS\n'+(b||'Not added')+'\n\nCLOSING\n'+(c||'Not added');}$('spResult').classList.add('show');resetClock('sp')}
+let recognition=null;
+function startSpeechRecognition(target,status){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$(status).textContent='Speech recognition is not supported in this browser. Type your practice response in the text area instead.';return}try{recognition=new SR();recognition.lang='en-IN';recognition.continuous=true;recognition.interimResults=true;$(status).textContent='Listening… speak clearly. Tap the microphone button again or stop the browser permission to finish.';recognition.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript+' ';$(target).value=s.trim()};recognition.onerror=e=>$(status).textContent='Microphone issue: '+e.error+'. You can type your response instead.';recognition.onend=()=>$(status).textContent='Speech capture ended. Review or edit the recognised text.';recognition.start()}catch(e){$(status).textContent='Could not start speech recognition. Check microphone permission.'}}
+document.querySelectorAll('#prChecks input').forEach(x=>x.addEventListener('change',()=>{const n=[...document.querySelectorAll('#prChecks input')].filter(a=>a.checked).length;$('prScore').textContent=n+' of 6 skills practised';$('prBar').style.width=(n/6*100)+'%'}));
+function previewPresentation(){const t=$('prTopic').value.trim();if(!t){alert('Enter a presentation topic first.');return}const text='PRESENTATION: '+t+'\nAUDIENCE: '+$('prAudience').value+'\n\nOPENING\n'+($('prIntro').value||'Not added')+'\n\nKEY EXPLANATION\n'+($('prBody').value||'Not added')+'\n\nCONCLUSION\n'+($('prEnd').value||'Not added');$('prPreview').textContent=text;$('prPreview').classList.add('show')}
+function paceCheck(){const w=Number($('prWords').value),m=Number($('prMinutes').value);if(!w||!m||m<=0){alert('Enter valid words and minutes.');return}const p=Math.round(w/m);$('prPace').textContent=p+' words per minute. '+(p<100?'Consider a slightly quicker, more connected delivery.':p<=160?'This is a commonly comfortable presentation pace.':'Slow down, pause between ideas and make technical terms clear.');$('prPace').classList.add('show')}
+const gdScenarios={
+campus:[['Your department is considering a technical club, but some students say it will distract from academics.','You are asked to suggest a balanced approach.','Acknowledge both concerns, propose a practical solution and explain its benefit.'],['A group project is behind schedule because responsibilities are unclear.','Your team needs to agree on a way forward.','Suggest how to divide tasks, set milestones and keep everyone accountable.']],
+technology:[['Your group is discussing whether AI tools should be allowed in coursework.','Some members support them; others worry about overdependence.','Present a balanced view with one benefit, one risk and a sensible guideline.'],['A college wants to introduce a new digital learning platform.','Students have concerns about access and usability.','Suggest what should be checked before adopting the platform.']],
+workplace:[['A team member is not completing their assigned work before a deadline.','The group must address the issue without creating conflict.','Respond respectfully and propose a constructive next step.'],['Your team disagrees about which project idea to pursue.','Both ideas have strengths but time is limited.','Suggest criteria for making a fair decision.']],
+society:[['Your group is discussing whether public transport should receive more investment.','Participants have different priorities.','Build an argument using practical examples and consider a counterpoint.'],['A community wants to reduce plastic waste.','Some people argue individual action is not enough.','Suggest actions at both individual and institutional levels.']]
+};let gdIndex=0;
+function loadGD(){gdIndex=(gdIndex+1)%gdScenarios[$('gdTheme').value].length;const s=gdScenarios[$('gdTheme').value][gdIndex];$('gdScenario').textContent=s[0];$('gdContext').textContent=s[1];$('gdTask').textContent=s[2];$('gdResponse').value='';$('gdReview').classList.remove('show')}
+function nextGD(){loadGD()}
+function reviewGD(){const t=$('gdResponse').value.trim();if(!t){alert('Write your contribution first.');return}const words=t.split(/\s+/).filter(Boolean).length;let tips=[];if(words<25)tips.push('Develop your point further with an explanation or example.');else tips.push('You have provided enough detail to develop a clear contribution.');if(!/because|for example|such as|therefore|however|although/i.test(t))tips.push('Add a reason, example or counterpoint to strengthen your argument.');if(!/[.!?]$/.test(t))tips.push('Finish with a clear concluding sentence.');$('gdReview').textContent='RESPONSE REVIEW\nWord count: '+words+'\n\n'+tips.join('\n')+'\n\nTry to acknowledge another viewpoint and keep your response connected to the discussion.';$('gdReview').classList.add('show')}
+const interviewBank={general:['Tell me about yourself.','What is one strength you would bring to a team?','Describe something you are currently learning.','Why are you interested in this opportunity?'],technical:['Explain a technical concept you recently learned.','Describe a technical project and your contribution.','How do you approach a problem you cannot solve immediately?','How would you explain a complex technical idea to a beginner?'],behavioural:['Tell me about a time you worked through a disagreement.','Describe a mistake and what you learned from it.','Tell me about a time you took initiative.','How do you manage multiple deadlines?'],career:['What skills do you want to develop next?','What kind of work environment helps you perform well?','Where would you like your career to progress?','What does professional growth mean to you?']};let ivLast='';
+function newInterview(){const type=$('ivType').value,arr=interviewBank[type];let q;do{q=arr[Math.floor(Math.random()*arr.length)]}while(q===ivLast&&arr.length>1);ivLast=q;$('ivQuestion').textContent=q;$('ivAnswer').value='';$('ivReview').classList.remove('show');$('ivGuide').textContent=$('ivFormat').value==='star'?'Situation: set the context. Task: explain your responsibility. Action: describe what you did. Result: share the outcome.':$('ivFormat').value==='technical'?'Define the concept, explain how it works and give a practical application.':'Answer directly, then support your point with a specific example.'}
+function reviewInterview(){const t=$('ivAnswer').value.trim();if(!t){alert('Write or dictate your answer first.');return}const words=t.split(/\s+/).filter(Boolean).length;const sentences=t.split(/[.!?]+/).filter(s=>s.trim()).length;const hasExample=/for example|such as|when i|during|in my project|one time/i.test(t);const hasStructure=$('ivFormat').value==='star'?/situation|task|action|result|first|then|finally/i.test(t):sentences>=2;let feedback=[];feedback.push(words<35?'Add more detail to make your answer convincing.':words>180?'Your answer may be too long; make the main point more concise.':'Your answer has a useful amount of detail.');feedback.push(hasExample?'You included a concrete example.':'Add a specific example to make your answer more credible.');feedback.push(hasStructure?'Your answer shows some structure.':'Make the answer easier to follow with a clear beginning, middle and end.');$('ivReview').textContent='ANSWER REVIEW\nWords: '+words+' | Sentences: '+sentences+'\n\n'+feedback.join('\n')+'\n\nThis is a writing-based self-review, not an AI assessment of your spoken delivery.';$('ivReview').classList.add('show')}
+const passages={
+beginner:[{title:'A day at college',text:'A good college day is not only about attending classes. Students also learn by asking questions, working with classmates and completing practical activities. Planning the day helps students balance study, rest and personal interests.',q:[['What does the passage say students learn through?',['Only examinations','Questions, teamwork and practical activities','Only homework'],1],['What can help students balance their day?',['Planning','Skipping classes','Avoiding classmates'],0]]},{title:'Learning a new skill',text:'Learning a new skill takes patience and regular practice. At first, progress may feel slow. Small improvements become easier to notice when learners practise consistently and reflect on their mistakes.',q:[['What does learning a new skill require?',['Patience and practice','Luck only','No mistakes'],0],['When do improvements become easier to notice?',['When practice is consistent','When practice stops','Only after an examination'],0]]}],
+intermediate:[{title:'The value of practical learning',text:'Practical learning connects classroom concepts with real situations. When students build a circuit, conduct an experiment or develop a small software project, they discover how theory behaves outside a textbook. Practical work also reveals gaps in understanding. A failed attempt can become useful feedback when students investigate the cause instead of simply repeating the procedure. The strongest learning often happens when theory, experimentation and reflection support one another.',q:[['What does practical learning connect?',['Theory with real situations','Exams with attendance','Books with memorisation'],0],['How can a failed attempt be useful?',['It proves the subject is impossible','It provides feedback for investigation','It should always be ignored'],1],['Which combination supports strong learning?',['Theory, experimentation and reflection','Memorisation and speed only','Lectures without practice'],0]]},{title:'Communication in technical teams',text:'Technical knowledge is important, but successful projects also depend on communication. Team members must explain decisions, document changes and raise concerns early. Clear communication reduces duplicated effort and helps a team identify problems before they become serious. Listening is equally important because a useful solution may come from a person who sees the problem differently.',q:[['What else do successful projects depend on besides technical knowledge?',['Communication','Long meetings','Individual competition'],0],['Why should concerns be raised early?',['To identify problems before they grow','To avoid documenting work','To delay decisions'],0],['Why is listening important?',['It prevents all disagreement','A different perspective may offer a useful solution','It replaces technical knowledge'],1]]}],
+advanced:[{title:'Responsible use of automation',text:'Automation can improve efficiency, but its value depends on how it is implemented. Repetitive tasks may be suitable for automation, while decisions involving context, accountability and human consequences require careful oversight. Organisations should evaluate not only the time saved but also reliability, transparency and the effect on people. A responsible approach treats automation as a tool that supports informed human judgement rather than a substitute for it.',q:[['What determines the value of automation?',['How thoughtfully it is implemented','The number of tasks removed','Whether humans are excluded'],0],['Which decisions require careful oversight?',['Only repetitive formatting','Those involving context and human consequences','All routine calculations'],1],['What approach does the passage support?',['Replacing human judgement','Using automation to support informed judgement','Automating without evaluation'],1]]}]};
+let passage=null,utterance=null,lsDone=false;
+function loadPassage(){stopPassage();const level=$('lsLevel').value,arr=passages[level];passage=arr[Math.floor(Math.random()*arr.length)];lsDone=false;$('lsTitle').textContent=passage.title;$('lsTag').textContent=level.toUpperCase()+' LISTENING';$('lsStatus').textContent='Press Listen to hear the passage.';$('lsTranscript').textContent=passage.text;$('lsTranscript').classList.remove('show');$('lsResult').classList.remove('show');$('lsQuiz').innerHTML=passage.q.map((q,i)=>'<div class="box"><b>Question '+(i+1)+'</b><p>'+q[0]+'</p>'+q[1].map((a,j)=>'<button class="choice" data-q="'+i+'" data-a="'+j+'" onclick="chooseAnswer(this)">'+String.fromCharCode(65+j)+'. '+a+'</button>').join('')+'</div>').join('')}
+function chooseAnswer(btn){document.querySelectorAll('.choice[data-q="'+btn.dataset.q+'"]').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected')}
+function playPassage(){if(!('speechSynthesis'in window)){ $('lsStatus').textContent='Text-to-speech is not supported in this browser.';return}stopPassage();utterance=new SpeechSynthesisUtterance(passage.text);utterance.lang='en-US';utterance.rate=Number($('lsSpeed').value);utterance.onstart=()=>$('lsStatus').textContent='Playing passage…';utterance.onend=()=>$('lsStatus').textContent='Listening finished. Answer the questions below.';utterance.onerror=()=>$('lsStatus').textContent='Could not play audio on this device.';speechSynthesis.speak(utterance)}
+function pausePassage(){if('speechSynthesis'in window&&speechSynthesis.speaking){speechSynthesis.pause();$('lsStatus').textContent='Audio paused. Press Listen to play again.'}}
+function stopPassage(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+function checkListening(){let score=0,answered=0;passage.q.forEach((q,i)=>{const b=document.querySelector('.choice.selected[data-q="'+i+'"]');if(b){answered++;if(Number(b.dataset.a)===q[2])score++}});$('lsResult').textContent='YOUR RESULT\nScore: '+score+' / '+passage.q.length+'\nAnswered: '+answered+' / '+passage.q.length+'\n'+(score===passage.q.length?'Excellent listening comprehension.':score>0?'Review the passage and identify the details you missed.':'Listen again and look for the key information.');$('lsResult').classList.add('show')}
+function showTranscript(){$('lsTranscript').classList.add('show')}
+loadGD();newInterview();loadPassage();resetClock('sp');
+</script>
+</body>
+</html>
