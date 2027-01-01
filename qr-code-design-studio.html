@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>QR Code Design Studio | ASHU.CAMPUS</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fb;color:#202331;font-family:Arial,Helvetica,sans-serif}
+header{height:68px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e9eaf0}
+.brand{font-size:21px;font-weight:950;letter-spacing:-1.2px;color:#171717;text-decoration:none}.brand span{color:#a7d42e}
+.back{font-size:12px;font-weight:800;color:#777;text-decoration:none}
+main{max-width:1080px;margin:0 auto;padding:38px 18px 65px}
+.intro{text-align:center;margin-bottom:27px}.kicker{font-size:10px;letter-spacing:2.3px;font-weight:850;color:#888}
+h1{font-size:clamp(30px,6vw,46px);letter-spacing:-2px;margin:11px 0 8px}.intro p{font-size:13px;color:#777;line-height:1.7;margin:0}
+.panel{background:#fff;border:1px solid #e9eaf0;border-radius:16px;padding:20px;margin-bottom:16px}
+.label{display:block;font-size:13px;font-weight:800;margin-bottom:12px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #e0e2e9;border-radius:9px;font-size:14px;background:#fff;margin-bottom:11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#8979df}
+textarea{min-height:85px;resize:vertical}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.templates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.template{padding:8px;border:2px solid #ececf1;border-radius:12px;background:#fff;text-align:left;cursor:pointer;min-width:0}
+.template.active{border-color:#6755d9;background:#faf9ff}
+.sample{height:83px;border-radius:8px;overflow:hidden;position:relative}
+.sample canvas{display:block;width:100%;height:100%}
+.template b{display:block;font-size:12px;margin:8px 2px 3px}.template small{display:block;font-size:10px;color:#858696;margin:0 2px 2px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.preview{background:#f2f3f7;border-radius:12px;padding:12px;display:flex;justify-content:center;align-items:center;min-height:380px}
+#output{width:100%;max-width:350px;height:auto;display:block}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+button.action{border:0;border-radius:9px;background:#6654d8;color:#fff;padding:14px 18px;font-size:13px;font-weight:800;cursor:pointer}
+button.secondary{background:#efeff8;color:#5546b5}
+.status{font-size:12px;color:#6654d8;margin-top:11px;line-height:1.5}
+.hint{font-size:11px;color:#858696;line-height:1.7}
+footer{text-align:center;padding:22px;color:#999;font-size:11px;border-top:1px solid #eee;background:#fff}
+@media(max-width:760px){.templates{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}main{padding:28px 13px 48px}.preview{min-height:320px}}
+@media(max-width:390px){.field-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Ashu <span>Campus.</span></a><a class="back" href="free-tools.html">← FREE TOOLS</a></header>
+<main>
+<section class="intro"><div class="kicker">ASHU.CAMPUS / IMAGE TOOLS</div><h1>QR Code Design Studio</h1><p>Choose a platform-inspired design, add your link and create a shareable QR code.</p></section>
+<section class="panel">
+<label class="label" for="type">QR Code Content</label>
+<select id="type" onchange="changeType()">
+<option value="url">Website / Social Media Link</option><option value="text">Plain Text</option><option value="wifi">Wi-Fi Network</option><option value="contact">Contact Card</option>
+</select>
+<div id="fields"><input id="content" placeholder="Paste your website or social media URL" autocomplete="url"></div>
+</section>
+<section class="panel">
+<label class="label">Choose a Platform Template</label>
+<div class="templates" id="gallery"></div>
+</section>
+<div class="layout">
+<section class="panel">
+<label class="label">Live QR Preview</label>
+<div class="preview"><canvas id="output" width="1000" height="1200"></canvas></div>
+<div class="status" id="status" aria-live="polite">Enter your content to generate a QR code.</div>
+<div class="actions"><button class="action" onclick="generate()">Generate QR Code</button><button class="action secondary" onclick="download()">Download PNG</button></div>
+<p class="hint">Downloaded image includes the ASHU.CAMPUS brand signature.</p>
+</section>
+<section class="panel">
+<label class="label">Selected Design</label>
+<h2 id="designName" style="font-size:21px;margin:5px 0 9px">Instagram</h2>
+<p class="hint" id="description">Instagram-inspired camera icon pattern with a dedicated QR frame.</p>
+<p class="hint">Every template has its own platform icon pattern, header treatment, QR frame and call-to-action. No manual colour or ratio settings are needed.</p>
+</section>
+</div>
+</main>
+<footer>Made with love by Ashu for students.<br>© 2027 ASHU.CAMPUS</footer>
+<script>
+const designs=[
+{id:"discord",name:"Discord",bg:"#5865F2",ink:"#fff",qr:"#20264b",cta:"JOIN OUR SERVER",desc:"Discord mascot-inspired icon pattern."},
+{id:"instagram",name:"Instagram",bg:"#d62976",ink:"#fff",qr:"#542044",cta:"FOLLOW ON INSTAGRAM",desc:"Camera icon pattern with a vibrant social backdrop."},
+{id:"facebook",name:"Facebook",bg:"#1877F2",ink:"#fff",qr:"#123b78",cta:"FIND US ON FACEBOOK",desc:"Repeated Facebook f marks in the background."},
+{id:"website",name:"Website",bg:"#172b48",ink:"#fff",qr:"#172b48",cta:"VISIT OUR WEBSITE",desc:"Browser-window and globe icon pattern."},
+{id:"x",name:"X / Twitter",bg:"#171717",ink:"#fff",qr:"#171717",cta:"FOLLOW US ON X",desc:"Repeating X marks on a monochrome backdrop."},
+{id:"linkedin",name:"LinkedIn",bg:"#0A66C2",ink:"#fff",qr:"#104778",cta:"LET'S CONNECT",desc:"LinkedIn in marks with a professional layout."},
+{id:"youtube",name:"YouTube",bg:"#E62117",ink:"#fff",qr:"#761b16",cta:"SUBSCRIBE ON YOUTUBE",desc:"Play-button icon pattern inspired by YouTube."},
+{id:"whatsapp",name:"WhatsApp",bg:"#128C55",ink:"#fff",qr:"#14583b",cta:"CHAT WITH US",desc:"Chat-bubble and handset icon pattern."},
+{id:"telegram",name:"Telegram",bg:"#229ED9",ink:"#fff",qr:"#155b83",cta:"JOIN OUR CHANNEL",desc:"Paper-plane icon pattern inspired by Telegram."},
+{id:"github",name:"GitHub",bg:"#24292F",ink:"#fff",qr:"#24292F",cta:"EXPLORE ON GITHUB",desc:"Octocat-inspired icon pattern for repositories and profiles."}
+];
+let selected=1,ready=false;
+const out=document.getElementById("output");
+function drawIcon(ctx,type,cx,cy,size,color){
+ctx.save();ctx.translate(cx-size/2,cy-size/2);ctx.scale(size/100,size/100);ctx.fillStyle=color;ctx.strokeStyle=color;ctx.lineWidth=8;ctx.lineCap="round";ctx.lineJoin="round";
+if(type==="Instagram"){
+ctx.beginPath();ctx.roundRect(12,12,76,76,23);ctx.stroke();ctx.beginPath();ctx.arc(50,50,19,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(76,25,5,0,Math.PI*2);ctx.fill();
+}else if(type==="Facebook"){ctx.font="bold 100px Arial";ctx.textAlign="center";ctx.fillText("f",50,88);
+}else if(type==="X / Twitter"){ctx.font="bold 82px Arial";ctx.textAlign="center";ctx.fillText("𝕏",50,80);
+}else if(type==="LinkedIn"){ctx.font="bold 65px Arial";ctx.textAlign="center";ctx.fillText("in",50,75);
+}else if(type==="YouTube"){ctx.beginPath();ctx.roundRect(5,20,90,60,18);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(42,35);ctx.lineTo(42,65);ctx.lineTo(67,50);ctx.closePath();ctx.fill();
+}else if(type==="WhatsApp"){ctx.beginPath();ctx.arc(48,45,35,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(23,72);ctx.lineTo(12,89);ctx.lineTo(42,79);ctx.stroke();ctx.font="bold 44px Arial";ctx.textAlign="center";ctx.fillText("⌕",50,63);
+}else if(type==="Telegram"){ctx.beginPath();ctx.moveTo(5,43);ctx.lineTo(95,8);ctx.lineTo(73,91);ctx.lineTo(48,62);ctx.lineTo(33,75);ctx.lineTo(37,51);ctx.closePath();ctx.fill();ctx.strokeStyle="#fff";ctx.beginPath();ctx.moveTo(37,51);ctx.lineTo(95,8);ctx.stroke();
+}else if(type==="Discord"){ctx.beginPath();ctx.roundRect(12,24,76,54,22);ctx.fill();ctx.fillStyle="#5865F2";ctx.beginPath();ctx.arc(36,49,5,0,Math.PI*2);ctx.arc(64,49,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#5865F2";ctx.beginPath();ctx.arc(50,51,24,.2,2.9);ctx.stroke();
+}else if(type==="GitHub"){ctx.beginPath();ctx.arc(50,51,39,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(50,54,23,0,Math.PI*2);ctx.fill();ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(23,30);ctx.lineTo(25,5);ctx.lineTo(44,21);ctx.lineTo(56,21);ctx.lineTo(75,5);ctx.lineTo(77,30);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(40,50,4,0,Math.PI*2);ctx.arc(60,50,4,0,Math.PI*2);ctx.fill();
+}else if(type==="Website"){ctx.beginPath();ctx.roundRect(7,13,86,74,10);ctx.stroke();ctx.beginPath();ctx.moveTo(7,34);ctx.lineTo(93,34);ctx.stroke();ctx.beginPath();ctx.arc(20,24,3,0,Math.PI*2);ctx.arc(31,24,3,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(55,62,20,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(55,62,9,20,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(35,62);ctx.lineTo(75,62);ctx.stroke();}
+ctx.restore();
+}
+function drawMiniatures(){
+const gallery=document.getElementById("gallery");
+designs.forEach((d,i)=>{
+const b=document.createElement("button");b.type="button";b.className="template"+(i===selected?" active":"");
+b.innerHTML='<div class="sample"><canvas width="240" height="125"></canvas></div><b>'+d.name+'</b><small>'+d.cta+'</small>';
+const cv=b.querySelector("canvas"),cx=cv.getContext("2d");cx.fillStyle=d.bg;cx.fillRect(0,0,240,125);
+for(let y=15;y<150;y+=65)for(let x=18;x<270;x+=78)drawIcon(cx,d.name,x,y,39,"rgba(255,255,255,.48)");
+b.addEventListener("click",()=>selectTemplate(i));gallery.appendChild(b);
+});
+}
+function selectTemplate(i){
+selected=i;document.querySelectorAll(".template").forEach((el,n)=>el.classList.toggle("active",n===i));
+document.getElementById("designName").textContent=designs[i].name;
+document.getElementById("description").textContent=designs[i].desc;
+if(ready)generate();
+}
+function changeType(){
+const t=document.getElementById("type").value,box=document.getElementById("fields");
+if(t==="wifi")box.innerHTML='<input id="ssid" placeholder="Wi-Fi network name"><input id="password" placeholder="Wi-Fi password"><select id="security"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">No password</option></select>';
+else if(t==="contact")box.innerHTML='<div class="field-grid"><input id="person" placeholder="Full name"><input id="phone" placeholder="Phone number"><input id="email" placeholder="Email address"><input id="company" placeholder="Organisation"></div>';
+else box.innerHTML='<textarea id="content" placeholder="'+(t==="url"?"Paste your website or social media URL":"Enter your text")+'"></textarea>';
+ready=false;
+}
+function getValue(){
+const type=document.getElementById("type").value;
+if(type==="wifi"){
+const s=document.getElementById("ssid").value.trim(),p=document.getElementById("password").value,sec=document.getElementById("security").value;
+return s?'WIFI:T:'+sec+';S:'+s+';P:'+p+';;':'';
+}
+if(type==="contact"){
+const val=id=>document.getElementById(id).value.trim();
+const name=val("person");if(!name)return "";
+return "BEGIN:VCARD\nVERSION:3.0\nFN:"+name+"\nORG:"+val("company")+"\nTEL:"+val("phone")+"\nEMAIL:"+val("email")+"\nEND:VCARD";
+}
+let v=document.getElementById("content").value.trim();
+if(type==="url"&&v&&!/^https?:\/\//i.test(v))v="https://"+v;
+return v;
+}
+async function generate(){
+const value=getValue(),d=designs[selected];
+if(!value){document.getElementById("status").textContent="Please enter the required content first.";ready=false;return;}
+try{
+const qr=document.createElement("canvas");
+await QRCode.toCanvas(qr,value,{width:700,margin:3,errorCorrectionLevel:"H",color:{dark:d.qr,light:"#ffffff"}});
+renderDesign(qr,d);ready=true;document.getElementById("status").textContent=d.name+" QR design is ready to download.";
+}catch(e){ready=false;document.getElementById("status").textContent="QR generation failed. Check your content and try again.";}
+}
+function renderDesign(qr,d){
+const c=out,x=c.getContext("2d"),W=1000,H=1200;
+x.clearRect(0,0,W,H);x.fillStyle=d.bg;x.fillRect(0,0,W,H);
+// Real platform icon artwork repeated as a low-contrast full-canvas pattern.
+for(let y=35;y<1220;y+=155)for(let xx=35;xx<1040;xx+=175)drawIcon(x,d.name,xx,y,88,"rgba(255,255,255,.20)");
+// Platform name and icon
+drawIcon(x,d.name,500,112,86,"#fff");
+x.fillStyle="#fff";x.textAlign="center";x.font="bold 39px Arial";x.fillText(d.name.toUpperCase(),500,218);
+// QR card and clear quiet zone
+x.shadowColor="rgba(0,0,0,.18)";x.shadowBlur=25;x.shadowOffsetY=8;x.fillStyle="#fff";x.beginPath();x.roundRect(105,270,790,760,42);x.fill();x.shadowBlur=0;x.shadowOffsetY=0;
+x.strokeStyle=d.bg;x.lineWidth=7;x.beginPath();x.roundRect(135,300,730,700,27);x.stroke();
+x.drawImage(qr,190,355,620,620);
+x.fillStyle="#fff";x.font="bold 34px Arial";x.fillText(d.cta,500,1100);
+x.font="bold 28px Arial";x.fillText("Made with ASHU.CAMPUS",500,1170);
+}
+function download(){
+if(!ready){document.getElementById("status").textContent="Generate the QR code before downloading.";return;}
+const a=document.createElement("a");a.download="ASHU-CAMPUS-"+designs[selected].id+"-QR.png";a.href=out.toDataURL("image/png");a.click();
+}
+drawMiniatures();generate();
+</script>
+</body>
+</html>
