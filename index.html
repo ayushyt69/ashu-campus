@@ -681,7 +681,6 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 .ashu-discovery-item span{color:#858585}
 .ashu-discovery-item b{color:#a4cf37;font-size:13px;font-weight:900}
 .ashu-discovery-item:hover strong{color:#71951e}
-.ashu-discovery-window:hover .ashu-discovery-track,.ashu-discovery-window:focus-within .ashu-discovery-track{animation-play-state:paused}
 @keyframes ashuDiscoveryMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes ashuDiscoveryPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
 @media(max-width:650px){.ashu-discovery-ribbon{height:42px}.ashu-discovery-label{padding:0 12px;font-size:8px}.ashu-discovery-item{gap:6px;padding:0 17px;font-size:9px}.ashu-discovery-item strong{font-size:8px}.ashu-discovery-track{animation-duration:32s}}
@@ -765,28 +764,6 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 </div>
 
 
-<header>
- <div class="brand" onclick="goHome()" style="cursor:pointer">Ashu <span>Campus.</span></div>
- <button class="live-notification-btn" id="liveNotificationButton" type="button" aria-label="Open latest announcement" aria-haspopup="dialog" aria-controls="liveNotificationOverlay">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="live-notification-dot"></span>
- </button>
- <button class="campus-menu-toggle" id="campusMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="campusMenu" onclick="toggleCampusMenu()">
-  <span></span><span></span><span></span>
- </button>
- <nav class="campus-menu" id="campusMenu" aria-label="Campus menu" hidden>
-  <a href="free-tools.html" class="free"><span class="menu-title">Free Tools</span></a>
-  <a href="campus-journal.html" class="campus"><span class="menu-title">Campus General</span></a>
-  <button type="button" class="privacy" onclick="openCampusMenuPage('privacy')"><span class="menu-title">Privacy Policy</span></button>
-  <button type="button" class="terms" onclick="openCampusMenuPage('terms')"><span class="menu-title">Terms &amp; Conditions</span></button>
- </nav>
- </header>
-
-<div class="live-notification-overlay" id="liveNotificationOverlay" aria-hidden="true">
- <button class="live-notification-close" id="liveNotificationClose" type="button" aria-label="Close announcement">&times;</button>
- <div class="live-notification-content" id="liveNotificationContent" role="dialog" aria-modal="true" aria-label="Latest announcement"></div>
-</div>
-
-
 <!-- Latest tools and student resources -->
 <aside class="ashu-discovery-ribbon" id="ashuDiscoveryRibbon" aria-label="Latest ASHU.CAMPUS features">
  <div class="ashu-discovery-label"><i aria-hidden="true"></i> WHAT'S NEW</div>
@@ -809,6 +786,30 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
   </div>
  </div>
 </aside>
+
+<header>
+ <div class="brand" onclick="goHome()" style="cursor:pointer">Ashu <span>Campus.</span></div>
+ <button class="live-notification-btn" id="liveNotificationButton" type="button" aria-label="Open latest announcement" aria-haspopup="dialog" aria-controls="liveNotificationOverlay">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="live-notification-dot"></span>
+ </button>
+ <button class="campus-menu-toggle" id="campusMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="campusMenu" onclick="toggleCampusMenu()">
+  <span></span><span></span><span></span>
+ </button>
+ <nav class="campus-menu" id="campusMenu" aria-label="Campus menu" hidden>
+  <a href="free-tools.html" class="free"><span class="menu-title">Free Tools</span></a>
+  <a href="campus-journal.html" class="campus"><span class="menu-title">Campus General</span></a>
+  <button type="button" class="privacy" onclick="openCampusMenuPage('privacy')"><span class="menu-title">Privacy Policy</span></button>
+  <button type="button" class="terms" onclick="openCampusMenuPage('terms')"><span class="menu-title">Terms &amp; Conditions</span></button>
+ </nav>
+ </header>
+
+<div class="live-notification-overlay" id="liveNotificationOverlay" aria-hidden="true">
+ <button class="live-notification-close" id="liveNotificationClose" type="button" aria-label="Close announcement">&times;</button>
+ <div class="live-notification-content" id="liveNotificationContent" role="dialog" aria-modal="true" aria-label="Latest announcement"></div>
+</div>
+
+
+
 
 <main id="home">
 <div class="availability-notice" id="availabilityNotice"><span class="availability-dot"></span><div><strong>Order Booking Temporarily Paused</strong><p>You're welcome to explore our services. New orders are currently unavailable.</p></div></div>
