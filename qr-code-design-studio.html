@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>QR Code Design Studio | ASHU.CAMPUS</title>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/qrcode@1.5.4/build/qrcode.min.js'"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f8fb;color:#202331;font-family:Arial,Helvetica,sans-serif}
@@ -87,6 +87,7 @@ const designs=[
 ];
 let selected=1,ready=false;
 const out=document.getElementById("output");
+if(typeof CanvasRenderingContext2D!=="undefined"&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){const z=Math.min(Number(r)||0,Math.abs(w)/2,Math.abs(h)/2);this.beginPath();this.moveTo(x+z,y);this.lineTo(x+w-z,y);this.quadraticCurveTo(x+w,y,x+w,y+z);this.lineTo(x+w,y+h-z);this.quadraticCurveTo(x+w,y+h,x+w-z,y+h);this.lineTo(x+z,y+h);this.quadraticCurveTo(x,y+h,x,y+h-z);this.lineTo(x,y+z);this.quadraticCurveTo(x,y,x+z,y);this.closePath();return this;};}
 function drawIcon(ctx,type,cx,cy,size,color){
 ctx.save();ctx.translate(cx-size/2,cy-size/2);ctx.scale(size/100,size/100);ctx.fillStyle=color;ctx.strokeStyle=color;ctx.lineWidth=8;ctx.lineCap="round";ctx.lineJoin="round";
 if(type==="Instagram"){
@@ -144,10 +145,11 @@ async function generate(){
 const value=getValue(),d=designs[selected];
 if(!value){document.getElementById("status").textContent="Please enter the required content first.";ready=false;return;}
 try{
+if(typeof QRCode==="undefined"||typeof QRCode.toCanvas!=="function")throw new Error("QR library did not load. Check your internet connection and reload.");
 const qr=document.createElement("canvas");
 await QRCode.toCanvas(qr,value,{width:700,margin:3,errorCorrectionLevel:"H",color:{dark:d.qr,light:"#ffffff"}});
 renderDesign(qr,d);ready=true;document.getElementById("status").textContent=d.name+" QR design is ready to download.";
-}catch(e){ready=false;document.getElementById("status").textContent="QR generation failed. Check your content and try again.";}
+}catch(e){ready=false;document.getElementById("status").textContent="QR generation failed: "+(e&&e.message?e.message:"Unknown browser error");console.error("ASHU.CAMPUS QR generation error:",e);}
 }
 function renderDesign(qr,d){
 const c=out,x=c.getContext("2d"),W=1000,H=1200;
