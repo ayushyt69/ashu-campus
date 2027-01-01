@@ -668,6 +668,25 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
 .site-credit strong{color:#333}
 .site-credit .credit-heart{color:#e45b72;font-size:11px}
 .site-credit .credit-year{font-size:9px;color:#aaa}
+
+/* Homepage discovery ribbon */
+.ashu-discovery-ribbon{height:44px;width:100%;display:flex;align-items:center;overflow:hidden;background:#f7f8f3;border-bottom:1px solid #e9eddf;color:#252525}
+.ashu-discovery-label{height:100%;flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 17px;background:#c8ef59;color:#171717;font-size:9px;font-weight:950;letter-spacing:1px;z-index:1}
+.ashu-discovery-label i{width:6px;height:6px;border-radius:50%;background:#171717;box-shadow:0 0 0 3px #17171718;animation:ashuDiscoveryPulse 1.8s ease-in-out infinite}
+.ashu-discovery-window{min-width:0;flex:1;overflow:hidden}
+.ashu-discovery-track{width:max-content;display:flex;align-items:center;animation:ashuDiscoveryMove 38s linear infinite}
+.ashu-discovery-group{display:flex;align-items:center;flex:0 0 auto}
+.ashu-discovery-item{display:inline-flex;align-items:center;gap:8px;padding:0 25px;color:#555;text-decoration:none;white-space:nowrap;font-size:10px}
+.ashu-discovery-item strong{color:#202020;font-size:9px;font-weight:900;letter-spacing:.55px}
+.ashu-discovery-item span{color:#858585}
+.ashu-discovery-item b{color:#a4cf37;font-size:13px;font-weight:900}
+.ashu-discovery-item:hover strong{color:#71951e}
+.ashu-discovery-window:hover .ashu-discovery-track,.ashu-discovery-window:focus-within .ashu-discovery-track{animation-play-state:paused}
+@keyframes ashuDiscoveryMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ashuDiscoveryPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+@media(max-width:650px){.ashu-discovery-ribbon{height:42px}.ashu-discovery-label{padding:0 12px;font-size:8px}.ashu-discovery-item{gap:6px;padding:0 17px;font-size:9px}.ashu-discovery-item strong{font-size:8px}.ashu-discovery-track{animation-duration:32s}}
+@media(prefers-reduced-motion:reduce){.ashu-discovery-label i{animation:none}.ashu-discovery-track{animation:none;transform:none}.ashu-discovery-group[aria-hidden="true"]{display:none}}
+
 </style>
 <script defer
   src="https://cdn.brekkymetrics.com/v1/brekky.js"
@@ -766,6 +785,30 @@ button:focus-visible{outline:2px solid #888;outline-offset:3px}
  <button class="live-notification-close" id="liveNotificationClose" type="button" aria-label="Close announcement">&times;</button>
  <div class="live-notification-content" id="liveNotificationContent" role="dialog" aria-modal="true" aria-label="Latest announcement"></div>
 </div>
+
+
+<!-- Latest tools and student resources -->
+<aside class="ashu-discovery-ribbon" id="ashuDiscoveryRibbon" aria-label="Latest ASHU.CAMPUS features">
+ <div class="ashu-discovery-label"><i aria-hidden="true"></i> WHAT'S NEW</div>
+ <div class="ashu-discovery-window">
+  <div class="ashu-discovery-track">
+   <div class="ashu-discovery-group">
+    <a class="ashu-discovery-item" href="free-tools.html"><strong>FREE TOOLS</strong><span>Explore student tools</span><b>↗</b></a>
+    <a class="ashu-discovery-item" href="engineering-tools.html"><strong>ENGINEERING TOOLS</strong><span>Built for engineering students</span><b>↗</b></a>
+    <a class="ashu-discovery-item" href="free-tools.html"><strong>ASSIGNMENT PAGE MAKER</strong><span>Create your assignment front page</span><b>↗</b></a>
+    <a class="ashu-discovery-item" href="mathematics-tools.html"><strong>SCIENTIFIC CALCULATOR</strong><span>Calculate smarter</span><b>↗</b></a>
+    <a class="ashu-discovery-item" href="soft-skills-tools.html"><strong>ENGLISH LISTENING LAB</strong><span>Practice and improve</span><b>↗</b></a>
+   </div>
+   <div class="ashu-discovery-group" aria-hidden="true">
+    <a class="ashu-discovery-item" href="free-tools.html" tabindex="-1"><strong>FREE TOOLS</strong><span>Explore student tools</span><b>↗</b></a>
+    <a class="ashu-discovery-item" href="engineering-tools.html" tabindex="-1"><strong>ENGINEERING TOOLS</strong><span>Built for engineering students</span><b>↗</b></a>
+    <a class="ashu-discovery-item" href="free-tools.html" tabindex="-1"><strong>ASSIGNMENT PAGE MAKER</strong><span>Create your assignment front page</span><b>↗</b></a>
+    <a class="ashu-discovery-item" href="mathematics-tools.html" tabindex="-1"><strong>SCIENTIFIC CALCULATOR</strong><span>Calculate smarter</span><b>↗</b></a>
+    <a class="ashu-discovery-item" href="soft-skills-tools.html" tabindex="-1"><strong>ENGLISH LISTENING LAB</strong><span>Practice and improve</span><b>↗</b></a>
+   </div>
+  </div>
+ </div>
+</aside>
 
 <main id="home">
 <div class="availability-notice" id="availabilityNotice"><span class="availability-dot"></span><div><strong>Order Booking Temporarily Paused</strong><p>You're welcome to explore our services. New orders are currently unavailable.</p></div></div>
